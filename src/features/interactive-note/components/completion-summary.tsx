@@ -33,8 +33,8 @@ function LabeledPanel({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-lg bg-paper/60 px-4 py-3">
-      <p className="text-[11px] font-semibold text-ink/50">{label}</p>
+    <div className="rounded-2xl border border-black/6 bg-white/80 px-4 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+      <p className="text-[11px] font-semibold text-ink/40">{label}</p>
       <div className="mt-2">{children}</div>
     </div>
   );
@@ -76,7 +76,7 @@ export function CompletionSummary() {
     <section
       ref={sectionRef}
       id="completion-summary"
-      className="rounded-lg border border-black/6 bg-panel px-4 py-5"
+      className="fine-card rounded-2xl px-4 py-5 md:px-5"
       aria-labelledby="completion-summary-title"
     >
       <div className="space-y-5">
@@ -198,7 +198,7 @@ export function CompletionSummary() {
               <div className="flex flex-wrap items-start gap-4">
                 <MockPreview slots={mockSlots} />
                 {concreteImage.mockNote && (
-                  <div className="flex min-w-[140px] flex-1 flex-col items-center justify-center rounded-lg border border-dashed border-black/15 bg-paper/40 px-4 py-6">
+                <div className="flex min-w-[140px] flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-black/10 bg-white/70 px-4 py-6">
                     <p className="text-[11px] text-ink/40">参考画面</p>
                     <p className="mt-1 text-center text-[10px] text-ink/30">
                       {concreteImage.mockNote}

@@ -14,11 +14,14 @@ export function StumbleResolutionCard({
   if (resolutions.length === 0) return null;
 
   return (
-    <div className="rounded-lg border border-black/6 bg-white px-3 py-2.5">
-      <p className="text-[11px] font-semibold text-ink/50">{title}</p>
+    <div className="rounded-2xl border border-black/6 bg-white/80 px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+      <p className="text-[11px] font-semibold text-ink/40">{title}</p>
       <ul className="mt-2 divide-y divide-black/6">
         {resolutions.map((resolution) => (
-          <li key={resolution.stumbleId} className="flex items-start gap-2 py-2 first:pt-0 last:pb-0">
+          <li
+            key={resolution.stumbleId}
+            className="flex items-start gap-2 py-2 first:pt-0 last:pb-0"
+          >
             <span className="min-w-0 flex-1 text-[13px] text-ink/70">
               {resolution.stumbleLabel}
             </span>

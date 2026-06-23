@@ -4,20 +4,50 @@ type MockPreviewProps = {
 
 export function MockPreview({ slots }: MockPreviewProps) {
   return (
-    <div className="mx-auto w-[200px] rounded-2xl border border-black/10 bg-white p-3 shadow-sm">
-      <div className="mx-auto mb-2 h-1.5 w-12 rounded-full bg-black/10" />
-      <div className="space-y-2">
-        <div className="h-3 w-full rounded bg-paper" />
-        {slots.map((slot, index) => (
-          <div
-            key={slot.label}
-            className={`flex items-center justify-center rounded bg-paper/80 text-[10px] text-ink/40 ${
-              index === 0 ? "h-16" : "h-8"
-            }`}
-          >
-            {slot.label}: {slot.decision}
+    <div className="mx-auto w-[224px] rounded-[22px] border border-black/10 bg-white p-2 shadow-[0_1px_0_rgb(255_255_255/0.9)_inset,0_18px_44px_rgb(15_23_42/0.12)]">
+      <div className="rounded-[18px] border border-black/6 bg-surface-muted p-2">
+        <div className="mb-2 flex items-center justify-between">
+          <div className="flex gap-1">
+            <span className="size-1.5 rounded-full bg-black/10" />
+            <span className="size-1.5 rounded-full bg-black/8" />
+            <span className="size-1.5 rounded-full bg-black/8" />
           </div>
-        ))}
+          <div className="h-1.5 w-10 rounded-full bg-black/8" />
+        </div>
+
+        <div className="rounded-xl border border-black/6 bg-white p-2">
+          <div className="flex items-center justify-between border-b border-black/6 pb-2">
+            <div>
+              <div className="h-2 w-16 rounded-full bg-ink/10" />
+              <div className="mt-1.5 h-1.5 w-10 rounded-full bg-black/6" />
+            </div>
+            <div className="h-5 w-12 rounded-full bg-ink" />
+          </div>
+          <div className="mt-2 grid grid-cols-[52px_1fr] gap-2">
+            <div className="space-y-1.5 border-r border-black/6 pr-2">
+              {[0, 1, 2].map((item) => (
+                <div key={item} className="h-1.5 rounded-full bg-black/6" />
+              ))}
+            </div>
+            <div className="space-y-1.5">
+              {slots.slice(0, 3).map((slot, index) => (
+                <div
+                  key={slot.label}
+                  className={`rounded-lg border border-black/6 bg-surface-muted/80 px-2 py-1.5 ${
+                    index === 0 ? "min-h-10" : "min-h-7"
+                  }`}
+                >
+                  <p className="truncate text-[9px] font-semibold text-ink/50">
+                    {slot.label}
+                  </p>
+                  <p className="mt-0.5 line-clamp-2 text-[9px] leading-snug text-ink/70">
+                    {slot.decision}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -38,11 +38,13 @@ export function MockupPhaseView({ phase, slot }: MockupPhaseViewProps) {
   if (slot === "panel") {
     return (
       <div className="space-y-4">
-        <div className="flex flex-wrap gap-4">
+        <div className="flex flex-wrap items-stretch gap-4">
           <MockPreview slots={mockSlots} />
-          <div className="flex min-w-[140px] flex-1 flex-col items-center justify-center rounded-lg border border-dashed border-black/15 bg-paper/40 px-4 py-6">
-            <p className="text-[11px] text-ink/40">参考画面</p>
-            <p className="mt-1 text-[10px] text-ink/30">{phase.referenceSlot.note}</p>
+          <div className="blueprint-grid flex min-w-[160px] flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-black/10 bg-white/70 px-4 py-6">
+            <p className="text-[11px] font-semibold text-ink/40">参考画面</p>
+            <p className="mt-1 max-w-[220px] text-center text-[10px] leading-relaxed text-ink/40">
+              {phase.referenceSlot.note}
+            </p>
           </div>
         </div>
       </div>

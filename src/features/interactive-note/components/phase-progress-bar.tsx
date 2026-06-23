@@ -6,7 +6,10 @@ export function PhaseProgressBar() {
   const { content, viewPhaseId, getPhaseStatus, navigatePhase } = useNoteState();
 
   return (
-    <nav aria-label="フェーズ進捗" className="flex min-w-0 flex-1 items-center gap-0.5">
+    <nav
+      aria-label="フェーズ進捗"
+      className="flex min-w-0 flex-1 items-start gap-1 rounded-xl border border-black/6 bg-white/60 p-1.5 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]"
+    >
       {content.phases.map((phase, index) => {
         const status = getPhaseStatus(phase.id);
         const isClickable = status !== "locked";
@@ -14,37 +17,39 @@ export function PhaseProgressBar() {
         const isLast = index === content.phases.length - 1;
 
         return (
-          <div key={phase.id} className="flex min-w-0 flex-1 items-center gap-0.5">
+          <div key={phase.id} className="flex min-w-0 flex-1 items-center gap-1">
             <button
               type="button"
               disabled={!isClickable}
               title={phase.title}
               onClick={() => navigatePhase(phase.id)}
-              className={`group flex min-w-0 flex-1 flex-col items-center gap-1 rounded-md px-1 py-1 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 ${
-                isClickable ? "cursor-pointer hover:bg-black/3" : "cursor-default"
+              className={`group flex min-w-0 flex-1 flex-col items-start gap-1 rounded-lg px-2 py-1.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 ${
+                isCurrent
+                  ? "bg-white shadow-sm"
+                  : isClickable
+                    ? "cursor-pointer hover:bg-white/60"
+                    : "cursor-default"
               }`}
             >
               <span
-                className={`flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold transition-colors ${
+                className={`flex h-1.5 w-full overflow-hidden rounded-full bg-black/6 transition-colors ${
                   status === "locked"
-                    ? "bg-rail-locked text-ink/40"
+                    ? ""
                     : isCurrent
-                      ? "ring-2 ring-primary/30 ring-offset-1"
+                      ? "ring-1 ring-primary/20"
                       : ""
                 }`}
                 style={
                   status !== "locked"
                     ? {
-                        backgroundColor: isCurrent ? phase.color : `${phase.color}33`,
-                        color: isCurrent ? "white" : phase.color,
+                        backgroundColor: isCurrent ? phase.color : `${phase.color}38`,
                       }
                     : undefined
                 }
-              >
-                {index + 1}
-              </span>
+                aria-hidden
+              />
               <span
-                className={`hidden max-w-full truncate text-[10px] leading-tight sm:block ${
+                className={`flex max-w-full items-center gap-1 truncate text-[10px] leading-tight ${
                   isCurrent
                     ? "font-semibold text-ink"
                     : status === "done"
@@ -52,12 +57,15 @@ export function PhaseProgressBar() {
                       : "text-ink/30"
                 }`}
               >
-                {phase.title.split(" — ")[0]}
+                <span className="font-mono text-[9px] text-ink/40">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="hidden truncate sm:inline">{phase.title.split(" — ")[0]}</span>
               </span>
             </button>
             {!isLast && (
               <span
-                className={`h-0.5 w-2 shrink-0 sm:w-4 ${
+                className={`mt-2.5 h-px w-2 shrink-0 sm:w-4 ${
                   status === "done" ? "bg-rail-connected" : "bg-rail-locked"
                 }`}
                 aria-hidden

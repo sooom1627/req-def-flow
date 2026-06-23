@@ -31,10 +31,10 @@ export function PhaseShell({
 
   return (
     <section id={`phase-${phaseId}`} className="space-y-4">
-      <header className="space-y-1">
+      <header className="rounded-2xl border border-black/6 bg-white/70 px-4 py-4 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
         <div className="flex flex-wrap items-center gap-2">
           <span
-            className="size-2 shrink-0 rounded-full"
+            className="size-2.5 shrink-0 rounded-full shadow-[0_0_0_3px_rgb(0_0_0/0.04)]"
             style={{ backgroundColor: color }}
             aria-hidden
           />
@@ -42,14 +42,16 @@ export function PhaseShell({
             {title}
           </h2>
           {status === "done" && (
-            <span className="rounded-full bg-black/5 px-2 py-0.5 text-[10px] font-semibold text-ink/50">
+            <span className="rounded-full border border-black/6 bg-white px-2 py-0.5 text-[10px] font-semibold text-ink/50">
               完了
             </span>
           )}
         </div>
-        <p className="text-[11px] text-ink/40">成果物: {output}</p>
+        <p className="mt-1.5 text-[11px] font-medium text-ink/40">成果物: {output}</p>
         {summary && (
-          <p className="text-[13px] leading-relaxed text-ink/60">{summary}</p>
+          <p className="mt-3 border-t border-black/6 pt-3 text-[13px] leading-relaxed text-ink/70">
+            {summary}
+          </p>
         )}
       </header>
 

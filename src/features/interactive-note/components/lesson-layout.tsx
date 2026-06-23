@@ -8,8 +8,8 @@ function Header({ children }: { children: ReactNode }) {
 
 function Text({ children }: { children: ReactNode }) {
   return (
-    <div className="w-full overflow-y-auto border-black/6 px-6 py-6 md:w-[45%] md:shrink-0 md:border-r md:px-8 md:py-8">
-      {children}
+    <div className="w-full overflow-y-auto border-black/6 bg-white/60 px-6 py-6 md:w-[42%] md:shrink-0 md:border-r md:px-8 md:py-8">
+      <div className="mx-auto max-w-[520px]">{children}</div>
     </div>
   );
 }
@@ -21,10 +21,12 @@ type PanelProps = {
 
 function Panel({ children, footer }: PanelProps) {
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-paper/30 max-md:min-h-[50vh]">
-      <div className="flex-1 overflow-y-auto px-6 py-6 md:px-8 md:py-8">{children}</div>
+    <div className="surface-grid flex min-h-0 flex-1 flex-col max-md:min-h-[50vh]">
+      <div className="flex-1 overflow-y-auto px-5 py-5 md:px-8 md:py-8">
+        <div className="mx-auto max-w-[860px]">{children}</div>
+      </div>
       {footer && (
-        <div className="flex w-full shrink-0 justify-end border-t border-black/6 bg-panel/95 px-6 py-4 backdrop-blur-sm md:px-8">
+        <div className="flex w-full shrink-0 justify-end border-t border-black/6 bg-white/80 px-6 py-4 backdrop-blur-xl md:px-8">
           {footer}
         </div>
       )}
@@ -39,8 +41,8 @@ type LessonLayoutProps = {
 
 function LessonLayoutRoot({ header, children }: LessonLayoutProps) {
   return (
-    <div className="flex h-full flex-col overflow-hidden">
-      <header className="shrink-0 border-b border-black/6 bg-panel px-4 py-3 md:px-6">
+    <div className="flex h-full flex-col overflow-hidden bg-canvas">
+      <header className="shrink-0 border-b border-black/6 bg-white/80 px-4 py-3 backdrop-blur-xl md:px-6">
         {header}
       </header>
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">{children}</div>

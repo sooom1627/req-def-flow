@@ -10,7 +10,7 @@ function MetaChips() {
       {[NOTE_META.duration, NOTE_META.phases, NOTE_META.audience].map((chip) => (
         <span
           key={chip}
-          className="rounded-full bg-black/5 px-2.5 py-0.5 text-[11px] font-medium text-ink/60"
+          className="rounded-full border border-black/6 bg-white/70 px-2.5 py-1 text-[11px] font-medium text-ink/60 shadow-[0_1px_0_rgb(255_255_255/0.75)_inset]"
         >
           {chip}
         </span>
@@ -23,10 +23,12 @@ export function CaseSelectScreen() {
   const { selectCase } = useCaseSelection();
 
   return (
-    <div className="h-full overflow-y-auto bg-canvas">
+    <div className="surface-grid h-full overflow-y-auto">
       <div className="mx-auto max-w-[640px] space-y-6 px-6 py-8">
         <div className="space-y-3">
-          <p className="text-[11px] font-semibold text-ink/50">{NOTE_META.productName}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/40">
+            {NOTE_META.productName}
+          </p>
           <div className="space-y-1">
             <h1 className="text-[21px] font-semibold tracking-[-0.02em] text-ink">
               {NOTE_META.title}
@@ -39,7 +41,7 @@ export function CaseSelectScreen() {
 
         <div className="space-y-3">
           <p className="text-[11px] font-semibold text-ink/50">題材を選ぶ</p>
-          <ul className="divide-y divide-black/6 rounded-lg border border-black/6 bg-panel">
+          <ul className="fine-card divide-y divide-black/6 overflow-hidden rounded-2xl">
             {CASE_CATALOG.map((entry) => (
               <li key={entry.id}>
                 <button
@@ -52,7 +54,7 @@ export function CaseSelectScreen() {
                       <span className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
                         {entry.name}
                       </span>
-                      <span className="rounded-full bg-primary/8 px-2 py-0.5 text-[10px] font-semibold text-primary">
+                      <span className="rounded-full border border-primary/10 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
                         {entry.theme}
                       </span>
                     </div>

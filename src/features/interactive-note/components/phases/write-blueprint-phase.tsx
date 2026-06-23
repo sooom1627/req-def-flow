@@ -275,8 +275,8 @@ export function WriteBlueprintPhaseView({ phase, slot }: WriteBlueprintPhaseView
         resolutions={stumbleResolutions}
       />
 
-      <div className="mb-4 rounded-lg bg-paper/60 px-3 py-2">
-        <p className="text-[11px] font-semibold text-ink/50">{content.engine.name}</p>
+      <div className="mb-4 rounded-2xl border border-black/6 bg-white/70 px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+        <p className="text-[11px] font-semibold text-ink/40">{content.engine.name}</p>
         <p className="mt-0.5 text-[13px] text-ink/70">
           {content.engine.loop.join(" → ")}
         </p>

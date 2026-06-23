@@ -79,7 +79,7 @@ type LaneLabelProps = {
 
 function LaneLabel({ label }: LaneLabelProps) {
   return (
-    <div className="flex items-center justify-center px-1 py-2 text-center text-[11px] font-semibold text-ink/50">
+    <div className="flex items-center justify-center rounded-lg bg-black/3 px-1 py-2 text-center text-[10px] font-semibold text-ink/40">
       {label}
     </div>
   );
@@ -107,22 +107,24 @@ function BlueprintCell({
   flag,
 }: BlueprintCellProps) {
   const isBackstage = lane === "backstage";
+  const baseCell =
+    "min-h-[46px] rounded-xl border px-2.5 py-2 text-center text-[12px] leading-snug shadow-[0_1px_0_rgb(255_255_255/0.8)_inset] transition-colors";
 
   const cellClass =
     mode === "to_be" && lane === "action" && isActive
-      ? "rounded-lg border border-primary/30 bg-primary/5 px-2 py-2 text-center text-[12px] leading-snug text-ink ring-1 ring-primary/20"
+      ? `${baseCell} border-primary/30 bg-primary/10 text-ink ring-1 ring-primary/20`
       : mode === "to_be" && lane === "action" && isWritten
-        ? "rounded-lg border border-black/10 bg-white px-2 py-2 text-center text-[12px] leading-snug text-ink/50"
+        ? `${baseCell} border-black/8 bg-white/80 text-ink/50`
         : mode === "to_be" && lane === "touchpoint" && isActive
-          ? "rounded-lg border border-primary/25 border-t-primary/40 bg-primary/5 px-2 py-2 text-center text-[12px] leading-snug text-ink ring-1 ring-primary/15"
+          ? `${baseCell} border-primary/25 bg-primary/5 text-ink ring-1 ring-primary/15`
           : isBackstage
-            ? "rounded-lg border border-dashed border-black/15 bg-paper/50 px-2 py-2 text-center text-[12px] leading-snug text-ink/70"
+            ? `${baseCell} border-dashed border-black/10 bg-surface-muted/80 text-ink/60`
             : lane === "touchpoint"
-              ? "rounded-lg border border-black/8 bg-paper/40 px-2 py-2 text-center text-[12px] leading-snug text-ink/70"
-              : "rounded-lg border border-black/10 bg-white px-2 py-2 text-center text-[12px] leading-snug text-ink";
+              ? `${baseCell} border-black/6 bg-surface-muted/80 text-ink/60`
+              : `${baseCell} border-black/8 bg-white/90 text-ink`;
 
   return (
-    <div className={`flex min-w-0 flex-col items-stretch ${cellClass}`}>
+    <div className={`flex min-w-0 flex-col items-stretch justify-center ${cellClass}`}>
       <span className="w-full text-center">{text}</span>
       {mode === "as_is" &&
         showStumbles &&
@@ -147,11 +149,11 @@ function LineOfVisibility({ visible, transitionClass }: LineOfVisibilityProps) {
       className={`col-span-full flex items-center gap-2 py-1 ${transitionClass}`}
       style={{ gridColumn: "1 / -1" }}
     >
-      <div className="h-px flex-1 border-t border-dashed border-black/20" />
-      <span className="shrink-0 text-[10px] text-ink/40">
+      <div className="h-px flex-1 border-t border-dashed border-black/10" />
+      <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] text-ink/40">
         可視化のライン (line of visibility)
       </span>
-      <div className="h-px flex-1 border-t border-dashed border-black/20" />
+      <div className="h-px flex-1 border-t border-dashed border-black/10" />
     </div>
   );
 }
@@ -208,7 +210,7 @@ export function ServiceBlueprint({
   }
 
   return (
-    <div className={`w-full overflow-x-auto ${transitionClass}`}>
+    <div className={`fine-card blueprint-grid w-full overflow-x-auto rounded-2xl p-3 ${transitionClass}`}>
       <div
         className="grid w-full min-w-[360px] gap-x-1.5 gap-y-2"
         style={{ gridTemplateColumns }}
@@ -219,7 +221,9 @@ export function ServiceBlueprint({
             {columns.map((column, index) => (
               <div key={`time-${column.id}`} className="min-w-0">
                 {index === columns.length - 1 && (
-                  <p className="text-right text-[10px] text-ink/40">時間の流れ →</p>
+                  <p className="rounded-full bg-white/80 px-2 py-0.5 text-right text-[10px] text-ink/40">
+                    時間の流れ →
+                  </p>
                 )}
               </div>
             ))}

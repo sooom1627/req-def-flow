@@ -29,7 +29,7 @@ export function ResetButton({ label = "最初から" }: ResetButtonProps) {
       <button
         type="button"
         onClick={openDialog}
-        className="h-7 rounded-full bg-black/5 px-3 text-[11px] font-semibold text-ink/70 transition-colors hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+        className="h-7 rounded-full border border-black/6 bg-white/70 px-3 text-[11px] font-semibold text-ink/60 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
       >
         {label}
       </button>
@@ -40,7 +40,7 @@ export function ResetButton({ label = "最初から" }: ResetButtonProps) {
         aria-labelledby="reset-dialog-title"
         aria-describedby="reset-dialog-desc"
         onCancel={closeDialog}
-        className="fixed inset-0 m-auto w-[min(100%-2rem,360px)] rounded-lg border border-black/6 bg-panel p-0 shadow-lg backdrop:bg-black/20 open:flex open:flex-col"
+        className="fixed inset-0 m-auto w-[min(100%-2rem,360px)] rounded-2xl border border-black/6 bg-panel p-0 shadow-xl backdrop:bg-black/20 open:flex open:flex-col"
       >
         <div className="space-y-4 px-5 py-4">
           <div className="space-y-2">
@@ -59,14 +59,14 @@ export function ResetButton({ label = "最初から" }: ResetButtonProps) {
             <button
               type="button"
               onClick={closeDialog}
-              className="h-7 rounded-full bg-black/5 px-3 text-[11px] font-semibold text-ink/70 transition-colors hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+              className="h-7 rounded-full border border-black/6 bg-white px-3 text-[11px] font-semibold text-ink/70 transition-colors hover:bg-black/3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
             >
               キャンセル
             </button>
             <button
               type="button"
               onClick={handleConfirm}
-              className="h-7 rounded-full bg-black/5 px-3 text-[11px] font-semibold text-primary transition-colors hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+              className="h-7 rounded-full bg-ink px-3 text-[11px] font-semibold text-white transition-colors hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
             >
               やり直す
             </button>

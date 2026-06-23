@@ -34,12 +34,12 @@ export function RulesPhaseView({ phase, slot }: RulesPhaseViewProps) {
 
   if (slot === "panel") {
     return (
-      <div className="space-y-3">
+      <div className="fine-card space-y-3 rounded-2xl p-4">
         {phase.rules.map((rule) => (
           <div key={rule.key} className="flex items-center gap-3">
             <label
               htmlFor={`rule-${rule.key}`}
-              className="w-28 shrink-0 text-[13px] text-ink/70"
+              className="w-28 shrink-0 text-[13px] font-medium text-ink/70"
             >
               {rule.element} — {rule.label}
             </label>
@@ -48,7 +48,7 @@ export function RulesPhaseView({ phase, slot }: RulesPhaseViewProps) {
               type="text"
               value={values[rule.key] ?? rule.default}
               onChange={(e) => updateRule(rule.key, e.target.value)}
-              className="flex-1 rounded border border-black/10 bg-white px-2 py-1 text-[13px] text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+              className="h-9 flex-1 rounded-xl border border-black/8 bg-white px-3 text-[13px] text-ink shadow-[0_1px_0_rgb(255_255_255/0.8)_inset] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
             />
             {rule.suffix && (
               <span className="text-[13px] text-ink/50">{rule.suffix}</span>
@@ -67,8 +67,8 @@ export function RulesPhaseView({ phase, slot }: RulesPhaseViewProps) {
       output="ルール"
       summary="システム要件を入力しました"
     >
-      <div className="rounded-lg bg-paper/60 px-3 py-2">
-        <p className="text-[11px] font-semibold text-ink/50">一本線</p>
+      <div className="rounded-2xl border border-black/6 bg-white/70 px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+        <p className="text-[11px] font-semibold text-ink/40">一本線</p>
         <div className="mt-2 flex flex-wrap items-center gap-1 text-[12px] text-ink/70">
           {phase.trace.map((item, index) => (
             <span key={item.layer} className="flex items-center gap-1">
