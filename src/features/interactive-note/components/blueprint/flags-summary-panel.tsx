@@ -11,10 +11,10 @@ type FlagsSummaryPanelProps = {
 export function FlagsSummaryPanel({ phase, flags }: FlagsSummaryPanelProps) {
   return (
     <div className="rounded-lg bg-paper/60 px-4 py-3">
-      <p className="text-[11px] font-semibold text-ink/50">論点（出口）</p>
+      <p className="text-[11px] font-semibold text-ink/50">論点（成果物）</p>
       {flags.length === 0 ? (
         <p className="mt-2 text-[13px] italic text-ink/60">
-          書き切りの途中で立った論点はありません
+          書き切りの途中で残した論点はありません
         </p>
       ) : (
         <ul className="mt-2 space-y-2">

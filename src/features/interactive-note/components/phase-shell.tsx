@@ -47,7 +47,7 @@ export function PhaseShell({
             </span>
           )}
         </div>
-        <p className="text-[11px] text-ink/40">出口: {output}</p>
+        <p className="text-[11px] text-ink/40">成果物: {output}</p>
         {summary && (
           <p className="text-[13px] leading-relaxed text-ink/60">{summary}</p>
         )}

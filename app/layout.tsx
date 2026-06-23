@@ -1,7 +1,7 @@
+import { NOTE_META } from "@/src/features/interactive-note/content/note-meta";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { NoteAppShell } from "@/src/features/interactive-note/components/note-app-shell";
-import content from "@/src/features/interactive-note/content/content.json";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: content.meta.title,
-  description: content.meta.subtitle,
+  title: `${NOTE_META.productName} — ${NOTE_META.title}`,
+  description: NOTE_META.subtitle,
 };
 
 export default function RootLayout({

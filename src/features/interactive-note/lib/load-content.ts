@@ -1,21 +1,37 @@
-import rawContent from "@/src/features/interactive-note/content/content.json";
+import {
+  CASE_CATALOG,
+  getCaseRawContent,
+  isCaseId,
+  type CaseCatalogEntry,
+  type CaseId,
+} from "@/src/features/interactive-note/content/cases/catalog";
 import {
   contentSchema,
   type Content,
 } from "@/src/features/interactive-note/schema/content-schema";
 
-let cachedContent: Content | null = null;
+const contentCache = new Map<CaseId, Content>();
 
-export function loadContent(): Content {
-  if (cachedContent) return cachedContent;
+export function listCases(): CaseCatalogEntry[] {
+  return CASE_CATALOG;
+}
 
-  const result = contentSchema.safeParse(rawContent);
+export function loadContent(caseId: CaseId): Content {
+  const cached = contentCache.get(caseId);
+  if (cached) return cached;
+
+  const raw = getCaseRawContent(caseId);
+  const result = contentSchema.safeParse(raw);
   if (!result.success) {
     throw new Error(
-      `Invalid content.json: ${result.error.issues.map((i) => i.message).join(", ")}`,
+      `Invalid content for case "${caseId}": ${result.error.issues.map((i) => i.message).join(", ")}`,
     );
   }
 
-  cachedContent = result.data;
-  return cachedContent;
+  contentCache.set(caseId, result.data);
+  return result.data;
+}
+
+export function parseCaseId(value: string): CaseId | null {
+  return isCaseId(value) ? value : null;
 }

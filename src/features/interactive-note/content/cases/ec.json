@@ -1,0 +1,306 @@
+{
+  "version": "0.1",
+  "id": "upstream-note-ec",
+  "meta": {
+    "title": "上流工程を、操作しながら学ぶ",
+    "subtitle": "企画からシステム要件まで、5フェーズで体験。前の成果物を次の入力にしながら、開発へ渡せる形に整理します。",
+    "audience": "開発フロー未経験の業務側 / 新任PO",
+    "value": "企画からシステム要件までの流れを、操作しながら理解できる",
+    "premise": {
+      "overview": "企画からシステム要件までの上流工程を、操作しながら学べるインタラクティブノートです。各フェーズで何を作り、前の成果物が次の入力になるかを、一本通しで体験できます。",
+      "challenge": "スライドや文書ではフェーズが分断され、依存関係が伝わりにくい。座学だけでは、企画・要件・デザインの境目で何をすべきかがイメージしにくい。"
+    },
+    "intro": {
+      "term": "サービスブループリント",
+      "plain": "ユーザーの行動を時間順に並べ、その裏で何が動いているかまで描いた『体験の設計図』。並べてみると、企画だけでは見えなかったつまずきが浮かぶ。"
+    },
+    "theme": "カテゴリ表記の最適化",
+    "sampleNote": "このノートで学ぶのは開発の進め方です。題材の『ECサイト』は、流れを体験するための例です。"
+  },
+  "engine": {
+    "name": "深掘り（共通ステップ）",
+    "loop": ["深掘り", "気づき", "更新"],
+    "zoomLevels": ["① ざっくり", "② アクション", "③ 裏側まで"],
+    "note": "企画と要件は同じ深掘り。違うのは成果物だけ（企画=課題 / 要件=論点）。"
+  },
+  "case": {
+    "name": "ECサイト",
+    "overview": "ユーザーが商品を探して購入するECサイト。トップのカテゴリから目的の商品の棚にたどり着く導線がある。",
+    "challenge": "カテゴリ経由の購入が想定ほど伸びず、CVにつながっていない。",
+    "toBe": "分かりやすいカテゴリ名で、ユーザーが迷わず目的の商品の棚にたどり着ける",
+    "kpi": "カテゴリ経由CVR 2% → 5%"
+  },
+  "phases": [
+    {
+      "id": "planning",
+      "kind": "discovery_loop",
+      "title": "企画 — なぜ・何をやる",
+      "color": "#D98E26",
+      "mode": "as_is",
+      "output": "課題",
+      "asis": {
+        "narrative": "ユーザーはトップからカテゴリを選んで商品を探す。しかし目的の商品にたどり着く前に離脱してしまう人が多い。"
+      },
+      "actions": [
+        {
+          "id": "write_asis",
+          "label": "現状の体験（As Is）を書く",
+          "hint": "今の体験を、ユーザー目線の文章にする",
+          "nextLabel": "次: ユーザーの本当の課題を深掘りする"
+        },
+        {
+          "id": "blueprint",
+          "label": "ユーザーの本当の課題を深掘りする",
+          "hint": "行動の流れを並べると、文章だけでは見えなかったつまずきが浮かぶ",
+          "nextLabel": "次: もう一段深掘りする"
+        },
+        {
+          "id": "detail",
+          "label": "ブループリントをもう一段深掘りする",
+          "hint": "行動レベル→裏側まで見て、本当の課題の手がかりを探す",
+          "nextLabel": "次: つまずきから課題を定める"
+        },
+        {
+          "id": "issues",
+          "label": "つまずきから課題を定める",
+          "hint": "つまずきから見えた課題を確認する",
+          "nextLabel": null
+        }
+      ],
+      "blueprint": {
+        "coarseColumnIds": ["c1", "c2", "c5"],
+        "detailColumnIds": ["c1", "c2", "c3", "c4", "c5"],
+        "columns": [
+          { "id": "c1", "action": "トップでカテゴリを選ぶ", "touchpoint": "カテゴリメニュー", "backstage": "カテゴリマスタ" },
+          { "id": "c2", "action": "商品一覧を見る", "touchpoint": "商品一覧", "backstage": "検索インデックス" },
+          { "id": "c3", "action": "想定と違い戻る", "touchpoint": "商品一覧", "backstage": "行動ログ" },
+          { "id": "c4", "action": "別カテゴリを探し直す", "touchpoint": "カテゴリメニュー", "backstage": "カテゴリツリー" },
+          { "id": "c5", "action": "買わずに離脱", "touchpoint": "離脱", "backstage": "離脱計測" }
+        ],
+        "stumbles": [
+          {
+            "id": "a",
+            "layer": "action",
+            "columnId": "c1",
+            "label": "カテゴリ名がピンとこない",
+            "fills": { "where": "トップのカテゴリ" }
+          },
+          {
+            "id": "b",
+            "layer": "action",
+            "columnId": "c3",
+            "label": "開くと想定と違う商品が並ぶ",
+            "fills": { "scene": "商品一覧を見た場面" }
+          },
+          {
+            "id": "c",
+            "layer": "backstage",
+            "columnId": "c1",
+            "label": "カテゴリ名が社内用語のまま",
+            "fills": { "cause": "カテゴリマスタ", "reason": "ユーザー向けの名称に変換されていないこと" }
+          }
+        ]
+      },
+      "panelCopy": {
+        "zoom2HeaderTitle": "接点まで見えています",
+        "zoom2HeaderBody": "フッターの「もう一段細かく見る」で裏側を表示し、つまずきの手がかりを探します",
+        "zoom2PromptTitle": "裏側まで表示する",
+        "zoom2PromptBody": "接点の下に裏側が現れ、行動だけでは見えなかったつまずきが浮かびます。",
+        "zoomDeeperLabel": "もう一段細かく見る",
+        "zoom3InfoTitle": "裏側が見えました",
+        "zoom3InfoBody": "赤いマーカーが「つまずき」です。行動で見えたことと、裏側でわかる原因がつながります。",
+        "stumbleSelectTitle": "つまずきから課題が見えてきた",
+        "stumbleSelectBody": "赤いマーカーで見つけたつまずきが、下の課題文に反映されています。"
+      },
+      "problem": {
+        "initial": "なんとなく、ユーザーが商品探しで離脱してしまう…気がする",
+        "template": "ユーザーは【{where}】の【{scene}】でつまづき、それは【{cause}】の【{reason}】が課題",
+        "blanks": ["where", "scene", "cause", "reason"],
+        "completeWhen": ["where", "cause"]
+      }
+    },
+    {
+      "id": "req_write",
+      "kind": "write_blueprint",
+      "title": "要件 ① 書く — To Beを書き切る",
+      "color": "#6A5BC2",
+      "mode": "to_be",
+      "output": "論点",
+      "rule": "書いている途中は解かない。引っかかりは論点として残すだけ。",
+      "toBe": {
+        "narrative": "ユーザーは分かりやすいカテゴリ名を見てすぐ目的の棚を選べる。階層を迷わず辿り、欲しい商品にたどり着いて購入できる。"
+      },
+      "steps": [
+        {
+          "id": "write_tobe",
+          "label": "To Beを文章で書く",
+          "hint": "目指す体験を、ユーザー目線の文章にする",
+          "nextLabel": "次: To Beの行動フローを並べる"
+        },
+        {
+          "id": "blueprint",
+          "label": "To Beの行動フローを並べる",
+          "hint": "理想の行動を時間順に並べると、要件の全体像が見える",
+          "nextLabel": "次: もう一段深掘りして書き切る"
+        },
+        {
+          "id": "detail",
+          "label": "ブループリントを深掘りして書き切る",
+          "hint": "行動→裏側まで見ながら、各アクションを1つずつ書き切る",
+          "nextLabel": "次: 論点を確認する"
+        },
+        {
+          "id": "flags",
+          "label": "残した論点を確認する",
+          "hint": "書き切りの途中で残した論点を確認する（この場では解かない）",
+          "nextLabel": null
+        }
+      ],
+      "blueprint": {
+        "coarseColumnIds": ["t1", "t2", "t4"],
+        "detailColumnIds": ["t1", "t2", "t3", "t4"],
+        "columns": [
+          { "id": "t1", "action": "分かりやすいカテゴリ名を見る", "touchpoint": "カテゴリメニュー", "backstage": "カテゴリ表記ルール" },
+          { "id": "t2", "action": "目的のカテゴリを選ぶ", "touchpoint": "商品一覧", "backstage": "検索API" },
+          { "id": "t3", "action": "階層を辿って絞る", "touchpoint": "階層ナビ", "backstage": "カテゴリツリー" },
+          { "id": "t4", "action": "商品を選んで購入する", "touchpoint": "カート", "backstage": "注文API" }
+        ]
+      },
+      "writeActions": [
+        {
+          "columnId": "t1",
+          "act": "分かりやすいカテゴリ名を見る",
+          "flag": { "id": "list", "q": "カテゴリ名の見せ方は？" },
+          "resolvesStumbleId": "a"
+        },
+        {
+          "columnId": "t2",
+          "act": "目的のカテゴリを選ぶ",
+          "flag": null,
+          "resolvesStumbleId": "b"
+        },
+        {
+          "columnId": "t3",
+          "act": "階層を辿って絞る",
+          "flag": { "id": "prog", "q": "階層のたどり方は？" }
+        },
+        { "columnId": "t4", "act": "商品を選んで購入する", "flag": null }
+      ],
+      "panelCopy": {
+        "zoom2HeaderTitle": "接点まで見えています",
+        "zoom2HeaderBody": "フッターの「もう一段細かく見る」で裏側を表示してから、アクションを確定します",
+        "zoom2PromptTitle": "裏側まで表示する",
+        "zoom2PromptBody": "接点の下に、画面の裏で動いている処理（カテゴリ表記ルール、カテゴリツリーなど）が現れます。操作はフッターから進めてください。",
+        "zoomDeeperLabel": "もう一段細かく見る",
+        "confirmHeaderTitle": "行動を要件に含める",
+        "confirmHeaderBody": "ハイライトの行動を読み、フッターから要件として採用してください",
+        "confirmHeaderBodyLast": "最後の行動です。フッターから採用すると書き切りが完了します",
+        "confirmTitle": "今見ている行動",
+        "confirmHint": "この行動を To Be の要件として採用します",
+        "confirmHintLast": "これで全行動を要件として書き切ります",
+        "flagPreviewPrefix": "採用すると論点として残ります:",
+        "zoom3InfoTitle": "裏側が見えました",
+        "zoom3InfoBody": "各列の「裏側」は、画面の裏で動いている処理です。",
+        "allDoneTitle": "書き切り完了",
+        "allDoneBody": "フッターから論点を確認するステップへ進めます",
+        "resolveInlineTemplate": "企画で見つけた『{stumble}』を、この行動で解消します",
+        "resolveTableTitle": "課題（As Is）と To Be 行動の対応"
+      },
+      "completeWhen": "all_written"
+    },
+    {
+      "id": "req_decide",
+      "kind": "resolve_issues",
+      "title": "要件 ② 決める — 論点を解決する",
+      "color": "#6A5BC2",
+      "rule": "前のフェーズで残した論点を、1つずつ解く。参考画面から選ぶ。",
+      "panelCopy": {
+        "selectTitle": "参考画面から選ぶ",
+        "selectBody": "参考画面を比べて、要件に合う案を選んでください。"
+      },
+      "issues": [
+        {
+          "id": "list",
+          "title": "カテゴリ名の見せ方",
+          "options": [
+            { "key": "言い換え", "desc": "社内用語をユーザー語に言い換える", "imageUrl": "" },
+            { "key": "アイコン併記", "desc": "名前にアイコンを添えて直感的に", "imageUrl": "" },
+            { "key": "商品例併記", "desc": "「例: スニーカー」と中身を添える", "imageUrl": "" }
+          ]
+        },
+        {
+          "id": "prog",
+          "title": "階層のたどり方",
+          "options": [
+            { "key": "パンくず", "desc": "今どの階層かを常に表示", "imageUrl": "" },
+            { "key": "1画面1階層", "desc": "一度に1階層だけ見せる", "imageUrl": "" },
+            { "key": "人気を前面", "desc": "よく使う子カテゴリを先に出す", "imageUrl": "" }
+          ]
+        }
+      ],
+      "completeWhen": "all_decided"
+    },
+    {
+      "id": "mock",
+      "kind": "mockup",
+      "title": "デザインモック — 図形で具体化",
+      "color": "#2C9883",
+      "device": "mobile",
+      "bindings": {
+        "list": {
+          "source": "decision:list",
+          "render": { "言い換え": "rename", "アイコン併記": "icon", "商品例併記": "example" }
+        },
+        "progress": {
+          "source": "decision:prog",
+          "render": { "パンくず": "breadcrumb", "1画面1階層": "single-level", "人気を前面": "popular-first" }
+        }
+      },
+      "referenceSlot": {
+        "note": "選んだ案に近い参考画面を横に置く",
+        "imageUrl": ""
+      },
+      "completeWhen": "always"
+    },
+    {
+      "id": "system_req",
+      "kind": "rules",
+      "title": "システム要件 — ルールをぶら下げる",
+      "color": "#7C8499",
+      "rules": [
+        { "key": "max", "element": "カテゴリ", "label": "最大表示件数", "default": "12", "suffix": "件" },
+        { "key": "empty", "element": "カテゴリ", "label": "0件のとき", "default": "「該当なし」を表示" },
+        { "key": "sync", "element": "カテゴリ", "label": "名称更新タイミング", "default": "マスタ改定のたび" }
+      ],
+      "trace": [
+        { "layer": "目標", "from": "case.kpi" },
+        { "layer": "論点", "from": "decisions" },
+        { "layer": "画面", "value": "カテゴリ名＋階層" },
+        { "layer": "ルール", "from": "rules.max" }
+      ]
+    }
+  ],
+  "ui": {
+    "gating": "linear",
+    "rail": { "connectedColor": "#2C9883", "lockedColor": "#C9D0DE" },
+    "palette": {
+      "planning": "#D98E26",
+      "requirements": "#6A5BC2",
+      "design": "#2C9883",
+      "system": "#7C8499",
+      "stumble": "#D9554F",
+      "paper": "#E9ECF3",
+      "panel": "#FBFCFE",
+      "ink": "#161B29"
+    },
+    "motion": { "respectReducedMotion": true },
+    "labels": {
+      "addStumble": "課題に追加する",
+      "addedStumble": "追加済",
+      "originalChallenge": "元々の課題感",
+      "discoveredChallenge": "今見えた課題感",
+      "confirmWriteAction": "確認して次へ",
+      "confirmWriteActionLast": "書き切って次へ"
+    }
+  }
+}

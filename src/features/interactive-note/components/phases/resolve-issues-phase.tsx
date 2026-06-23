@@ -1,6 +1,7 @@
 "use client";
 
 import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
+import { PanelInfoCard } from "@/src/features/interactive-note/components/blueprint/panel-info-card";
 import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
@@ -42,9 +43,13 @@ export function ResolveIssuesPhaseView({ phase, slot }: ResolveIssuesPhaseViewPr
   if (slot === "panel") {
     return (
       <div className="space-y-4">
+        <PanelInfoCard
+          title={phase.panelCopy.selectTitle}
+          body={phase.panelCopy.selectBody}
+        />
         {relevantIssues.length === 0 ? (
           <p className="text-[13px] text-ink/50">
-            要件①で旗が立った論点がありません。
+            前のフェーズで残した論点はありません。
           </p>
         ) : (
           relevantIssues.map((issue) => (
@@ -69,7 +74,7 @@ export function ResolveIssuesPhaseView({ phase, slot }: ResolveIssuesPhaseViewPr
                       <p className="text-[13px] font-medium text-ink">{option.key}</p>
                       <p className="mt-0.5 text-[11px] text-ink/50">{option.desc}</p>
                       <div className="mt-2 flex h-16 items-center justify-center rounded bg-paper/80 text-[10px] text-ink/30">
-                        実画面スロット
+                        参考画面
                       </div>
                     </button>
                   );

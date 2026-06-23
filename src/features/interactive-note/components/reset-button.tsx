@@ -51,7 +51,7 @@ export function ResetButton({ label = "最初から" }: ResetButtonProps) {
               最初からやり直しますか？
             </h2>
             <p id="reset-dialog-desc" className="text-[13px] leading-relaxed text-ink/70">
-              本当に最初からやり直しますか？ すべての進捗が消えます。
+              すべての進捗が消えます。この操作は取り消せません。
             </p>
           </div>
 

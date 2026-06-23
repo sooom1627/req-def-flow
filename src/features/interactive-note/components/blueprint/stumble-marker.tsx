@@ -9,17 +9,14 @@ type StumbleMarkerProps = {
 };
 
 export function StumbleMarker({ stumble, visible }: StumbleMarkerProps) {
-  const { state, content } = useNoteState();
-  const isCarried = state.progress.planning.carriedStumbleIds.includes(stumble.id);
+  const { content } = useNoteState();
   const stumbleColor = content.ui.palette.stumble;
 
   if (!visible) return null;
 
   return (
     <div
-      className={`mt-2 flex w-full items-start gap-1.5 rounded-r border-l-2 px-2 py-1.5 ${
-        isCarried ? "opacity-50" : ""
-      }`}
+      className="mt-2 flex w-full items-start gap-1.5 rounded-r border-l-2 px-2 py-1.5"
       style={{
         borderLeftColor: stumbleColor,
         backgroundColor: `${stumbleColor}14`,
@@ -33,11 +30,7 @@ export function StumbleMarker({ stumble, visible }: StumbleMarkerProps) {
       >
         !
       </span>
-      <span
-        className={`min-w-0 flex-1 text-left text-[11px] leading-snug break-words ${
-          isCarried ? "text-ink/40 line-through" : "text-ink/80"
-        }`}
-      >
+      <span className="min-w-0 flex-1 text-left text-[11px] leading-snug break-words text-ink/80">
         {stumble.label}
       </span>
     </div>

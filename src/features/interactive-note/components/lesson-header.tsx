@@ -11,7 +11,7 @@ export function LessonHeader() {
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-4">
         <h1 className="min-w-0 truncate text-[15px] font-semibold tracking-[-0.01em] text-ink sm:text-[17px]">
-          {content.meta.title}
+          {content.case.name}
         </h1>
         <ResetButton />
       </div>

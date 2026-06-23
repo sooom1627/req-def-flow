@@ -39,7 +39,7 @@ export function getPreviousArtifact(
     case "resolve_issues": {
       const flags = progress.reqWrite.flags;
       return {
-        title: "要件①で立った論点",
+        title: "前のフェーズで残した論点",
         borderColor: prevPhase.color,
         content: {
           type: "list",
@@ -69,15 +69,27 @@ export function getPreviousArtifact(
       };
     }
     case "rules": {
-      const listDecision = progress.reqDecide.decisions.list ?? "未決定";
-      const progDecision = progress.reqDecide.decisions.prog ?? "未決定";
+      const resolvePhase = content.phases.find((item) => item.kind === "resolve_issues");
+      if (!resolvePhase || resolvePhase.kind !== "resolve_issues") return null;
+
+      const flaggedIds = progress.reqWrite.flags.map((flag) => flag.id);
+      const relevantIssues = resolvePhase.issues.filter((issue) =>
+        flaggedIds.includes(issue.id),
+      );
+
+      const summary = relevantIssues
+        .map((issue) => {
+          const decision = progress.reqDecide.decisions[issue.id] ?? "未決定";
+          return `${issue.title}: ${decision}`;
+        })
+        .join(" / ");
 
       return {
         title: "デザインモックの概要",
         borderColor: prevPhase.color,
         content: {
           type: "text",
-          text: `一覧: ${listDecision} / 進捗: ${progDecision}`,
+          text: summary || "未決定",
         },
       };
     }

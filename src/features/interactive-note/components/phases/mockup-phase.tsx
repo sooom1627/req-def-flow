@@ -6,6 +6,10 @@ import { NextStepButton } from "@/src/features/interactive-note/components/next-
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
+import {
+  formatMockSlotsSummary,
+  getMockSlots,
+} from "@/src/features/interactive-note/lib/mock-slots";
 import type { MockupPhase } from "@/src/features/interactive-note/schema/content-schema";
 
 type MockupPhaseViewProps = {
@@ -27,18 +31,17 @@ export function MockupPhaseFooter({ phase }: { phase: MockupPhase }) {
 }
 
 export function MockupPhaseView({ phase, slot }: MockupPhaseViewProps) {
-  const { state } = useNoteState();
-  const { decisions } = state.progress.reqDecide;
-  const listDecision = decisions.list ?? "未決定";
-  const progDecision = decisions.prog ?? "未決定";
+  const { content, state } = useNoteState();
+  const mockSlots = getMockSlots(content, state.progress.reqDecide.decisions);
+  const summary = formatMockSlotsSummary(mockSlots);
 
   if (slot === "panel") {
     return (
       <div className="space-y-4">
         <div className="flex flex-wrap gap-4">
-          <MockPreview listDecision={listDecision} progDecision={progDecision} />
+          <MockPreview slots={mockSlots} />
           <div className="flex min-w-[140px] flex-1 flex-col items-center justify-center rounded-lg border border-dashed border-black/15 bg-paper/40 px-4 py-6">
-            <p className="text-[11px] text-ink/40">実画面見本スロット</p>
+            <p className="text-[11px] text-ink/40">参考画面</p>
             <p className="mt-1 text-[10px] text-ink/30">{phase.referenceSlot.note}</p>
           </div>
         </div>
@@ -52,12 +55,9 @@ export function MockupPhaseView({ phase, slot }: MockupPhaseViewProps) {
       title={phase.title}
       color={phase.color}
       output="画面イメージ"
-      summary={`一覧: ${listDecision} / 進捗: ${progDecision}`}
+      summary={summary}
     >
-      <p className="text-[13px] text-ink/60">
-        一覧: <span className="font-medium text-ink">{listDecision}</span> / 進捗:{" "}
-        <span className="font-medium text-ink">{progDecision}</span>
-      </p>
+      <p className="text-[13px] text-ink/60">{summary}</p>
     </PhaseShell>
   );
 }

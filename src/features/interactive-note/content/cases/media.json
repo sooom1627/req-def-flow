@@ -1,0 +1,306 @@
+{
+  "version": "0.1",
+  "id": "upstream-note-media",
+  "meta": {
+    "title": "上流工程を、操作しながら学ぶ",
+    "subtitle": "企画からシステム要件まで、5フェーズで体験。前の成果物を次の入力にしながら、開発へ渡せる形に整理します。",
+    "audience": "開発フロー未経験の業務側 / 新任PO",
+    "value": "企画からシステム要件までの流れを、操作しながら理解できる",
+    "premise": {
+      "overview": "企画からシステム要件までの上流工程を、操作しながら学べるインタラクティブノートです。各フェーズで何を作り、前の成果物が次の入力になるかを、一本通しで体験できます。",
+      "challenge": "スライドや文書ではフェーズが分断され、依存関係が伝わりにくい。座学だけでは、企画・要件・デザインの境目で何をすべきかがイメージしにくい。"
+    },
+    "intro": {
+      "term": "サービスブループリント",
+      "plain": "ユーザーの行動を時間順に並べ、その裏で何が動いているかまで描いた『体験の設計図』。並べてみると、企画だけでは見えなかったつまずきが浮かぶ。"
+    },
+    "theme": "情報表示のユーザー最適化",
+    "sampleNote": "このノートで学ぶのは開発の進め方です。題材の『ニュースアプリ』は、流れを体験するための例です。"
+  },
+  "engine": {
+    "name": "深掘り（共通ステップ）",
+    "loop": ["深掘り", "気づき", "更新"],
+    "zoomLevels": ["① ざっくり", "② アクション", "③ 裏側まで"],
+    "note": "企画と要件は同じ深掘り。違うのは成果物だけ（企画=課題 / 要件=論点）。"
+  },
+  "case": {
+    "name": "ニュースアプリ",
+    "overview": "ユーザーがニュースや記事を読むアプリ。トップに記事を並べて、続けて読んでもらうことを狙っている。",
+    "challenge": "1人あたりの記事閲覧数が伸びず、すぐに離脱されてしまう。",
+    "toBe": "関心に合った記事が理由付きでトップに並び、次々と読み進められる",
+    "kpi": "1日あたり記事閲覧数 3本 → 7本"
+  },
+  "phases": [
+    {
+      "id": "planning",
+      "kind": "discovery_loop",
+      "title": "企画 — なぜ・何をやる",
+      "color": "#D98E26",
+      "mode": "as_is",
+      "output": "課題",
+      "asis": {
+        "narrative": "ユーザーはトップを開いて記事を眺める。しかし1本ほど読んだだけで離脱してしまう人が多い。"
+      },
+      "actions": [
+        {
+          "id": "write_asis",
+          "label": "現状の体験（As Is）を書く",
+          "hint": "今の体験を、ユーザー目線の文章にする",
+          "nextLabel": "次: ユーザーの本当の課題を深掘りする"
+        },
+        {
+          "id": "blueprint",
+          "label": "ユーザーの本当の課題を深掘りする",
+          "hint": "行動の流れを並べると、文章だけでは見えなかったつまずきが浮かぶ",
+          "nextLabel": "次: もう一段深掘りする"
+        },
+        {
+          "id": "detail",
+          "label": "ブループリントをもう一段深掘りする",
+          "hint": "行動レベル→裏側まで見て、本当の課題の手がかりを探す",
+          "nextLabel": "次: つまずきから課題を定める"
+        },
+        {
+          "id": "issues",
+          "label": "つまずきから課題を定める",
+          "hint": "つまずきから見えた課題を確認する",
+          "nextLabel": null
+        }
+      ],
+      "blueprint": {
+        "coarseColumnIds": ["c1", "c2", "c5"],
+        "detailColumnIds": ["c1", "c2", "c3", "c4", "c5"],
+        "columns": [
+          { "id": "c1", "action": "トップを開く", "touchpoint": "トップ画面", "backstage": "レコメンドAPI" },
+          { "id": "c2", "action": "記事を選んで読む", "touchpoint": "記事詳細", "backstage": "閲覧ログ" },
+          { "id": "c3", "action": "次が関心外で止まる", "touchpoint": "トップ・関連", "backstage": "興味タグ" },
+          { "id": "c4", "action": "並びを疑う", "touchpoint": "トップ画面", "backstage": "ランキング集計" },
+          { "id": "c5", "action": "アプリを閉じる", "touchpoint": "離脱", "backstage": "離脱計測" }
+        ],
+        "stumbles": [
+          {
+            "id": "a",
+            "layer": "action",
+            "columnId": "c1",
+            "label": "関心外の記事ばかり並ぶ",
+            "fills": { "where": "トップ" }
+          },
+          {
+            "id": "b",
+            "layer": "action",
+            "columnId": "c3",
+            "label": "なぜこの記事か分からず信用できない",
+            "fills": { "scene": "次の記事を選ぶ場面" }
+          },
+          {
+            "id": "c",
+            "layer": "backstage",
+            "columnId": "c1",
+            "label": "閲覧履歴が並びに反映されない",
+            "fills": { "cause": "レコメンドAPI", "reason": "興味タグの更新が遅いこと" }
+          }
+        ]
+      },
+      "panelCopy": {
+        "zoom2HeaderTitle": "接点まで見えています",
+        "zoom2HeaderBody": "フッターの「もう一段細かく見る」で裏側を表示し、つまずきの手がかりを探します",
+        "zoom2PromptTitle": "裏側まで表示する",
+        "zoom2PromptBody": "接点の下に裏側が現れ、行動だけでは見えなかったつまずきが浮かびます。",
+        "zoomDeeperLabel": "もう一段細かく見る",
+        "zoom3InfoTitle": "裏側が見えました",
+        "zoom3InfoBody": "赤いマーカーが「つまずき」です。行動で見えたことと、裏側でわかる原因がつながります。",
+        "stumbleSelectTitle": "つまずきから課題が見えてきた",
+        "stumbleSelectBody": "赤いマーカーで見つけたつまずきが、下の課題文に反映されています。"
+      },
+      "problem": {
+        "initial": "なんとなく、ユーザーが1本読んで離脱してしまう…気がする",
+        "template": "ユーザーは【{where}】の【{scene}】でつまづき、それは【{cause}】の【{reason}】が課題",
+        "blanks": ["where", "scene", "cause", "reason"],
+        "completeWhen": ["where", "cause"]
+      }
+    },
+    {
+      "id": "req_write",
+      "kind": "write_blueprint",
+      "title": "要件 ① 書く — To Beを書き切る",
+      "color": "#6A5BC2",
+      "mode": "to_be",
+      "output": "論点",
+      "rule": "書いている途中は解かない。引っかかりは論点として残すだけ。",
+      "toBe": {
+        "narrative": "ユーザーは関心に合った記事が理由付きでトップに並ぶのを見て、納得して読み始める。読むほど並びが合っていき、次々と読み進められる。"
+      },
+      "steps": [
+        {
+          "id": "write_tobe",
+          "label": "To Beを文章で書く",
+          "hint": "目指す体験を、ユーザー目線の文章にする",
+          "nextLabel": "次: To Beの行動フローを並べる"
+        },
+        {
+          "id": "blueprint",
+          "label": "To Beの行動フローを並べる",
+          "hint": "理想の行動を時間順に並べると、要件の全体像が見える",
+          "nextLabel": "次: もう一段深掘りして書き切る"
+        },
+        {
+          "id": "detail",
+          "label": "ブループリントを深掘りして書き切る",
+          "hint": "行動→裏側まで見ながら、各アクションを1つずつ書き切る",
+          "nextLabel": "次: 論点を確認する"
+        },
+        {
+          "id": "flags",
+          "label": "残した論点を確認する",
+          "hint": "書き切りの途中で残した論点を確認する（この場では解かない）",
+          "nextLabel": null
+        }
+      ],
+      "blueprint": {
+        "coarseColumnIds": ["t1", "t2", "t4"],
+        "detailColumnIds": ["t1", "t2", "t3", "t4"],
+        "columns": [
+          { "id": "t1", "action": "関心に合うトップを見る", "touchpoint": "トップ画面", "backstage": "パーソナライズAPI" },
+          { "id": "t2", "action": "理由を見て記事を読む", "touchpoint": "記事カード", "backstage": "おすすめ理由生成" },
+          { "id": "t3", "action": "関連記事で読み進める", "touchpoint": "関連記事", "backstage": "類似記事API" },
+          { "id": "t4", "action": "フォローして関心を伝える", "touchpoint": "フォロー", "backstage": "興味タグ更新" }
+        ]
+      },
+      "writeActions": [
+        {
+          "columnId": "t1",
+          "act": "関心に合うトップを見る",
+          "flag": { "id": "list", "q": "トップの並べ方は？" },
+          "resolvesStumbleId": "a"
+        },
+        {
+          "columnId": "t2",
+          "act": "理由を見て記事を読む",
+          "flag": null,
+          "resolvesStumbleId": "b"
+        },
+        {
+          "columnId": "t3",
+          "act": "関連記事で読み進める",
+          "flag": { "id": "prog", "q": "おすすめ理由の見せ方は？" }
+        },
+        { "columnId": "t4", "act": "フォローして関心を伝える", "flag": null }
+      ],
+      "panelCopy": {
+        "zoom2HeaderTitle": "接点まで見えています",
+        "zoom2HeaderBody": "フッターの「もう一段細かく見る」で裏側を表示してから、アクションを確定します",
+        "zoom2PromptTitle": "裏側まで表示する",
+        "zoom2PromptBody": "接点の下に、画面の裏で動いている処理（パーソナライズAPI、おすすめ理由生成など）が現れます。操作はフッターから進めてください。",
+        "zoomDeeperLabel": "もう一段細かく見る",
+        "confirmHeaderTitle": "行動を要件に含める",
+        "confirmHeaderBody": "ハイライトの行動を読み、フッターから要件として採用してください",
+        "confirmHeaderBodyLast": "最後の行動です。フッターから採用すると書き切りが完了します",
+        "confirmTitle": "今見ている行動",
+        "confirmHint": "この行動を To Be の要件として採用します",
+        "confirmHintLast": "これで全行動を要件として書き切ります",
+        "flagPreviewPrefix": "採用すると論点として残ります:",
+        "zoom3InfoTitle": "裏側が見えました",
+        "zoom3InfoBody": "各列の「裏側」は、画面の裏で動いている処理です。",
+        "allDoneTitle": "書き切り完了",
+        "allDoneBody": "フッターから論点を確認するステップへ進めます",
+        "resolveInlineTemplate": "企画で見つけた『{stumble}』を、この行動で解消します",
+        "resolveTableTitle": "課題（As Is）と To Be 行動の対応"
+      },
+      "completeWhen": "all_written"
+    },
+    {
+      "id": "req_decide",
+      "kind": "resolve_issues",
+      "title": "要件 ② 決める — 論点を解決する",
+      "color": "#6A5BC2",
+      "rule": "前のフェーズで残した論点を、1つずつ解く。参考画面から選ぶ。",
+      "panelCopy": {
+        "selectTitle": "参考画面から選ぶ",
+        "selectBody": "参考画面を比べて、要件に合う案を選んでください。"
+      },
+      "issues": [
+        {
+          "id": "list",
+          "title": "トップの並べ方",
+          "options": [
+            { "key": "パーソナル", "desc": "関心に合わせて並べ替える", "imageUrl": "" },
+            { "key": "ランキング", "desc": "人気記事を上位に並べる", "imageUrl": "" },
+            { "key": "カテゴリ別", "desc": "ジャンルごとにセクション分け", "imageUrl": "" }
+          ]
+        },
+        {
+          "id": "prog",
+          "title": "おすすめ理由の見せ方",
+          "options": [
+            { "key": "ラベル", "desc": "「あなたへ」など短いラベル", "imageUrl": "" },
+            { "key": "一言", "desc": "「○○を読んだ人に」と一文添える", "imageUrl": "" },
+            { "key": "詳細リンク", "desc": "なぜ出たか理由の詳細を開ける", "imageUrl": "" }
+          ]
+        }
+      ],
+      "completeWhen": "all_decided"
+    },
+    {
+      "id": "mock",
+      "kind": "mockup",
+      "title": "デザインモック — 図形で具体化",
+      "color": "#2C9883",
+      "device": "mobile",
+      "bindings": {
+        "list": {
+          "source": "decision:list",
+          "render": { "パーソナル": "personal", "ランキング": "ranking", "カテゴリ別": "sections" }
+        },
+        "progress": {
+          "source": "decision:prog",
+          "render": { "ラベル": "label", "一言": "one-liner", "詳細リンク": "detail-link" }
+        }
+      },
+      "referenceSlot": {
+        "note": "選んだ案に近い参考画面を横に置く",
+        "imageUrl": ""
+      },
+      "completeWhen": "always"
+    },
+    {
+      "id": "system_req",
+      "kind": "rules",
+      "title": "システム要件 — ルールをぶら下げる",
+      "color": "#7C8499",
+      "rules": [
+        { "key": "max", "element": "トップ", "label": "最大表示件数", "default": "10", "suffix": "件" },
+        { "key": "empty", "element": "トップ", "label": "0件のとき", "default": "「人気の記事」を表示" },
+        { "key": "sync", "element": "興味タグ", "label": "更新タイミング", "default": "記事を読むたび" }
+      ],
+      "trace": [
+        { "layer": "目標", "from": "case.kpi" },
+        { "layer": "論点", "from": "decisions" },
+        { "layer": "画面", "value": "パーソナルトップ＋理由" },
+        { "layer": "ルール", "from": "rules.max" }
+      ]
+    }
+  ],
+  "ui": {
+    "gating": "linear",
+    "rail": { "connectedColor": "#2C9883", "lockedColor": "#C9D0DE" },
+    "palette": {
+      "planning": "#D98E26",
+      "requirements": "#6A5BC2",
+      "design": "#2C9883",
+      "system": "#7C8499",
+      "stumble": "#D9554F",
+      "paper": "#E9ECF3",
+      "panel": "#FBFCFE",
+      "ink": "#161B29"
+    },
+    "motion": { "respectReducedMotion": true },
+    "labels": {
+      "addStumble": "課題に追加する",
+      "addedStumble": "追加済",
+      "originalChallenge": "元々の課題感",
+      "discoveredChallenge": "今見えた課題感",
+      "confirmWriteAction": "確認して次へ",
+      "confirmWriteActionLast": "書き切って次へ"
+    }
+  }
+}

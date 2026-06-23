@@ -1,13 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-
 import { AsisNarrativePanel } from "@/src/features/interactive-note/components/blueprint/asis-narrative-panel";
 import { PanelInfoCard } from "@/src/features/interactive-note/components/blueprint/panel-info-card";
 import { PanelTaskHeader } from "@/src/features/interactive-note/components/blueprint/panel-task-header";
 import { ProblemPanel } from "@/src/features/interactive-note/components/blueprint/problem-panel";
 import { ServiceBlueprint } from "@/src/features/interactive-note/components/blueprint/service-blueprint";
-import { ZoomNarrationBanner } from "@/src/features/interactive-note/components/blueprint/zoom-narration-banner";
 import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
 import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
@@ -35,26 +32,6 @@ function DiscoveryPanelContent({ phase }: { phase: DiscoveryLoopPhase }) {
   const { completedActionIndexes, zoomLevel } = state.progress.planning;
   const currentActionIndex = getCurrentActionIndex(completedActionIndexes);
   const { panelCopy } = phase;
-
-  const [showZoomNarration, setShowZoomNarration] = useState(false);
-  const prevZoomLevelRef = useRef(zoomLevel);
-
-  useEffect(() => {
-    if (prevZoomLevelRef.current === 2 && zoomLevel === 3) {
-      setShowZoomNarration(true);
-    }
-    prevZoomLevelRef.current = zoomLevel;
-  }, [zoomLevel]);
-
-  useEffect(() => {
-    if (!showZoomNarration) return;
-
-    const timer = window.setTimeout(() => {
-      setShowZoomNarration(false);
-    }, 3000);
-
-    return () => window.clearTimeout(timer);
-  }, [showZoomNarration]);
 
   return (
     <div className="space-y-4">
@@ -88,10 +65,10 @@ function DiscoveryPanelContent({ phase }: { phase: DiscoveryLoopPhase }) {
             </>
           )}
 
-          {showZoomNarration && zoomLevel === 3 && (
-            <ZoomNarrationBanner
-              message={panelCopy.zoom3Narration}
-              onDismiss={() => setShowZoomNarration(false)}
+          {zoomLevel === 3 && (
+            <PanelInfoCard
+              title={panelCopy.zoom3InfoTitle}
+              body={panelCopy.zoom3InfoBody}
             />
           )}
 
@@ -105,8 +82,16 @@ function DiscoveryPanelContent({ phase }: { phase: DiscoveryLoopPhase }) {
 
       {currentActionIndex === 3 && (
         <div className="space-y-3">
+          <PanelInfoCard
+            title={panelCopy.stumbleSelectTitle}
+            body={panelCopy.stumbleSelectBody}
+          />
           <ServiceBlueprint blueprint={phase.blueprint} zoomLevel={3} mode="as_is" />
-          <ProblemPanel problem={phase.problem} stumbles={phase.blueprint.stumbles} />
+          <ProblemPanel
+            problem={phase.problem}
+            stumbles={phase.blueprint.stumbles}
+            originalNarrative={phase.asis.narrative}
+          />
         </div>
       )}
     </div>

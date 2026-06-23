@@ -48,6 +48,7 @@ const writeActionSchema = z.object({
   columnId: z.string(),
   act: z.string(),
   flag: flagSchema.nullable(),
+  resolvesStumbleId: z.string().optional(),
 });
 
 const zoomExplorePanelCopySchema = z.object({
@@ -56,7 +57,18 @@ const zoomExplorePanelCopySchema = z.object({
   zoom2PromptTitle: z.string(),
   zoom2PromptBody: z.string(),
   zoomDeeperLabel: z.string(),
-  zoom3Narration: z.string(),
+  zoom3InfoTitle: z.string(),
+  zoom3InfoBody: z.string(),
+});
+
+const discoveryPanelCopySchema = zoomExplorePanelCopySchema.extend({
+  stumbleSelectTitle: z.string(),
+  stumbleSelectBody: z.string(),
+});
+
+const selectionPanelCopySchema = z.object({
+  selectTitle: z.string(),
+  selectBody: z.string(),
 });
 
 const writePanelCopySchema = zoomExplorePanelCopySchema.extend({
@@ -69,6 +81,8 @@ const writePanelCopySchema = zoomExplorePanelCopySchema.extend({
   flagPreviewPrefix: z.string(),
   allDoneTitle: z.string(),
   allDoneBody: z.string(),
+  resolveInlineTemplate: z.string(),
+  resolveTableTitle: z.string(),
 });
 
 const discoveryLoopPhaseSchema = z.object({
@@ -83,7 +97,7 @@ const discoveryLoopPhaseSchema = z.object({
   }),
   actions: z.array(planningActionSchema),
   blueprint: asIsBlueprintSchema,
-  panelCopy: zoomExplorePanelCopySchema,
+  panelCopy: discoveryPanelCopySchema,
   problem: problemSchema,
 });
 
@@ -117,6 +131,7 @@ const resolveIssuesPhaseSchema = z.object({
   title: z.string(),
   color: z.string(),
   rule: z.string(),
+  panelCopy: selectionPanelCopySchema,
   issues: z.array(
     z.object({
       id: z.string(),
@@ -194,6 +209,8 @@ export const contentSchema = z.object({
       term: z.string(),
       plain: z.string(),
     }),
+    theme: z.string().optional(),
+    sampleNote: z.string().optional(),
   }),
   engine: z.object({
     name: z.string(),
@@ -231,6 +248,8 @@ export const contentSchema = z.object({
     labels: z.object({
       addStumble: z.string(),
       addedStumble: z.string(),
+      originalChallenge: z.string(),
+      discoveredChallenge: z.string(),
       confirmWriteAction: z.string(),
       confirmWriteActionLast: z.string(),
     }),
@@ -253,5 +272,7 @@ export type Problem = z.infer<typeof problemSchema>;
 export type WriteAction = z.infer<typeof writeActionSchema>;
 export type WritePanelCopy = z.infer<typeof writePanelCopySchema>;
 export type ZoomExplorePanelCopy = z.infer<typeof zoomExplorePanelCopySchema>;
+export type DiscoveryPanelCopy = z.infer<typeof discoveryPanelCopySchema>;
+export type SelectionPanelCopy = z.infer<typeof selectionPanelCopySchema>;
 export type Flag = z.infer<typeof flagSchema>;
 export type PhaseKind = Phase["kind"];

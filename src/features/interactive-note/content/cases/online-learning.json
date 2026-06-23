@@ -2,29 +2,31 @@
   "version": "0.1",
   "id": "upstream-note-online-learning",
   "meta": {
-    "title": "企画から開発インプットまで、手を動かして歩く",
-    "subtitle": "読むより触る。前の成果物が、次の入力になる。",
+    "title": "上流工程を、操作しながら学ぶ",
+    "subtitle": "企画からシステム要件まで、5フェーズで体験。前の成果物を次の入力にしながら、開発へ渡せる形に整理します。",
     "audience": "開発フロー未経験の業務側 / 新任PO",
-    "value": "企画→要件→デザイン→開発インプットの一連の流れを、どう実施するのかが触って分かる",
+    "value": "企画からシステム要件までの流れを、操作しながら理解できる",
     "premise": {
-      "overview": "企画から開発インプットまでの上流工程を、読むのではなく触って学ぶインタラクティブノートです。各フェーズで何を作り、前の成果物が次の入力になるかを、一本通しで体験できます。",
-      "challenge": "スライドや文書ではフェーズが分断され、依存関係が伝わりにくい。座学だけでは、企画・要件・デザインの境目で何をすべきかが腹落ちしにくい。"
+      "overview": "企画からシステム要件までの上流工程を、操作しながら学べるインタラクティブノートです。各フェーズで何を作り、前の成果物が次の入力になるかを、一本通しで体験できます。",
+      "challenge": "スライドや文書ではフェーズが分断され、依存関係が伝わりにくい。座学だけでは、企画・要件・デザインの境目で何をすべきかがイメージしにくい。"
     },
     "intro": {
       "term": "サービスブループリント",
       "plain": "ユーザーの行動を時間順に並べ、その裏で何が動いているかまで描いた『体験の設計図』。並べてみると、企画だけでは見えなかったつまずきが浮かぶ。"
-    }
+    },
+    "theme": "受講完了率の向上",
+    "sampleNote": "このノートで学ぶのは開発の進め方です。題材の『オンライン学習サービス』は、流れを体験するための例です。"
   },
   "engine": {
-    "name": "深掘りエンジン（共通）",
+    "name": "深掘り（共通ステップ）",
     "loop": ["深掘り", "気づき", "更新"],
     "zoomLevels": ["① ざっくり", "② アクション", "③ 裏側まで"],
-    "note": "企画と要件は同じエンジン。違うのは出口だけ（企画=課題 / 要件=論点）。"
+    "note": "企画と要件は同じ深掘り。違うのは成果物だけ（企画=課題 / 要件=論点）。"
   },
   "case": {
     "name": "オンライン学習サービス",
     "overview": "学習者が講座を探し、動画などの教材をオンラインで受講するサービス。企業研修や個人のスキルアップなど、さまざまな場面で使われる。",
-    "challenge": "受講完了率が低く、学習者が途中で離脱してしまう。どこまで進んだか分からない、再開の導線が弱い、といった声がある。",
+    "challenge": "受講完了率が低く、学習者が最後までやり切れていない。",
     "toBe": "学習者が途中で止まらず、最後までやり切れる",
     "kpi": "受講完了率 40% → 70%"
   },
@@ -42,26 +44,26 @@
       "actions": [
         {
           "id": "write_asis",
-          "label": "ユーザーのAs Isを文章で書く",
+          "label": "現状の体験（As Is）を書く",
           "hint": "今の体験を、ユーザー目線の文章にする",
-          "nextLabel": "次のSTEP — ユーザーの本当の課題を深掘りする"
+          "nextLabel": "次: ユーザーの本当の課題を深掘りする"
         },
         {
           "id": "blueprint",
           "label": "ユーザーの本当の課題を深掘りする",
           "hint": "行動の流れを並べると、文章だけでは見えなかったつまずきが浮かぶ",
-          "nextLabel": "次のSTEP — もう一段深掘りする"
+          "nextLabel": "次: もう一段深掘りする"
         },
         {
           "id": "detail",
           "label": "ブループリントをもう一段深掘りする",
           "hint": "行動レベル→裏側まで見て、本当の課題の手がかりを探す",
-          "nextLabel": "次のSTEP — つまずきから課題を定める"
+          "nextLabel": "次: つまずきから課題を定める"
         },
         {
           "id": "issues",
           "label": "つまずきから課題を定める",
-          "hint": "見つけたつまずきを課題文に追加する",
+          "hint": "つまずきから見えた課題を確認する",
           "nextLabel": null
         }
       ],
@@ -71,8 +73,8 @@
         "columns": [
           { "id": "c1", "action": "講座を探す", "touchpoint": "講座一覧", "backstage": "検索" },
           { "id": "c2", "action": "受講する", "touchpoint": "再生画面", "backstage": "視聴ログ" },
-          { "id": "c3", "action": "中断する", "touchpoint": "（離脱…）", "backstage": "進捗の保存" },
-          { "id": "c4", "action": "再開する", "touchpoint": "再開導線？", "backstage": "進捗の同期" },
+          { "id": "c3", "action": "中断する", "touchpoint": "（ここで離脱）", "backstage": "進捗の保存" },
+          { "id": "c4", "action": "再開する", "touchpoint": "再開導線？", "backstage": "進捗の復元" },
           { "id": "c5", "action": "完了する", "touchpoint": "完了画面", "backstage": "修了記録" }
         ],
         "stumbles": [
@@ -86,16 +88,16 @@
           {
             "id": "b",
             "layer": "action",
-            "columnId": "c3",
-            "label": "どこまでやったか残らない",
+            "columnId": "c2",
+            "label": "どこまで進んだか分からない",
             "fills": {}
           },
           {
             "id": "c",
             "layer": "backstage",
-            "columnId": "c4",
-            "label": "PC ↔ モバイルで未同期",
-            "fills": { "cause": "進捗データ", "reason": "端末間の同期不足" }
+            "columnId": "c3",
+            "label": "進捗が保存されていない",
+            "fills": { "cause": "進捗の保存", "reason": "進捗が保存されていないこと" }
           }
         ]
       },
@@ -105,7 +107,10 @@
         "zoom2PromptTitle": "裏側まで表示する",
         "zoom2PromptBody": "接点の下に裏側が現れ、行動だけでは見えなかったつまずきが浮かびます。",
         "zoomDeeperLabel": "もう一段細かく見る",
-        "zoom3Narration": "裏側が見えました。赤いマーカーが「つまずき」です。"
+        "zoom3InfoTitle": "裏側が見えました",
+        "zoom3InfoBody": "赤いマーカーが「つまずき」です。行動で見えたことと、裏側でわかる原因がつながります。",
+        "stumbleSelectTitle": "つまずきから課題が見えてきた",
+        "stumbleSelectBody": "赤いマーカーで見つけたつまずきが、下の課題文に反映されています。"
       },
       "problem": {
         "initial": "なんとなく、ユーザーが途中でやめてしまう…気がする",
@@ -121,7 +126,7 @@
       "color": "#6A5BC2",
       "mode": "to_be",
       "output": "論点",
-      "rule": "書いている途中は解かない。引っかかりは論点として旗を立てるだけ。",
+      "rule": "書いている途中は解かない。引っかかりは論点として残すだけ。",
       "toBe": {
         "narrative": "学習者は一覧で続きがすぐ見え、ワンタップで再開できる。進捗が常に見え、最後まで迷わず進めて完了を実感できる。"
       },
@@ -130,24 +135,24 @@
           "id": "write_tobe",
           "label": "To Beを文章で書く",
           "hint": "目指す体験を、ユーザー目線の文章にする",
-          "nextLabel": "次のSTEP — To Beの行動フローを並べる"
+          "nextLabel": "次: To Beの行動フローを並べる"
         },
         {
           "id": "blueprint",
           "label": "To Beの行動フローを並べる",
           "hint": "理想の行動を時間順に並べると、要件の全体像が見える",
-          "nextLabel": "次のSTEP — もう一段深掘りして書き切る"
+          "nextLabel": "次: もう一段深掘りして書き切る"
         },
         {
           "id": "detail",
           "label": "ブループリントを深掘りして書き切る",
           "hint": "行動→裏側まで見ながら、各アクションを1つずつ書き切る",
-          "nextLabel": "次のSTEP — 論点を確認する"
+          "nextLabel": "次: 論点を確認する"
         },
         {
           "id": "flags",
-          "label": "立った論点を確認する",
-          "hint": "書き切りの途中で立った旗を確認する（この場では解かない）",
+          "label": "残した論点を確認する",
+          "hint": "書き切りの途中で残した論点を確認する（この場では解かない）",
           "nextLabel": null
         }
       ],
@@ -167,11 +172,17 @@
           "act": "講座一覧から続きを選ぶ",
           "flag": { "id": "list", "q": "一覧の見せ方は？" }
         },
-        { "columnId": "t2", "act": "続きから再開する", "flag": null },
+        {
+          "columnId": "t2",
+          "act": "続きから再開する",
+          "flag": null,
+          "resolvesStumbleId": "a"
+        },
         {
           "columnId": "t3",
           "act": "進捗を確認する",
-          "flag": { "id": "prog", "q": "進捗の見せ方は？" }
+          "flag": { "id": "prog", "q": "進捗の見せ方は？" },
+          "resolvesStumbleId": "b"
         },
         { "columnId": "t4", "act": "完了を実感する", "flag": null }
       ],
@@ -187,10 +198,13 @@
         "confirmTitle": "今見ている行動",
         "confirmHint": "この行動を To Be の要件として採用します",
         "confirmHintLast": "これで全行動を要件として書き切ります",
-        "flagPreviewPrefix": "採用すると論点として旗が立ちます:",
-        "zoom3Narration": "裏側が見えました。各列の「裏側」は、画面の裏で動いている処理です。",
+        "flagPreviewPrefix": "採用すると論点として残ります:",
+        "zoom3InfoTitle": "裏側が見えました",
+        "zoom3InfoBody": "各列の「裏側」は、画面の裏で動いている処理です。",
         "allDoneTitle": "書き切り完了",
-        "allDoneBody": "フッターから論点を確認する STEP へ進めます"
+        "allDoneBody": "フッターから論点を確認するステップへ進めます",
+        "resolveInlineTemplate": "企画で見つけた『{stumble}』を、この行動で解消します",
+        "resolveTableTitle": "課題（As Is）と To Be 行動の対応"
       },
       "completeWhen": "all_written"
     },
@@ -199,7 +213,11 @@
       "kind": "resolve_issues",
       "title": "要件 ② 決める — 論点を解決する",
       "color": "#6A5BC2",
-      "rule": "要件①で旗が立った論点だけを、1つずつ解く。実画面を横に並べて選ぶ。",
+      "rule": "前のフェーズで残した論点を、1つずつ解く。参考画面から選ぶ。",
+      "panelCopy": {
+        "selectTitle": "参考画面から選ぶ",
+        "selectBody": "参考画面を比べて、要件に合う案を選んでください。"
+      },
       "issues": [
         {
           "id": "list",
@@ -239,7 +257,7 @@
         }
       },
       "referenceSlot": {
-        "note": "選んだ案（list/prog）に近い実アプリ画面を横に置く",
+        "note": "選んだ案に近い参考画面を横に置く",
         "imageUrl": ""
       },
       "completeWhen": "always"
@@ -279,8 +297,10 @@
     "labels": {
       "addStumble": "課題に追加する",
       "addedStumble": "追加済",
+      "originalChallenge": "元々の課題感",
+      "discoveredChallenge": "今見えた課題感",
       "confirmWriteAction": "確認して次へ",
-      "confirmWriteActionLast": "書き切りを完了する"
+      "confirmWriteActionLast": "書き切って次へ"
     }
   }
 }

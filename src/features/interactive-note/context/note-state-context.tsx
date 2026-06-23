@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { loadContent } from "@/src/features/interactive-note/lib/load-content";
+import type { CaseId } from "@/src/features/interactive-note/content/cases/catalog";
 import {
   isAllPhasesDone,
   isPhaseComplete,
@@ -19,6 +20,7 @@ import {
   getPreviousArtifact,
   type PreviousArtifact,
 } from "@/src/features/interactive-note/lib/previous-artifacts";
+import { mergeStumbleFills } from "@/src/features/interactive-note/lib/problem-template";
 import type {
   Content,
   Stumble,
@@ -151,11 +153,30 @@ function noteReducer(state: NoteState, action: NoteAction, content: Content): No
 
       const nextCompleted = [...completedActionIndexes, actionIndex];
       let nextZoomLevel = zoomLevel;
+      let nextFilledBlanks = state.progress.planning.filledBlanks;
+      let nextCarriedStumbleIds = state.progress.planning.carriedStumbleIds;
 
       if (actionIndex === 0) {
         nextZoomLevel = 1;
       } else if (actionIndex === 1) {
         nextZoomLevel = 2;
+      } else if (actionIndex === 2) {
+        const planningPhase = content.phases.find((phase) => phase.kind === "discovery_loop");
+        if (planningPhase?.kind === "discovery_loop") {
+          const stumbles = planningPhase.blueprint.stumbles;
+          nextFilledBlanks = {
+            ...nextFilledBlanks,
+            ...mergeStumbleFills(stumbles),
+          };
+          nextCarriedStumbleIds = [
+            ...new Set([
+              ...nextCarriedStumbleIds,
+              ...stumbles
+                .filter((stumble) => Object.keys(stumble.fills).length > 0)
+                .map((stumble) => stumble.id),
+            ]),
+          ];
+        }
       }
 
       return {
@@ -166,6 +187,8 @@ function noteReducer(state: NoteState, action: NoteAction, content: Content): No
             ...state.progress.planning,
             completedActionIndexes: nextCompleted,
             zoomLevel: nextZoomLevel,
+            filledBlanks: nextFilledBlanks,
+            carriedStumbleIds: nextCarriedStumbleIds,
           },
         },
       };
@@ -375,8 +398,14 @@ type NoteContextValue = {
 
 const NoteContext = createContext<NoteContextValue | null>(null);
 
-export function NoteStateProvider({ children }: { children: ReactNode }) {
-  const content = useMemo(() => loadContent(), []);
+export function NoteStateProvider({
+  children,
+  caseId,
+}: {
+  children: ReactNode;
+  caseId: CaseId;
+}) {
+  const content = useMemo(() => loadContent(caseId), [caseId]);
   const [state, dispatch] = useReducer(
     (s: NoteState, a: NoteAction) => noteReducer(s, a, content),
     content,

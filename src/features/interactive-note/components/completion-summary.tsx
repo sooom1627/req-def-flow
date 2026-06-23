@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { ChangeCaseLink } from "@/src/features/interactive-note/components/change-case-link";
 import { MockPreview } from "@/src/features/interactive-note/components/mock-preview";
 import { ResetButton } from "@/src/features/interactive-note/components/reset-button";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
+import { getMockSlots } from "@/src/features/interactive-note/lib/mock-slots";
 import { buildRequirementsDocument } from "@/src/features/interactive-note/lib/requirements-document";
 
 function DocumentSection({
@@ -48,6 +50,11 @@ export function CompletionSummary() {
     [content, state.progress],
   );
 
+  const mockSlots = useMemo(
+    () => getMockSlots(content, state.progress.reqDecide.decisions),
+    [content, state.progress.reqDecide.decisions],
+  );
+
   useEffect(() => {
     if (hasScrolledRef.current || !sectionRef.current) return;
     hasScrolledRef.current = true;
@@ -81,7 +88,7 @@ export function CompletionSummary() {
             {document.title}
           </h2>
           <p className="text-[13px] leading-relaxed text-ink/70">
-            お疲れさまでした。企画からシステム要件まで、一本線でつながった要件定義書ができました。
+            5フェーズを完了しました。企画からシステム要件までつながった要件定義書ができました。
           </p>
         </div>
 
@@ -110,7 +117,7 @@ export function CompletionSummary() {
                   {planning.overview}
                 </p>
               </LabeledPanel>
-              <LabeledPanel label="ざっくりした課題">
+              <LabeledPanel label="現状の事象">
                 <p className="text-[13px] leading-relaxed text-ink/80">
                   {planning.challenge}
                 </p>
@@ -185,17 +192,14 @@ export function CompletionSummary() {
             <div className="space-y-3 pt-3">
               <LabeledPanel label="画面構成">
                 <p className="text-[13px] text-ink/80">
-                  一覧: {concreteImage.listStyle} / 進捗: {concreteImage.progressStyle}
+                  {mockSlots.map((slot) => `${slot.label}: ${slot.decision}`).join(" / ")}
                 </p>
               </LabeledPanel>
               <div className="flex flex-wrap items-start gap-4">
-                <MockPreview
-                  listDecision={concreteImage.listStyle}
-                  progDecision={concreteImage.progressStyle}
-                />
+                <MockPreview slots={mockSlots} />
                 {concreteImage.mockNote && (
                   <div className="flex min-w-[140px] flex-1 flex-col items-center justify-center rounded-lg border border-dashed border-black/15 bg-paper/40 px-4 py-6">
-                    <p className="text-[11px] text-ink/40">実画面見本スロット</p>
+                    <p className="text-[11px] text-ink/40">参考画面</p>
                     <p className="mt-1 text-center text-[10px] text-ink/30">
                       {concreteImage.mockNote}
                     </p>
@@ -237,7 +241,8 @@ export function CompletionSummary() {
           </DocumentSection>
         </div>
 
-        <div className="flex justify-end border-t border-black/6 pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/6 pt-4">
+          <ChangeCaseLink />
           <ResetButton label="最初からやり直す" />
         </div>
       </div>

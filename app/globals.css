@@ -1,12 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --canvas: #f5f5f7;
+  --canvas: #f4f5f7;
   --ink: #161b29;
   --primary: #007aff;
   --primary-focus: #007aff;
   --panel: #fbfcfe;
-  --paper: #e9ecf3;
+  --paper: #edf0f5;
+  --surface: #ffffff;
+  --surface-muted: #f8f9fb;
+  --hairline: rgb(14 23 38 / 0.08);
+  --gridline: rgb(14 23 38 / 0.035);
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 18px 48px rgb(15 23 42 / 0.08);
   --rail-connected: #2c9883;
   --rail-locked: #c9d0de;
   --stumble: #d9554f;
@@ -19,6 +24,8 @@
   --color-primary-focus: var(--primary-focus);
   --color-panel: var(--panel);
   --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
   --color-rail-connected: var(--rail-connected);
   --color-rail-locked: var(--rail-locked);
   --color-stumble: var(--stumble);
@@ -35,4 +42,24 @@ body {
 .backdrop-frosted {
   background-color: rgb(251 252 254 / 0.72);
   backdrop-filter: blur(20px);
+}
+
+.surface-grid {
+  background-color: var(--canvas);
+  background-image:
+    linear-gradient(var(--gridline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gridline) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.surface-card {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.96), rgb(248 249 251 / 0.92));
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-soft);
+}
+
+.hairline-panel {
+  border: 1px solid var(--hairline);
+  background-color: rgb(255 255 255 / 0.82);
 }
