@@ -72,7 +72,7 @@ export function ResolveIssuesPhaseView({ phase, slot }: ResolveIssuesPhaseViewPr
                       className={`rounded-lg border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 ${
                         isSelected
                           ? "border-primary/40 bg-primary/5"
-                          : "border-black/6 bg-white hover:bg-black/3"
+                          : "border-black/[0.08] bg-white hover:bg-black/3"
                       }`}
                     >
                       <p className="text-[13px] font-medium text-ink">{option.key}</p>

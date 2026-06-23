@@ -12,7 +12,7 @@ export function ProductPreamble() {
 
   return (
     <div className="min-w-0 flex-1">
-      <div className="rounded-2xl border border-black/6 bg-white px-4 py-4 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+      <div className="rounded-xl border border-black/[0.08] bg-white px-4 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
         <p className="text-[11px] font-semibold text-ink/40">今回の題材</p>
         {meta.theme && (
           <span className="mt-2 inline-block rounded-full border border-primary/10 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
@@ -23,7 +23,7 @@ export function ProductPreamble() {
           {caseData.name}
         </h2>
         <p className="mt-2 text-[12px] leading-relaxed text-ink/50">{sampleNote}</p>
-        <div className="mt-3 grid gap-3 border-t border-black/6 pt-3">
+        <div className="mt-3 grid gap-3 border-t border-black/[0.08] pt-3">
           <div>
             <p className="text-[11px] font-semibold text-ink/40">概要</p>
             <p className="mt-1 text-[13px] leading-relaxed text-ink/80">
@@ -37,7 +37,7 @@ export function ProductPreamble() {
             </p>
           </div>
         </div>
-        <div className="mt-3 rounded-xl border border-black/6 bg-surface-muted px-3 py-2.5">
+        <div className="mt-3 rounded-lg border border-black/[0.08] bg-surface-muted px-3 py-2.5">
           <p className="text-[13px] text-ink/70">目指す姿: {caseData.toBe}</p>
           <p className="mt-0.5 text-[12px] text-ink/50">KPI: {caseData.kpi}</p>
         </div>

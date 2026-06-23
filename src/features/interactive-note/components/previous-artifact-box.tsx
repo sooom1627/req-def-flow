@@ -6,7 +6,7 @@ type PreviousArtifactBoxProps = {
 
 export function PreviousArtifactBox({ artifact }: PreviousArtifactBoxProps) {
   return (
-    <div className="mb-4 rounded-2xl border border-black/6 bg-white px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+    <div className="mb-4 rounded-xl border border-black/[0.08] bg-white px-3.5 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
       {artifact.preface && (
         <p className="text-[13px] leading-relaxed text-ink/70">
           <span className="font-semibold text-ink/60">事象(≠課題)：</span>
@@ -15,7 +15,7 @@ export function PreviousArtifactBox({ artifact }: PreviousArtifactBoxProps) {
       )}
 
       <p
-        className={`text-[11px] font-semibold text-ink/40 ${artifact.preface ? "mt-3 border-t border-black/6 pt-3" : ""}`}
+        className={`text-[11px] font-semibold text-ink/40 ${artifact.preface ? "mt-3 border-t border-black/[0.08] pt-3" : ""}`}
       >
         {artifact.title}
       </p>
@@ -40,7 +40,7 @@ export function PreviousArtifactBox({ artifact }: PreviousArtifactBoxProps) {
       </div>
 
       {artifact.nextFlow && (
-        <p className="mt-3 border-t border-black/6 pt-3 text-[13px] leading-relaxed">
+        <p className="mt-3 border-t border-black/[0.08] pt-3 text-[13px] leading-relaxed">
           <span className="font-semibold text-ink">Next：</span>
           <span className="font-semibold text-ink">{artifact.nextFlow}</span>
         </p>

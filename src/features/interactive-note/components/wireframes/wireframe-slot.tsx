@@ -72,7 +72,7 @@ export function ReferenceScreenSlot({
 }: ReferenceScreenSlotProps) {
   if (imageUrl) {
     return (
-      <div className="relative min-h-[180px] w-full overflow-hidden rounded-2xl border border-black/10 bg-white">
+      <div className="relative min-h-[180px] w-full overflow-hidden rounded-xl border border-black/10 bg-white">
         <Image
           src={imageUrl}
           alt=""
@@ -90,7 +90,7 @@ export function ReferenceScreenSlot({
         {wireframeKeys.map((key) => (
           <div
             key={key}
-            className="flex min-h-[200px] flex-col overflow-hidden rounded-2xl border border-black/10 bg-white p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)] sm:p-5"
+            className="flex min-h-[200px] flex-col overflow-hidden rounded-xl border border-black/10 bg-white p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)] sm:p-5"
           >
             <WireframeVariant wireframeKey={key} size="lg" className="w-full" />
           </div>

@@ -84,18 +84,18 @@ export function NoteNavPanel({ open, onClose, viewMode }: NoteNavPanelProps) {
           aria-modal="true"
           aria-label="メニュー"
           tabIndex={-1}
-          className={`absolute inset-y-0 left-0 flex w-[min(320px,calc(100vw-2rem))] flex-col border-r border-black/6 bg-white shadow-xl transition-transform duration-200 ease-out motion-reduce:transition-none ${
+          className={`absolute inset-y-0 left-0 flex w-[min(320px,calc(100vw-2rem))] flex-col border-r border-black/[0.08] bg-white shadow-xl transition-transform duration-200 ease-out motion-reduce:transition-none ${
             open ? "translate-x-0" : "-translate-x-full"
           }`}
         >
-          <div className="flex items-center justify-between border-b border-black/6 px-4 py-3">
+          <div className="flex items-center justify-between border-b border-black/[0.08] px-4 py-3">
             <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
               メニュー
             </h2>
             <button
               type="button"
               onClick={onClose}
-              className="h-7 rounded-full border border-black/6 bg-white px-3 text-[11px] font-semibold text-ink/60 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+              className="h-7 rounded-full border border-black/[0.08] bg-white px-3 text-[11px] font-semibold text-ink/60 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
             >
               閉じる
             </button>

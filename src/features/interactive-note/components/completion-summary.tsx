@@ -34,7 +34,7 @@ function LabeledPanel({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-black/6 bg-white px-4 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+    <div className="rounded-xl border border-black/[0.08] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
       <p className="text-[11px] font-semibold text-ink/40">{label}</p>
       <div className="mt-2">{children}</div>
     </div>
@@ -89,7 +89,7 @@ export function CompletionSummary() {
     <section
       ref={sectionRef}
       id="completion-summary"
-      className="fine-card rounded-2xl px-4 py-5 md:px-5"
+      className="rounded-xl px-4 py-5 md:px-5"
       aria-labelledby="completion-summary-title"
     >
       <div className="space-y-5">
@@ -267,7 +267,7 @@ export function CompletionSummary() {
           </DocumentSection>
         </div>
 
-        <div className="flex justify-center border-t border-black/6 pt-5">
+        <div className="flex justify-center border-t border-black/[0.08] pt-5">
           <NextStepButton
             label="コース選択画面に戻る"
             variant="secondary"

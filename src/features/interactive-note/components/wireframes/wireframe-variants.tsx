@@ -87,7 +87,7 @@ export function Tiles2ColWireframe() {
     <WireframeFrame>
       <div className="grid grid-cols-2 gap-1">
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="rounded border border-black/6 p-0.5">
+          <div key={i} className="rounded border border-black/[0.08] p-0.5">
             <Block className="mb-0.5 aspect-[4/3] w-full" />
             <Line w="w-3/4" />
           </div>
@@ -102,7 +102,7 @@ export function Grid3ColWireframe() {
     <WireframeFrame>
       <div className="grid grid-cols-3 gap-0.5">
         {[0, 1, 2, 3, 4, 5].map((i) => (
-          <div key={i} className="rounded border border-black/6 p-0.5">
+          <div key={i} className="rounded border border-black/[0.08] p-0.5">
             <Block className="mb-0.5 aspect-square w-full" />
             <Line w="w-full" />
           </div>
@@ -182,7 +182,7 @@ export function PersonalWireframe() {
     <WireframeFrame>
       <div className="space-y-1">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="flex items-center gap-1 rounded border border-black/6 px-1 py-0.5">
+          <div key={i} className="flex items-center gap-1 rounded border border-black/[0.08] px-1 py-0.5">
             <Block className="size-2 shrink-0 rounded-full" />
             <Line w="w-2/3" />
             <span className="ml-auto size-1 rounded-full bg-primary/30" />
@@ -198,7 +198,7 @@ export function RankingWireframe() {
     <WireframeFrame>
       <div className="space-y-1">
         {[1, 2, 3].map((rank) => (
-          <div key={rank} className="flex items-center gap-1 rounded border border-black/6 px-1 py-0.5">
+          <div key={rank} className="flex items-center gap-1 rounded border border-black/[0.08] px-1 py-0.5">
             <span className="text-[8px] font-semibold text-primary/60">{rank}</span>
             <Line w="w-2/3" />
           </div>
@@ -231,7 +231,7 @@ export function LabelWireframe() {
     <WireframeFrame>
       <div className="space-y-1">
         {[0, 1].map((i) => (
-          <div key={i} className="rounded border border-black/6 p-1">
+          <div key={i} className="rounded border border-black/[0.08] p-1">
             <span className="inline-block rounded-full bg-primary/15 px-1 py-px text-[7px] font-semibold text-primary/70">
               あなたへ
             </span>
@@ -248,7 +248,7 @@ export function OneLinerWireframe() {
     <WireframeFrame>
       <div className="space-y-1">
         {[0, 1].map((i) => (
-          <div key={i} className="rounded border border-black/6 p-1">
+          <div key={i} className="rounded border border-black/[0.08] p-1">
             <Line w="w-3/4" />
             <p className="mt-0.5 text-[6px] leading-tight text-ink/45">○○を読んだ人に</p>
           </div>
@@ -263,7 +263,7 @@ export function DetailLinkWireframe() {
     <WireframeFrame>
       <div className="space-y-1">
         {[0, 1].map((i) => (
-          <div key={i} className="rounded border border-black/6 p-1">
+          <div key={i} className="rounded border border-black/[0.08] p-1">
             <Line w="w-3/4" />
             <p className="mt-0.5 text-[6px] text-primary/60 underline underline-offset-1">
               なぜ出たか
@@ -282,7 +282,7 @@ export function TilesWireframe() {
         {[0, 1, 2].map((i) => (
           <div
             key={i}
-            className={`rounded border border-black/6 p-1 text-center ${
+            className={`rounded border border-black/[0.08] p-1 text-center ${
               i === 2 ? "col-span-2" : ""
             }`}
           >
@@ -330,7 +330,7 @@ export function PresetWireframe() {
 export function OperatorWireframe() {
   return (
     <WireframeFrame>
-      <div className="flex items-center gap-1 rounded border border-black/6 p-1">
+      <div className="flex items-center gap-1 rounded border border-black/[0.08] p-1">
         <Block className="size-3 shrink-0 rounded-full" />
         <div className="space-y-0.5">
           <Line w="w-12" />
@@ -346,11 +346,11 @@ export function FaqWireframe() {
   return (
     <WireframeFrame>
       <div className="space-y-0.5">
-        <div className="rounded border border-black/6 bg-primary/5 p-1">
+        <div className="rounded border border-black/[0.08] bg-primary/5 p-1">
           <Line w="w-3/4" />
         </div>
         {[0, 1].map((i) => (
-          <div key={i} className="rounded border border-black/6 p-1">
+          <div key={i} className="rounded border border-black/[0.08] p-1">
             <Line w="w-2/3" />
           </div>
         ))}
@@ -364,7 +364,7 @@ export function RenameWireframe() {
     <WireframeFrame>
       <div className="space-y-1">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="rounded border border-black/6 px-1 py-0.5">
+          <div key={i} className="rounded border border-black/[0.08] px-1 py-0.5">
             <Line w="w-2/3" />
           </div>
         ))}
@@ -378,7 +378,7 @@ export function IconWireframe() {
     <WireframeFrame>
       <div className="space-y-1">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="flex items-center gap-1 rounded border border-black/6 px-1 py-0.5">
+          <div key={i} className="flex items-center gap-1 rounded border border-black/[0.08] px-1 py-0.5">
             <Block className="size-2 shrink-0 rounded-sm" />
             <Line w="w-1/2" />
           </div>
@@ -393,7 +393,7 @@ export function ExampleWireframe() {
     <WireframeFrame>
       <div className="space-y-1">
         {[0, 1].map((i) => (
-          <div key={i} className="rounded border border-black/6 px-1 py-0.5">
+          <div key={i} className="rounded border border-black/[0.08] px-1 py-0.5">
             <Line w="w-1/2" />
             <p className="mt-0.5 text-[6px] text-ink/40">例: スニーカー</p>
           </div>
@@ -427,7 +427,7 @@ export function SingleLevelWireframe() {
       <Line w="w-1/3" />
       <div className="mt-1 space-y-0.5">
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="flex items-center justify-between rounded border border-black/6 px-1 py-0.5">
+          <div key={i} className="flex items-center justify-between rounded border border-black/[0.08] px-1 py-0.5">
             <Line w="w-1/2" />
             <span className="text-[6px] text-ink/30">›</span>
           </div>
@@ -448,7 +448,7 @@ export function PopularFirstWireframe() {
           <Line w="w-1/2" />
         </div>
         {[0, 1, 2].map((i) => (
-          <div key={i} className="rounded border border-black/6 px-1 py-0.5">
+          <div key={i} className="rounded border border-black/[0.08] px-1 py-0.5">
             <Line w="w-2/3" />
           </div>
         ))}

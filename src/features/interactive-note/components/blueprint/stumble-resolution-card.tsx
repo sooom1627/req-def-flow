@@ -14,7 +14,7 @@ export function StumbleResolutionCard({
   if (resolutions.length === 0) return null;
 
   return (
-    <div className="rounded-2xl border border-black/6 bg-white px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+    <div className="rounded-xl border border-black/[0.08] bg-white px-3.5 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
       <p className="text-[11px] font-semibold text-ink/40">{title}</p>
       <ul className="mt-2 divide-y divide-black/6">
         {resolutions.map((resolution) => (

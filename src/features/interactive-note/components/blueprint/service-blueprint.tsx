@@ -108,7 +108,7 @@ function BlueprintCell({
 }: BlueprintCellProps) {
   const isBackstage = lane === "backstage";
   const baseCell =
-    "min-h-[46px] rounded-xl border px-2.5 py-2 text-center text-[12px] leading-snug shadow-[0_1px_0_rgb(255_255_255/0.8)_inset] transition-colors";
+    "min-h-[46px] rounded-xl border px-2.5 py-2 text-center text-[12px] leading-snug shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors";
 
   const cellClass =
     mode === "to_be" && lane === "action" && isActive
@@ -120,7 +120,7 @@ function BlueprintCell({
           : isBackstage
             ? `${baseCell} border-dashed border-black/10 bg-surface-muted text-ink/60`
             : lane === "touchpoint"
-              ? `${baseCell} border-black/6 bg-surface-muted text-ink/60`
+              ? `${baseCell} border-black/[0.08] bg-surface-muted text-ink/60`
               : `${baseCell} border-black/8 bg-white text-ink`;
 
   return (
@@ -210,7 +210,7 @@ export function ServiceBlueprint({
   }
 
   return (
-    <div className={`fine-card w-full overflow-x-auto rounded-2xl p-3 ${transitionClass}`}>
+    <div className={`w-full overflow-x-auto rounded-xl p-3 ${transitionClass}`}>
       <div
         className="grid w-full min-w-[360px] gap-x-1.5 gap-y-2"
         style={{ gridTemplateColumns }}
