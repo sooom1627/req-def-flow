@@ -33,29 +33,33 @@ export function ProblemPanel({ problem, stumbles }: ProblemPanelProps) {
                 type="button"
                 disabled={isCarried}
                 onClick={() => carryStumble(stumble)}
-                className={`inline-flex max-w-full items-center gap-1 rounded px-2 py-1 transition-opacity focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 disabled:cursor-default ${
+                className={`inline-flex max-w-full items-start gap-1.5 rounded-r border-l-2 px-2 py-1.5 text-left transition-opacity focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 disabled:cursor-default ${
                   isCarried ? "opacity-50" : "hover:opacity-80"
                 }`}
-                style={{ backgroundColor: `${stumbleColor}18` }}
+                style={{
+                  borderLeftColor: stumbleColor,
+                  backgroundColor: `${stumbleColor}14`,
+                }}
               >
                 <span
-                  className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full text-[8px] font-bold text-white"
+                  className="mt-px inline-flex size-4 shrink-0 items-center justify-center rounded-full text-[9px] font-bold text-white"
                   style={{ backgroundColor: stumbleColor }}
                   aria-hidden
                 >
                   !
                 </span>
-                <span
-                  className={`truncate text-[11px] leading-tight ${
-                    isCarried ? "text-ink/40 line-through" : ""
-                  }`}
-                  style={{ color: isCarried ? undefined : stumbleColor }}
-                >
-                  {stumble.label}
+                <span className="flex min-w-0 flex-col items-start gap-0.5">
+                  <span
+                    className={`text-[11px] leading-snug break-words ${
+                      isCarried ? "text-ink/40 line-through" : "text-ink/80"
+                    }`}
+                  >
+                    {stumble.label}
+                  </span>
+                  {isCarried && (
+                    <span className="text-[10px] text-ink/40">{addedStumble}</span>
+                  )}
                 </span>
-                {isCarried && (
-                  <span className="text-[10px] text-ink/40">{addedStumble}</span>
-                )}
               </button>
             );
           })}

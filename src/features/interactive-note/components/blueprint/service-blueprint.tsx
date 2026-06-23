@@ -120,8 +120,8 @@ function BlueprintCell({
             : "rounded-lg border border-black/10 bg-white px-2 py-2 text-center text-[12px] leading-snug text-ink";
 
   return (
-    <div className={`flex min-w-0 flex-col items-center ${cellClass}`}>
-      <span className="w-full">{text}</span>
+    <div className={`flex min-w-0 flex-col items-stretch ${cellClass}`}>
+      <span className="w-full text-center">{text}</span>
       {mode === "as_is" &&
         showStumbles &&
         stumbles.map((stumble) => (

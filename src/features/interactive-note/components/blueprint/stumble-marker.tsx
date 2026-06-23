@@ -16,27 +16,30 @@ export function StumbleMarker({ stumble, visible }: StumbleMarkerProps) {
   if (!visible) return null;
 
   return (
-    <span
-      className={`mt-1.5 inline-flex max-w-full items-center gap-1 rounded px-1.5 py-0.5 ${
+    <div
+      className={`mt-2 flex w-full items-start gap-1.5 rounded-r border-l-2 px-2 py-1.5 ${
         isCarried ? "opacity-50" : ""
       }`}
-      style={{ backgroundColor: `${stumbleColor}18` }}
+      style={{
+        borderLeftColor: stumbleColor,
+        backgroundColor: `${stumbleColor}14`,
+      }}
+      title={stumble.label}
     >
       <span
-        className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full text-[8px] font-bold text-white"
+        className="mt-px inline-flex size-4 shrink-0 items-center justify-center rounded-full text-[9px] font-bold text-white"
         style={{ backgroundColor: stumbleColor }}
         aria-hidden
       >
         !
       </span>
       <span
-        className={`truncate text-[10px] leading-tight ${
-          isCarried ? "text-ink/40 line-through" : ""
+        className={`min-w-0 flex-1 text-left text-[11px] leading-snug break-words ${
+          isCarried ? "text-ink/40 line-through" : "text-ink/80"
         }`}
-        style={{ color: isCarried ? undefined : stumbleColor }}
       >
         {stumble.label}
       </span>
-    </span>
+    </div>
   );
 }
