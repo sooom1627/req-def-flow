@@ -7,7 +7,7 @@ type PreviousArtifactBoxProps = {
 export function PreviousArtifactBox({ artifact }: PreviousArtifactBoxProps) {
   return (
     <div
-      className="mb-4 rounded-2xl border border-black/6 border-l-2 bg-white/70 px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]"
+      className="mb-4 rounded-2xl border border-black/6 border-l-2 bg-white px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]"
       style={{ borderLeftColor: artifact.borderColor }}
     >
       <p className="text-[11px] font-semibold text-ink/40">{artifact.title}</p>

@@ -8,7 +8,7 @@ export function PhaseProgressBar() {
   return (
     <nav
       aria-label="フェーズ進捗"
-      className="flex min-w-0 flex-1 items-start gap-1 rounded-xl border border-black/6 bg-white/60 p-1.5 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]"
+      className="flex min-w-0 flex-1 items-start gap-1 rounded-xl border border-black/6 bg-white p-1.5 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]"
     >
       {content.phases.map((phase, index) => {
         const status = getPhaseStatus(phase.id);
@@ -27,7 +27,7 @@ export function PhaseProgressBar() {
                 isCurrent
                   ? "bg-white shadow-sm"
                   : isClickable
-                    ? "cursor-pointer hover:bg-white/60"
+                    ? "cursor-pointer hover:bg-surface-muted"
                     : "cursor-default"
               }`}
             >

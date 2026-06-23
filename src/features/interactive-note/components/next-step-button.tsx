@@ -19,7 +19,7 @@ export function NextStepButton({
   const variantClass =
     variant === "primary"
       ? "bg-ink text-white hover:bg-ink/90"
-      : "border border-black/6 bg-white/80 text-primary hover:bg-white";
+      : "border border-black/6 bg-white text-primary hover:bg-surface-muted";
 
   return (
     <button

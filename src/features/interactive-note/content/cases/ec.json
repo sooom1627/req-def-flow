@@ -25,9 +25,9 @@
   },
   "case": {
     "name": "ECサイト",
-    "overview": "ユーザーが商品を探して購入するECサイト。トップのカテゴリから目的の商品の棚にたどり着く導線がある。",
+    "overview": "ユーザーが商品を探して購入するECサイト。トップのカテゴリから目的の商品カテゴリにたどり着く導線がある。",
     "challenge": "カテゴリ経由の購入が想定ほど伸びず、CVにつながっていない。",
-    "toBe": "分かりやすいカテゴリ名で、ユーザーが迷わず目的の商品の棚にたどり着ける",
+    "toBe": "分かりやすいカテゴリ名で、ユーザーが迷わず目的の商品カテゴリにたどり着ける",
     "kpi": "カテゴリ経由CVR 2% → 5%"
   },
   "phases": [
@@ -82,7 +82,7 @@
             "id": "a",
             "layer": "action",
             "columnId": "c1",
-            "label": "カテゴリ名がピンとこない",
+            "label": "カテゴリ名の意味が分かりにくい",
             "fills": { "where": "トップのカテゴリ" }
           },
           {
@@ -97,15 +97,15 @@
             "layer": "backstage",
             "columnId": "c1",
             "label": "カテゴリ名が社内用語のまま",
-            "fills": { "cause": "カテゴリマスタ", "reason": "ユーザー向けの名称に変換されていないこと" }
+            "fills": { "cause": "カテゴリマスタ", "reason": "ユーザー向け名称への未変換" }
           }
         ]
       },
       "panelCopy": {
-        "zoom2HeaderTitle": "接点まで見えています",
+        "zoom2HeaderTitle": "行動と接点が見えてきました",
         "zoom2HeaderBody": "フッターの「もう一段細かく見る」で裏側を表示し、つまずきの手がかりを探します",
-        "zoom2PromptTitle": "裏側まで表示する",
-        "zoom2PromptBody": "接点の下に裏側が現れ、行動だけでは見えなかったつまずきが浮かびます。",
+        "zoom2PromptTitle": "次は裏側を見てみましょう",
+        "zoom2PromptBody": "接点の下に、システムの裏側が現れます。行動だけでは気づけなかったつまずきの原因が見えてきます。",
         "zoomDeeperLabel": "もう一段細かく見る",
         "zoom3InfoTitle": "裏側が見えました",
         "zoom3InfoBody": "赤いマーカーが「つまずき」です。行動で見えたことと、裏側でわかる原因がつながります。",
@@ -113,8 +113,8 @@
         "stumbleSelectBody": "赤いマーカーで見つけたつまずきが、下の課題文に反映されています。"
       },
       "problem": {
-        "initial": "なんとなく、ユーザーが商品探しで離脱してしまう…気がする",
-        "template": "ユーザーは【{where}】の【{scene}】でつまづき、それは【{cause}】の【{reason}】が課題",
+        "initial": "ユーザーが商品を探す途中で離脱しているように見える",
+        "template": "ユーザーは【{where}】の【{scene}】でつまずいており、原因は【{cause}】の【{reason}】です",
         "blanks": ["where", "scene", "cause", "reason"],
         "completeWhen": ["where", "cause"]
       }
@@ -122,13 +122,13 @@
     {
       "id": "req_write",
       "kind": "write_blueprint",
-      "title": "要件 ① 書く — To Beを書き切る",
+      "title": "要件 ① 書く — To Beを要件にする",
       "color": "#6A5BC2",
       "mode": "to_be",
       "output": "論点",
       "rule": "書いている途中は解かない。引っかかりは論点として残すだけ。",
       "toBe": {
-        "narrative": "ユーザーは分かりやすいカテゴリ名を見てすぐ目的の棚を選べる。階層を迷わず辿り、欲しい商品にたどり着いて購入できる。"
+        "narrative": "ユーザーは分かりやすいカテゴリ名を見てすぐ目的の商品カテゴリを選べる。階層を迷わずたどり、欲しい商品にたどり着いて購入できる。"
       },
       "steps": [
         {
@@ -141,18 +141,18 @@
           "id": "blueprint",
           "label": "To Beの行動フローを並べる",
           "hint": "理想の行動を時間順に並べると、要件の全体像が見える",
-          "nextLabel": "次: もう一段深掘りして書き切る"
+          "nextLabel": "次: 裏側まで見ながら確定する"
         },
         {
           "id": "detail",
-          "label": "ブループリントを深掘りして書き切る",
-          "hint": "行動→裏側まで見ながら、各アクションを1つずつ書き切る",
+          "label": "裏側まで見ながら確定する",
+          "hint": "行動→裏側まで見ながら、各アクションを1つずつ確定する",
           "nextLabel": "次: 論点を確認する"
         },
         {
           "id": "flags",
           "label": "残した論点を確認する",
-          "hint": "書き切りの途中で残した論点を確認する（この場では解かない）",
+          "hint": "確定の途中で残した論点を確認する（この場では解かない）",
           "nextLabel": null
         }
       ],
@@ -162,7 +162,7 @@
         "columns": [
           { "id": "t1", "action": "分かりやすいカテゴリ名を見る", "touchpoint": "カテゴリメニュー", "backstage": "カテゴリ表記ルール" },
           { "id": "t2", "action": "目的のカテゴリを選ぶ", "touchpoint": "商品一覧", "backstage": "検索API" },
-          { "id": "t3", "action": "階層を辿って絞る", "touchpoint": "階層ナビ", "backstage": "カテゴリツリー" },
+          { "id": "t3", "action": "階層をたどって絞る", "touchpoint": "階層ナビ", "backstage": "カテゴリツリー" },
           { "id": "t4", "action": "商品を選んで購入する", "touchpoint": "カート", "backstage": "注文API" }
         ]
       },
@@ -181,27 +181,27 @@
         },
         {
           "columnId": "t3",
-          "act": "階層を辿って絞る",
+          "act": "階層をたどって絞る",
           "flag": { "id": "prog", "q": "階層のたどり方は？" }
         },
         { "columnId": "t4", "act": "商品を選んで購入する", "flag": null }
       ],
       "panelCopy": {
-        "zoom2HeaderTitle": "接点まで見えています",
+        "zoom2HeaderTitle": "行動と接点が見えてきました",
         "zoom2HeaderBody": "フッターの「もう一段細かく見る」で裏側を表示してから、アクションを確定します",
-        "zoom2PromptTitle": "裏側まで表示する",
+        "zoom2PromptTitle": "次は裏側を見てみましょう",
         "zoom2PromptBody": "接点の下に、画面の裏で動いている処理（カテゴリ表記ルール、カテゴリツリーなど）が現れます。操作はフッターから進めてください。",
         "zoomDeeperLabel": "もう一段細かく見る",
         "confirmHeaderTitle": "行動を要件に含める",
         "confirmHeaderBody": "ハイライトの行動を読み、フッターから要件として採用してください",
-        "confirmHeaderBodyLast": "最後の行動です。フッターから採用すると書き切りが完了します",
+        "confirmHeaderBodyLast": "最後の行動です。フッターから採用するとすべて確定します",
         "confirmTitle": "今見ている行動",
         "confirmHint": "この行動を To Be の要件として採用します",
-        "confirmHintLast": "これで全行動を要件として書き切ります",
+        "confirmHintLast": "これで全行動を要件として採用します",
         "flagPreviewPrefix": "採用すると論点として残ります:",
         "zoom3InfoTitle": "裏側が見えました",
         "zoom3InfoBody": "各列の「裏側」は、画面の裏で動いている処理です。",
-        "allDoneTitle": "書き切り完了",
+        "allDoneTitle": "確定完了",
         "allDoneBody": "フッターから論点を確認するステップへ進めます",
         "resolveInlineTemplate": "企画で見つけた『{stumble}』を、この行動で解消します",
         "resolveTableTitle": "課題（As Is）と To Be 行動の対応"
@@ -300,7 +300,7 @@
       "originalChallenge": "元々の課題感",
       "discoveredChallenge": "今見えた課題感",
       "confirmWriteAction": "確認して次へ",
-      "confirmWriteActionLast": "書き切って次へ"
+      "confirmWriteActionLast": "確定して次へ"
     }
   }
 }

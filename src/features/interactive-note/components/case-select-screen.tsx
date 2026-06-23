@@ -10,7 +10,7 @@ function MetaChips() {
       {[NOTE_META.duration, NOTE_META.phases, NOTE_META.audience].map((chip) => (
         <span
           key={chip}
-          className="rounded-full border border-black/6 bg-white/70 px-2.5 py-1 text-[11px] font-medium text-ink/60 shadow-[0_1px_0_rgb(255_255_255/0.75)_inset]"
+          className="rounded-full border border-black/6 bg-white px-2.5 py-1 text-[11px] font-medium text-ink/60 shadow-[0_1px_0_rgb(255_255_255/0.75)_inset]"
         >
           {chip}
         </span>

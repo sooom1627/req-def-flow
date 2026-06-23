@@ -67,7 +67,7 @@ export function RulesPhaseView({ phase, slot }: RulesPhaseViewProps) {
       output="ルール"
       summary="システム要件を入力しました"
     >
-      <div className="rounded-2xl border border-black/6 bg-white/70 px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+      <div className="rounded-2xl border border-black/6 bg-white px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
         <p className="text-[11px] font-semibold text-ink/40">一本線</p>
         <div className="mt-2 flex flex-wrap items-center gap-1 text-[12px] text-ink/70">
           {phase.trace.map((item, index) => (

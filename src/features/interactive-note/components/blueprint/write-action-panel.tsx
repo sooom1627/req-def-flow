@@ -28,7 +28,7 @@ export function WriteActionPanel({
   const hint = isLast ? panelCopy.confirmHintLast : panelCopy.confirmHint;
 
   return (
-    <div className="rounded-2xl border border-black/6 bg-white/90 px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+    <div className="rounded-2xl border border-black/6 bg-white px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
       <p className="text-[11px] font-semibold text-ink/40">
         {panelCopy.confirmTitle}{" "}
         <span className="font-mono text-ink/40">

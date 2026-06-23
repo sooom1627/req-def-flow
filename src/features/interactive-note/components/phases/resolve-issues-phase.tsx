@@ -4,8 +4,10 @@ import type { PhaseSlot } from "@/src/features/interactive-note/components/inter
 import { PanelInfoCard } from "@/src/features/interactive-note/components/blueprint/panel-info-card";
 import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
+import { WireframeSlot } from "@/src/features/interactive-note/components/wireframes/wireframe-slot";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
+import { getWireframeKey } from "@/src/features/interactive-note/lib/wireframe-key";
 import type { ResolveIssuesPhase } from "@/src/features/interactive-note/schema/content-schema";
 
 type ResolveIssuesPhaseViewProps = {
@@ -27,7 +29,7 @@ export function ResolveIssuesPhaseFooter({ phase }: { phase: ResolveIssuesPhase 
 }
 
 export function ResolveIssuesPhaseView({ phase, slot }: ResolveIssuesPhaseViewProps) {
-  const { state, decideIssue } = useNoteState();
+  const { content, state, decideIssue } = useNoteState();
   const flaggedIds = state.progress.reqWrite.flags.map((f) => f.id);
   const relevantIssues = phase.issues.filter((issue) =>
     flaggedIds.includes(issue.id),
@@ -73,8 +75,12 @@ export function ResolveIssuesPhaseView({ phase, slot }: ResolveIssuesPhaseViewPr
                     >
                       <p className="text-[13px] font-medium text-ink">{option.key}</p>
                       <p className="mt-0.5 text-[11px] text-ink/50">{option.desc}</p>
-                      <div className="mt-2 flex h-16 items-center justify-center rounded bg-paper/80 text-[10px] text-ink/30">
-                        参考画面
+                      <div className="mt-2">
+                        <WireframeSlot
+                          imageUrl={option.imageUrl || undefined}
+                          wireframeKey={getWireframeKey(content, issue.id, option.key)}
+                          selected={isSelected}
+                        />
                       </div>
                     </button>
                   );

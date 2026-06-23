@@ -10,7 +10,7 @@ function IntroSystemPreview() {
   const { content } = useNoteState();
 
   return (
-    <aside className="fine-card blueprint-grid relative overflow-hidden rounded-2xl p-4 md:p-5">
+    <aside className="fine-card relative overflow-hidden rounded-2xl p-4 md:p-5">
       <div className="absolute inset-x-0 top-0 h-16 bg-linear-to-b from-white to-transparent" />
       <div className="relative space-y-4">
         <div className="flex items-center justify-between gap-3">
@@ -27,7 +27,7 @@ function IntroSystemPreview() {
           </span>
         </div>
 
-        <div className="rounded-xl border border-black/6 bg-white/90 p-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+        <div className="rounded-xl border border-black/6 bg-white p-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
           <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-3">
             {content.phases.map((phase, index) => {
               const isLast = index === content.phases.length - 1;
@@ -59,7 +59,7 @@ function IntroSystemPreview() {
 
         <div className="grid grid-cols-3 gap-2">
           {["目標", "課題", "ルール"].map((label) => (
-            <div key={label} className="rounded-lg border border-black/6 bg-white/70 px-2 py-2">
+            <div key={label} className="rounded-lg border border-black/6 bg-white px-2 py-2">
               <p className="text-[10px] font-semibold text-ink/40">{label}</p>
               <div className="mt-2 h-1.5 rounded-full bg-black/6" />
               <div className="mt-1.5 h-1.5 w-2/3 rounded-full bg-black/4" />

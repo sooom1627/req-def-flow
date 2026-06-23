@@ -33,7 +33,7 @@ export function MockPreview({ slots }: MockPreviewProps) {
               {slots.slice(0, 3).map((slot, index) => (
                 <div
                   key={slot.label}
-                  className={`rounded-lg border border-black/6 bg-surface-muted/80 px-2 py-1.5 ${
+                  className={`rounded-lg border border-black/6 bg-surface-muted px-2 py-1.5 ${
                     index === 0 ? "min-h-10" : "min-h-7"
                   }`}
                 >

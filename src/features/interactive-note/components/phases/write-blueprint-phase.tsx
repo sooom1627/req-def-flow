@@ -255,7 +255,7 @@ export function WriteBlueprintPhaseView({ phase, slot }: WriteBlueprintPhaseView
   const stumbleResolutions = getStumbleResolutions(content, state.progress);
 
   const summary = isComplete
-    ? `${flags.length}件の論点を旗として立て、${phase.writeActions.length}アクションを書き切りました`
+    ? `${flags.length}件の論点を旗として立て、${phase.writeActions.length}アクションを確定しました`
     : undefined;
 
   if (slot === "panel") {
@@ -275,7 +275,7 @@ export function WriteBlueprintPhaseView({ phase, slot }: WriteBlueprintPhaseView
         resolutions={stumbleResolutions}
       />
 
-      <div className="mb-4 rounded-2xl border border-black/6 bg-white/70 px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+      <div className="mb-4 rounded-2xl border border-black/6 bg-white px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
         <p className="text-[11px] font-semibold text-ink/40">{content.engine.name}</p>
         <p className="mt-0.5 text-[13px] text-ink/70">
           {content.engine.loop.join(" → ")}

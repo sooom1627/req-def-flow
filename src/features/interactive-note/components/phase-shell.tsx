@@ -31,7 +31,7 @@ export function PhaseShell({
 
   return (
     <section id={`phase-${phaseId}`} className="space-y-4">
-      <header className="rounded-2xl border border-black/6 bg-white/70 px-4 py-4 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+      <header className="rounded-2xl border border-black/6 bg-white px-4 py-4 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
         <div className="flex flex-wrap items-center gap-2">
           <span
             className="size-2.5 shrink-0 rounded-full shadow-[0_0_0_3px_rgb(0_0_0/0.04)]"

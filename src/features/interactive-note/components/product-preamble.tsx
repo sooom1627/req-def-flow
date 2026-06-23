@@ -12,7 +12,7 @@ function MetaChips() {
       {[NOTE_META.duration, NOTE_META.phases, NOTE_META.audience].map((chip) => (
         <span
           key={chip}
-          className="rounded-full border border-black/6 bg-white/70 px-2.5 py-1 text-[11px] font-medium text-ink/60 shadow-[0_1px_0_rgb(255_255_255/0.75)_inset]"
+          className="rounded-full border border-black/6 bg-white px-2.5 py-1 text-[11px] font-medium text-ink/60 shadow-[0_1px_0_rgb(255_255_255/0.75)_inset]"
         >
           {chip}
         </span>
@@ -54,7 +54,7 @@ export function ProductPreamble() {
               {meta.premise.challenge}
             </p>
           </div>
-          <div className="hidden shrink-0 rounded-xl border border-black/6 bg-white/70 px-3 py-2 text-right sm:block">
+          <div className="hidden shrink-0 rounded-xl border border-black/6 bg-white px-3 py-2 text-right sm:block">
             <p className="font-mono text-[18px] font-semibold tracking-[-0.04em] text-ink">
               5
             </p>
@@ -66,7 +66,7 @@ export function ProductPreamble() {
         </p>
       </div>
 
-      <div className="rounded-2xl border border-black/6 bg-white/78 px-4 py-4 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+      <div className="rounded-2xl border border-black/6 bg-white px-4 py-4 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
         <p className="text-[11px] font-semibold text-ink/40">今回の題材</p>
         {meta.theme && (
           <span className="mt-2 inline-block rounded-full border border-primary/10 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
@@ -91,7 +91,7 @@ export function ProductPreamble() {
             </p>
           </div>
         </div>
-        <div className="mt-3 rounded-xl border border-black/6 bg-surface-muted/80 px-3 py-2.5">
+        <div className="mt-3 rounded-xl border border-black/6 bg-surface-muted px-3 py-2.5">
           <p className="text-[13px] text-ink/70">目指す姿: {caseData.toBe}</p>
           <p className="mt-0.5 text-[12px] text-ink/50">KPI: {caseData.kpi}</p>
         </div>

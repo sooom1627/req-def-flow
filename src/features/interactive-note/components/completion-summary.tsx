@@ -2,11 +2,12 @@
 
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { ChangeCaseLink } from "@/src/features/interactive-note/components/change-case-link";
-import { MockPreview } from "@/src/features/interactive-note/components/mock-preview";
 import { ResetButton } from "@/src/features/interactive-note/components/reset-button";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
+import { ReferenceScreenSlot } from "@/src/features/interactive-note/components/wireframes/wireframe-slot";
 import { getMockSlots } from "@/src/features/interactive-note/lib/mock-slots";
 import { buildRequirementsDocument } from "@/src/features/interactive-note/lib/requirements-document";
+import { getSelectedWireframeKeys } from "@/src/features/interactive-note/lib/wireframe-key";
 
 function DocumentSection({
   title,
@@ -33,7 +34,7 @@ function LabeledPanel({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-black/6 bg-white/80 px-4 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+    <div className="rounded-2xl border border-black/6 bg-white px-4 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
       <p className="text-[11px] font-semibold text-ink/40">{label}</p>
       <div className="mt-2">{children}</div>
     </div>
@@ -54,6 +55,17 @@ export function CompletionSummary() {
     () => getMockSlots(content, state.progress.reqDecide.decisions),
     [content, state.progress.reqDecide.decisions],
   );
+
+  const referenceWireframeKeys = useMemo(
+    () => getSelectedWireframeKeys(content, state.progress.reqDecide.decisions),
+    [content, state.progress.reqDecide.decisions],
+  );
+
+  const mockPhase = content.phases.find((phase) => phase.kind === "mockup");
+  const referenceImageUrl =
+    mockPhase && mockPhase.kind === "mockup" && mockPhase.referenceSlot.imageUrl
+      ? mockPhase.referenceSlot.imageUrl
+      : undefined;
 
   useEffect(() => {
     if (hasScrolledRef.current || !sectionRef.current) return;
@@ -195,17 +207,13 @@ export function CompletionSummary() {
                   {mockSlots.map((slot) => `${slot.label}: ${slot.decision}`).join(" / ")}
                 </p>
               </LabeledPanel>
-              <div className="flex flex-wrap items-start gap-4">
-                <MockPreview slots={mockSlots} />
-                {concreteImage.mockNote && (
-                <div className="flex min-w-[140px] flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-black/10 bg-white/70 px-4 py-6">
-                    <p className="text-[11px] text-ink/40">参考画面</p>
-                    <p className="mt-1 text-center text-[10px] text-ink/30">
-                      {concreteImage.mockNote}
-                    </p>
-                  </div>
-                )}
-              </div>
+              {concreteImage.mockNote && (
+                <ReferenceScreenSlot
+                  imageUrl={referenceImageUrl}
+                  wireframeKeys={referenceWireframeKeys}
+                  note={concreteImage.mockNote}
+                />
+              )}
             </div>
           </DocumentSection>
 

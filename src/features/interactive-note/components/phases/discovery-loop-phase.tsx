@@ -182,7 +182,7 @@ export function DiscoveryLoopPhaseView({ phase, slot }: DiscoveryLoopPhaseViewPr
       output={phase.output}
       summary={summary}
     >
-      <div className="mb-4 rounded-2xl border border-black/6 bg-white/70 px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+      <div className="mb-4 rounded-2xl border border-black/6 bg-white px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
         <p className="text-[11px] font-semibold text-ink/40">{content.engine.name}</p>
         <p className="mt-0.5 text-[13px] text-ink/70">
           {content.engine.loop.join(" → ")}

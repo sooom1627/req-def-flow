@@ -39,7 +39,7 @@
       "mode": "as_is",
       "output": "課題",
       "asis": {
-        "narrative": "ユーザーは商品ページで迷うとチャットを開く。しかし会話が広がるばかりで、購入の相談まで進まない人が多い。"
+        "narrative": "ユーザーは商品ページで迷うとチャットを開く。しかし何を相談できるかが曖昧で、購入の相談まで進まない人が多い。"
       },
       "actions": [
         {
@@ -73,8 +73,8 @@
         "columns": [
           { "id": "c1", "action": "チャットを開く", "touchpoint": "接客チャット入口", "backstage": "接客ルール" },
           { "id": "c2", "action": "用件を入力する", "touchpoint": "入力欄", "backstage": "自由入力（事前分類なし）" },
-          { "id": "c3", "action": "何でも質問する", "touchpoint": "会話画面", "backstage": "会話ログ" },
-          { "id": "c4", "action": "対応が雑談化する", "touchpoint": "オペレーター画面", "backstage": "手動の切り分け" },
+          { "id": "c3", "action": "相談内容が定まらない", "touchpoint": "会話画面", "backstage": "会話ログ" },
+          { "id": "c4", "action": "購入相談に切り替わらない", "touchpoint": "オペレーター画面", "backstage": "手動の切り分け" },
           { "id": "c5", "action": "買わずに離脱", "touchpoint": "離脱", "backstage": "CV計測" }
         ],
         "stumbles": [
@@ -89,7 +89,7 @@
             "id": "b",
             "layer": "action",
             "columnId": "c3",
-            "label": "何でも聞いてしまい用件が発散する",
+            "label": "相談内容が定まらず用件が発散する",
             "fills": { "scene": "用件を入力する場面" }
           },
           {
@@ -97,15 +97,15 @@
             "layer": "backstage",
             "columnId": "c1",
             "label": "相談できる範囲が決まっていない",
-            "fills": { "cause": "接客ルール", "reason": "相談できる範囲が定義されていないこと" }
+            "fills": { "cause": "接客ルール", "reason": "相談範囲の未定義" }
           }
         ]
       },
       "panelCopy": {
-        "zoom2HeaderTitle": "接点まで見えています",
+        "zoom2HeaderTitle": "行動と接点が見えてきました",
         "zoom2HeaderBody": "フッターの「もう一段細かく見る」で裏側を表示し、つまずきの手がかりを探します",
-        "zoom2PromptTitle": "裏側まで表示する",
-        "zoom2PromptBody": "接点の下に裏側が現れ、行動だけでは見えなかったつまずきが浮かびます。",
+        "zoom2PromptTitle": "次は裏側を見てみましょう",
+        "zoom2PromptBody": "接点の下に、システムの裏側が現れます。行動だけでは気づけなかったつまずきの原因が見えてきます。",
         "zoomDeeperLabel": "もう一段細かく見る",
         "zoom3InfoTitle": "裏側が見えました",
         "zoom3InfoBody": "赤いマーカーが「つまずき」です。行動で見えたことと、裏側でわかる原因がつながります。",
@@ -113,8 +113,8 @@
         "stumbleSelectBody": "赤いマーカーで見つけたつまずきが、下の課題文に反映されています。"
       },
       "problem": {
-        "initial": "なんとなく、チャットを入れたのに購入が増えない…気がする",
-        "template": "ユーザーは【{where}】の【{scene}】でつまづき、それは【{cause}】の【{reason}】が課題",
+        "initial": "チャットを導入しても購入の相談につながっていないように見える",
+        "template": "ユーザーは【{where}】の【{scene}】でつまずいており、原因は【{cause}】の【{reason}】です",
         "blanks": ["where", "scene", "cause", "reason"],
         "completeWhen": ["where", "cause"]
       }
@@ -122,7 +122,7 @@
     {
       "id": "req_write",
       "kind": "write_blueprint",
-      "title": "要件 ① 書く — To Beを書き切る",
+      "title": "要件 ① 書く — To Beを要件にする",
       "color": "#6A5BC2",
       "mode": "to_be",
       "output": "論点",
@@ -141,18 +141,18 @@
           "id": "blueprint",
           "label": "To Beの行動フローを並べる",
           "hint": "理想の行動を時間順に並べると、要件の全体像が見える",
-          "nextLabel": "次: もう一段深掘りして書き切る"
+          "nextLabel": "次: 裏側まで見ながら確定する"
         },
         {
           "id": "detail",
-          "label": "ブループリントを深掘りして書き切る",
-          "hint": "行動→裏側まで見ながら、各アクションを1つずつ書き切る",
+          "label": "裏側まで見ながら確定する",
+          "hint": "行動→裏側まで見ながら、各アクションを1つずつ確定する",
           "nextLabel": "次: 論点を確認する"
         },
         {
           "id": "flags",
           "label": "残した論点を確認する",
-          "hint": "書き切りの途中で残した論点を確認する（この場では解かない）",
+          "hint": "確定の途中で残した論点を確認する（この場では解かない）",
           "nextLabel": null
         }
       ],
@@ -163,7 +163,7 @@
           { "id": "t1", "action": "相談できることを知る", "touchpoint": "入口の相談メニュー", "backstage": "相談範囲マスタ" },
           { "id": "t2", "action": "相談したいことを選ぶ", "touchpoint": "相談カテゴリ選択", "backstage": "事前の意図分類" },
           { "id": "t3", "action": "購入相談に集中して進む", "touchpoint": "会話画面", "backstage": "オペレーター支援" },
-          { "id": "t4", "action": "納得して購入する", "touchpoint": "完了画面", "backstage": "CV計測" }
+          { "id": "t4", "action": "納得して購入する", "touchpoint": "購入完了画面", "backstage": "CV計測" }
         ]
       },
       "writeActions": [
@@ -187,21 +187,21 @@
         { "columnId": "t4", "act": "納得して購入する", "flag": null }
       ],
       "panelCopy": {
-        "zoom2HeaderTitle": "接点まで見えています",
+        "zoom2HeaderTitle": "行動と接点が見えてきました",
         "zoom2HeaderBody": "フッターの「もう一段細かく見る」で裏側を表示してから、アクションを確定します",
-        "zoom2PromptTitle": "裏側まで表示する",
+        "zoom2PromptTitle": "次は裏側を見てみましょう",
         "zoom2PromptBody": "接点の下に、画面の裏で動いている処理（相談範囲マスタ、事前の意図分類など）が現れます。操作はフッターから進めてください。",
         "zoomDeeperLabel": "もう一段細かく見る",
         "confirmHeaderTitle": "行動を要件に含める",
         "confirmHeaderBody": "ハイライトの行動を読み、フッターから要件として採用してください",
-        "confirmHeaderBodyLast": "最後の行動です。フッターから採用すると書き切りが完了します",
+        "confirmHeaderBodyLast": "最後の行動です。フッターから採用するとすべて確定します",
         "confirmTitle": "今見ている行動",
         "confirmHint": "この行動を To Be の要件として採用します",
-        "confirmHintLast": "これで全行動を要件として書き切ります",
+        "confirmHintLast": "これで全行動を要件として採用します",
         "flagPreviewPrefix": "採用すると論点として残ります:",
         "zoom3InfoTitle": "裏側が見えました",
         "zoom3InfoBody": "各列の「裏側」は、画面の裏で動いている処理です。",
-        "allDoneTitle": "書き切り完了",
+        "allDoneTitle": "確定完了",
         "allDoneBody": "フッターから論点を確認するステップへ進めます",
         "resolveInlineTemplate": "企画で見つけた『{stumble}』を、この行動で解消します",
         "resolveTableTitle": "課題（As Is）と To Be 行動の対応"
@@ -300,7 +300,7 @@
       "originalChallenge": "元々の課題感",
       "discoveredChallenge": "今見えた課題感",
       "confirmWriteAction": "確認して次へ",
-      "confirmWriteActionLast": "書き切って次へ"
+      "confirmWriteActionLast": "確定して次へ"
     }
   }
 }

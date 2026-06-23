@@ -6,7 +6,7 @@ type PanelTaskHeaderProps = {
 
 export function PanelTaskHeader({ title, body, progress }: PanelTaskHeaderProps) {
   return (
-    <div className="rounded-2xl border border-black/6 bg-white/70 px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+    <div className="rounded-2xl border border-black/6 bg-white px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
       <div className="flex items-start justify-between gap-3">
         <p className="text-[13px] font-semibold tracking-[-0.01em] text-ink">{title}</p>
         {progress && (

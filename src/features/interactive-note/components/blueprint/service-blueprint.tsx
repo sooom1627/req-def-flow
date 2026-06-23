@@ -79,7 +79,7 @@ type LaneLabelProps = {
 
 function LaneLabel({ label }: LaneLabelProps) {
   return (
-    <div className="flex items-center justify-center rounded-lg bg-black/3 px-1 py-2 text-center text-[10px] font-semibold text-ink/40">
+    <div className="flex items-center justify-center rounded-lg bg-surface-muted px-1 py-2 text-center text-[10px] font-semibold text-ink/40">
       {label}
     </div>
   );
@@ -114,14 +114,14 @@ function BlueprintCell({
     mode === "to_be" && lane === "action" && isActive
       ? `${baseCell} border-primary/30 bg-primary/10 text-ink ring-1 ring-primary/20`
       : mode === "to_be" && lane === "action" && isWritten
-        ? `${baseCell} border-black/8 bg-white/80 text-ink/50`
+        ? `${baseCell} border-black/8 bg-white text-ink/50`
         : mode === "to_be" && lane === "touchpoint" && isActive
           ? `${baseCell} border-primary/25 bg-primary/5 text-ink ring-1 ring-primary/15`
           : isBackstage
-            ? `${baseCell} border-dashed border-black/10 bg-surface-muted/80 text-ink/60`
+            ? `${baseCell} border-dashed border-black/10 bg-surface-muted text-ink/60`
             : lane === "touchpoint"
-              ? `${baseCell} border-black/6 bg-surface-muted/80 text-ink/60`
-              : `${baseCell} border-black/8 bg-white/90 text-ink`;
+              ? `${baseCell} border-black/6 bg-surface-muted text-ink/60`
+              : `${baseCell} border-black/8 bg-white text-ink`;
 
   return (
     <div className={`flex min-w-0 flex-col items-stretch justify-center ${cellClass}`}>
@@ -210,7 +210,7 @@ export function ServiceBlueprint({
   }
 
   return (
-    <div className={`fine-card blueprint-grid w-full overflow-x-auto rounded-2xl p-3 ${transitionClass}`}>
+    <div className={`fine-card w-full overflow-x-auto rounded-2xl p-3 ${transitionClass}`}>
       <div
         className="grid w-full min-w-[360px] gap-x-1.5 gap-y-2"
         style={{ gridTemplateColumns }}
@@ -221,7 +221,7 @@ export function ServiceBlueprint({
             {columns.map((column, index) => (
               <div key={`time-${column.id}`} className="min-w-0">
                 {index === columns.length - 1 && (
-                  <p className="rounded-full bg-white/80 px-2 py-0.5 text-right text-[10px] text-ink/40">
+                  <p className="rounded-full bg-white px-2 py-0.5 text-right text-[10px] text-ink/40">
                     時間の流れ →
                   </p>
                 )}
