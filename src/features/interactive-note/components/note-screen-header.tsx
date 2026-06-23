@@ -19,7 +19,7 @@ export function NoteScreenHeader() {
             aria-expanded={isMenuOpen}
             aria-controls="note-nav-panel"
             onClick={() => setIsMenuOpen(true)}
-            className="flex size-8 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-primary/8 text-primary shadow-[0_1px_0_rgb(255_255_255/0.85)_inset] transition-colors hover:bg-primary/12 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-primary/8 text-primary shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors hover:bg-primary/12 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
           >
             <svg
               aria-hidden="true"
@@ -36,7 +36,7 @@ export function NoteScreenHeader() {
             </svg>
           </button>
           <div className="min-w-0">
-            <p className="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-ink/40 sm:block">
+            <p className="hidden text-[10px] font-semibold uppercase tracking-[0.06em] text-ink/40 sm:block">
               Interactive note
             </p>
             <h1 className="min-w-0 truncate text-[15px] font-semibold tracking-[-0.01em] text-ink sm:text-[17px]">

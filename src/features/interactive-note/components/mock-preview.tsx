@@ -4,7 +4,7 @@ type MockPreviewProps = {
 
 export function MockPreview({ slots }: MockPreviewProps) {
   return (
-    <div className="mx-auto w-[224px] rounded-[22px] border border-black/10 bg-white p-2 shadow-[0_1px_0_rgb(255_255_255/0.9)_inset,0_18px_44px_rgb(15_23_42/0.12)]">
+    <div className="mx-auto w-[224px] rounded-[22px] border border-black/10 bg-white p-2 shadow-[0_1px_2px_rgba(0,0,0,0.02),0_18px_44px_rgb(15_23_42/0.12)]">
       <div className="rounded-[18px] border border-black/[0.08] bg-surface-muted p-2">
         <div className="mb-2 flex items-center justify-between">
           <div className="flex gap-1">

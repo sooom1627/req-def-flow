@@ -114,14 +114,14 @@ function BlueprintCell({
     mode === "to_be" && lane === "action" && isActive
       ? `${baseCell} border-primary/30 bg-primary/10 text-ink ring-1 ring-primary/20`
       : mode === "to_be" && lane === "action" && isWritten
-        ? `${baseCell} border-black/8 bg-white text-ink/50`
+        ? `${baseCell} border-black/[0.08] bg-white text-ink/50`
         : mode === "to_be" && lane === "touchpoint" && isActive
           ? `${baseCell} border-primary/25 bg-primary/5 text-ink ring-1 ring-primary/15`
           : isBackstage
             ? `${baseCell} border-dashed border-black/10 bg-surface-muted text-ink/60`
             : lane === "touchpoint"
               ? `${baseCell} border-black/[0.08] bg-surface-muted text-ink/60`
-              : `${baseCell} border-black/8 bg-white text-ink`;
+              : `${baseCell} border-black/[0.08] bg-white text-ink`;
 
   return (
     <div className={`flex min-w-0 flex-col items-stretch justify-center ${cellClass}`}>

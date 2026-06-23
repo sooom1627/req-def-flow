@@ -69,7 +69,7 @@ export function RowsWireframe() {
     <WireframeFrame>
       <div className="space-y-1.5">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="flex items-center gap-1.5 rounded-md border border-black/8 px-1.5 py-1">
+          <div key={i} className="flex items-center gap-1.5 rounded-md border border-black/[0.08] px-1.5 py-1">
             <Block className="size-3 shrink-0 rounded-sm" />
             <div className="min-w-0 flex-1 space-y-1">
               <Line w="w-3/4" />
@@ -315,7 +315,7 @@ export function PresetWireframe() {
   return (
     <WireframeFrame>
       <Line w="w-1/2" />
-      <div className="mt-1 rounded-md border border-black/8 bg-black/2 px-1.5 py-1">
+      <div className="mt-1 rounded-md border border-black/[0.08] bg-black/2 px-1.5 py-1">
         <p className={`text-ink/50 ${isLg ? "text-[10px]" : "text-[6px]"}`}>
           最初の質問が入ります
         </p>
