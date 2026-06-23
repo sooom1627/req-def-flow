@@ -1,0 +1,57 @@
+import content from "@/src/features/interactive-note/content/content.json";
+
+type PhaseStatus = "active" | "locked" | "done";
+
+function getMockStatus(index: number): PhaseStatus {
+  if (index === 0) return "active";
+  return "locked";
+}
+
+function getSegmentColor(fromIndex: number): string {
+  const fromStatus = getMockStatus(fromIndex);
+  return fromStatus === "locked" ? "bg-rail-locked" : "bg-rail-connected";
+}
+
+export function ProgressRail() {
+  const { phases } = content;
+
+  return (
+    <aside className="w-[220px] shrink-0 backdrop-frosted border-r border-black/6 px-4 pt-8 pb-5">
+      <nav aria-label="フェーズ進捗">
+        <ol className="flex flex-col">
+          {phases.map((phase, index) => {
+            const status = getMockStatus(index);
+            const isLast = index === phases.length - 1;
+            const nodeColor =
+              status === "locked" ? "var(--rail-locked)" : phase.color;
+
+            return (
+              <li key={phase.id} className="flex gap-3">
+                <div className="flex flex-col items-center">
+                  <span
+                    className="mt-1 size-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: nodeColor }}
+                    aria-hidden
+                  />
+                  {!isLast && (
+                    <span
+                      className={`my-1 w-0.5 flex-1 min-h-6 ${getSegmentColor(index)}`}
+                      aria-hidden
+                    />
+                  )}
+                </div>
+                <p
+                  className={`pb-6 text-[13px] leading-snug ${
+                    status === "locked" ? "text-ink/40" : "text-ink"
+                  }`}
+                >
+                  {phase.title}
+                </p>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+    </aside>
+  );
+}
