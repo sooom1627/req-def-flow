@@ -8,6 +8,14 @@ function truncateText(text: string, maxLength: number): string {
   return `${text.slice(0, maxLength)}…`;
 }
 
+export type SystemRequirementRule = {
+  element: string;
+  label: string;
+  choice: string;
+  desc: string;
+  category: "normal" | "abnormal";
+};
+
 export type RequirementsDocument = {
   title: string;
   summaryTrace: { layer: string; value: string }[];
@@ -35,11 +43,50 @@ export type RequirementsDocument = {
       mockNote: string;
     };
     systemRequirements: {
-      rules: { element: string; label: string; value: string; suffix?: string }[];
+      normalRules: SystemRequirementRule[];
+      abnormalRules: SystemRequirementRule[];
       trace: { layer: string; value: string }[];
     };
   };
 };
+
+function buildSystemRequirementRules(
+  content: Content,
+  progress: NoteProgressState,
+): {
+  normalRules: SystemRequirementRule[];
+  abnormalRules: SystemRequirementRule[];
+} {
+  const rulesPhase = content.phases.find((p) => p.kind === "rules");
+  if (!rulesPhase || rulesPhase.kind !== "rules") {
+    return { normalRules: [], abnormalRules: [] };
+  }
+
+  const mapRule = (rule: (typeof rulesPhase.rules)[number]): SystemRequirementRule | null => {
+    const choice = progress.rules.values[rule.key];
+    if (!choice) return null;
+    const option = rule.options.find((item) => item.key === choice);
+    return {
+      element: rule.element,
+      label: rule.label,
+      choice,
+      desc: option?.desc ?? "",
+      category: rule.category,
+    };
+  };
+
+  const normalRules = rulesPhase.rules
+    .filter((rule) => rule.category === "normal")
+    .map(mapRule)
+    .filter((rule): rule is SystemRequirementRule => rule !== null);
+
+  const abnormalRules = rulesPhase.rules
+    .filter((rule) => rule.category === "abnormal")
+    .map(mapRule)
+    .filter((rule): rule is SystemRequirementRule => rule !== null);
+
+  return { normalRules, abnormalRules };
+}
 
 export function buildRequirementsDocument(
   content: Content,
@@ -87,15 +134,10 @@ export function buildRequirementsDocument(
       ? writePhase.writeActions.map((a) => a.act)
       : [];
 
-  const rules =
-    rulesPhase && rulesPhase.kind === "rules"
-      ? rulesPhase.rules.map((rule) => ({
-          element: rule.element,
-          label: rule.label,
-          value: progress.rules.values[rule.key] ?? rule.default,
-          suffix: rule.suffix,
-        }))
-      : [];
+  const { normalRules, abnormalRules } = buildSystemRequirementRules(
+    content,
+    progress,
+  );
 
   const trace =
     rulesPhase && rulesPhase.kind === "rules"
@@ -111,8 +153,30 @@ export function buildRequirementsDocument(
     decisions.length > 0
       ? decisions.map((d) => `${d.title}: ${d.choice}`).join(", ")
       : "—";
+
+  const traceRuleItem = rulesPhase?.kind === "rules"
+    ? rulesPhase.trace.find((item) => item.from?.startsWith("rules."))
+    : undefined;
+  const traceRuleKey = traceRuleItem?.from?.slice("rules.".length);
+  const traceRuleChoice = traceRuleKey
+    ? progress.rules.values[traceRuleKey]
+    : undefined;
+  const traceRuleDefinition =
+    traceRuleKey && rulesPhase?.kind === "rules"
+      ? rulesPhase.rules.find((item) => item.key === traceRuleKey)
+      : undefined;
+  const traceRuleOption = traceRuleDefinition?.options.find(
+    (item) => item.key === traceRuleChoice,
+  );
   const primaryRule =
-    rules.find((rule) => rule.label === "最大表示件数") ?? rules[0];
+    traceRuleChoice && traceRuleOption
+      ? {
+          choice: traceRuleChoice,
+          desc: traceRuleOption.desc,
+        }
+      : normalRules[0]
+        ? { choice: normalRules[0].choice, desc: normalRules[0].desc }
+        : null;
 
   const summaryTrace = [
     { layer: "目標", value: content.case.kpi },
@@ -121,7 +185,9 @@ export function buildRequirementsDocument(
     { layer: "画面", value: `${listStyle} / ${progressStyle}` },
     {
       layer: "ルール",
-      value: primaryRule ? `${primaryRule.value}${primaryRule.suffix ?? ""}` : "—",
+      value: primaryRule
+        ? truncateText(`${primaryRule.choice}（${primaryRule.desc}）`, 40)
+        : "—",
     },
   ];
 
@@ -161,7 +227,8 @@ export function buildRequirementsDocument(
             : "",
       },
       systemRequirements: {
-        rules,
+        normalRules,
+        abnormalRules,
         trace,
       },
     },

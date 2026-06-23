@@ -4,6 +4,13 @@ import type {
 } from "@/src/features/interactive-note/schema/content-schema";
 import type { NoteProgressState } from "@/src/features/interactive-note/lib/phase-completion";
 
+function formatRuleValue(phase: RulesPhase, key: string, value: string): string {
+  const rule = phase.rules.find((item) => item.key === key);
+  const option = rule?.options.find((item) => item.key === value);
+  if (option) return `${option.key}（${option.desc}）`;
+  return value;
+}
+
 export function resolveTraceItems(
   phase: RulesPhase,
   content: Content,
@@ -21,8 +28,11 @@ export function resolveTraceItems(
           .join(", ") || "—"
       );
     }
-    if (item.from === "rules.max") {
-      return values.max ?? phase.rules[0]?.default ?? "—";
+    if (item.from?.startsWith("rules.")) {
+      const key = item.from.slice("rules.".length);
+      const value = values[key];
+      if (value) return formatRuleValue(phase, key, value);
+      return "—";
     }
     return item.value ?? "—";
   });

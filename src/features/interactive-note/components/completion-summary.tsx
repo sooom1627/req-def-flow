@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
-import { ChangeCaseLink } from "@/src/features/interactive-note/components/change-case-link";
-import { ResetButton } from "@/src/features/interactive-note/components/reset-button";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import { ReferenceScreenSlot } from "@/src/features/interactive-note/components/wireframes/wireframe-slot";
 import { getMockSlots } from "@/src/features/interactive-note/lib/mock-slots";
@@ -219,19 +217,36 @@ export function CompletionSummary() {
 
           <DocumentSection title="5. システム要件">
             <div className="space-y-3 pt-3">
-              <LabeledPanel label="ルール">
-                <ul className="space-y-2">
-                  {systemRequirements.rules.map((rule) => (
-                    <li
-                      key={`${rule.element}-${rule.label}`}
-                      className="text-[13px] text-ink/80"
-                    >
-                      {rule.element} — {rule.label}: {rule.value}
-                      {rule.suffix}
-                    </li>
-                  ))}
-                </ul>
-              </LabeledPanel>
+              {systemRequirements.normalRules.length > 0 && (
+                <LabeledPanel label="正常系">
+                  <ul className="space-y-2">
+                    {systemRequirements.normalRules.map((rule) => (
+                      <li
+                        key={`normal-${rule.element}-${rule.label}`}
+                        className="text-[13px] text-ink/80"
+                      >
+                        {rule.element} — {rule.label}: {rule.choice}
+                        {rule.desc ? `（${rule.desc}）` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                </LabeledPanel>
+              )}
+              {systemRequirements.abnormalRules.length > 0 && (
+                <LabeledPanel label="異常系">
+                  <ul className="space-y-2">
+                    {systemRequirements.abnormalRules.map((rule) => (
+                      <li
+                        key={`abnormal-${rule.element}-${rule.label}`}
+                        className="text-[13px] text-ink/80"
+                      >
+                        {rule.element} — {rule.label}: {rule.choice}
+                        {rule.desc ? `（${rule.desc}）` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                </LabeledPanel>
+              )}
               {systemRequirements.trace.length > 0 && (
                 <LabeledPanel label="一本線">
                   <div className="flex flex-wrap items-center gap-1 text-[12px] text-ink/70">
@@ -249,10 +264,6 @@ export function CompletionSummary() {
           </DocumentSection>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/6 pt-4">
-          <ChangeCaseLink />
-          <ResetButton label="最初からやり直す" />
-        </div>
       </div>
     </section>
   );

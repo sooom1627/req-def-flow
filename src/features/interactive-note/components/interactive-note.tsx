@@ -2,7 +2,7 @@
 
 import { CompletionSummary } from "@/src/features/interactive-note/components/completion-summary";
 import { IntroScreen } from "@/src/features/interactive-note/components/intro-screen";
-import { LessonHeader } from "@/src/features/interactive-note/components/lesson-header";
+import { NoteScreenHeader } from "@/src/features/interactive-note/components/note-screen-header";
 import { LessonLayout } from "@/src/features/interactive-note/components/lesson-layout";
 import { DiscoveryLoopPhaseView } from "@/src/features/interactive-note/components/phases/discovery-loop-phase";
 import { MockupPhaseView } from "@/src/features/interactive-note/components/phases/mockup-phase";
@@ -43,7 +43,7 @@ export function InteractiveNote() {
 
   if (viewMode === "complete") {
     return (
-      <LessonLayout header={<LessonHeader />}>
+      <LessonLayout header={<NoteScreenHeader />}>
         <div className="w-full overflow-y-auto px-6 py-8 md:px-8">
           <div className="mx-auto max-w-[720px]">
             <CompletionSummary />
@@ -57,7 +57,7 @@ export function InteractiveNote() {
   if (!phase) return null;
 
   return (
-    <LessonLayout header={<LessonHeader />}>
+    <LessonLayout header={<NoteScreenHeader />}>
       <LessonLayout.Text>{renderPhase(phase, "text")}</LessonLayout.Text>
       <LessonLayout.Panel footer={<PhasePanelFooter phase={phase} />}>
         {renderPhase(phase, "panel")}

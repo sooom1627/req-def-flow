@@ -1,6 +1,7 @@
 "use client";
 
 import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
+import { PanelInfoCard } from "@/src/features/interactive-note/components/blueprint/panel-info-card";
 import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
@@ -12,6 +13,53 @@ type RulesPhaseViewProps = {
   phase: RulesPhase;
   slot: PhaseSlot;
 };
+
+function RuleGroup({
+  title,
+  rules,
+  values,
+  onSelect,
+}: {
+  title: string;
+  rules: RulesPhase["rules"];
+  values: Record<string, string>;
+  onSelect: (ruleKey: string, optionKey: string) => void;
+}) {
+  if (rules.length === 0) return null;
+
+  return (
+    <div className="space-y-4">
+      <p className="text-[13px] font-semibold text-ink/60">{title}</p>
+      {rules.map((rule) => (
+        <div key={rule.key} className="space-y-2">
+          <p className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
+            {rule.element} — {rule.label}
+          </p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {rule.options.map((option) => {
+              const isSelected = values[rule.key] === option.key;
+              return (
+                <button
+                  key={option.key}
+                  type="button"
+                  onClick={() => onSelect(rule.key, option.key)}
+                  className={`rounded-lg border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 ${
+                    isSelected
+                      ? "border-primary/40 bg-primary/5"
+                      : "border-black/6 bg-white hover:bg-black/3"
+                  }`}
+                >
+                  <p className="text-[13px] font-medium text-ink">{option.key}</p>
+                  <p className="mt-0.5 text-[11px] text-ink/50">{option.desc}</p>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export function RulesPhaseFooter({ phase }: { phase: RulesPhase }) {
   const { state, completePhase } = useNoteState();
@@ -27,34 +75,45 @@ export function RulesPhaseFooter({ phase }: { phase: RulesPhase }) {
 }
 
 export function RulesPhaseView({ phase, slot }: RulesPhaseViewProps) {
-  const { state, content, updateRule } = useNoteState();
+  const { state, content, decideRule } = useNoteState();
   const { values } = state.progress.rules;
-
+  const isComplete = isPhaseComplete(phase, state.progress);
   const traceItems = resolveTraceItems(phase, content, state.progress);
+
+  const normalRules = phase.rules.filter((rule) => rule.category === "normal");
+  const abnormalRules = phase.rules.filter(
+    (rule) => rule.category === "abnormal",
+  );
+
+  const summary = isComplete
+    ? phase.rules
+        .map((rule) => {
+          const choice = values[rule.key];
+          return choice ? `${rule.label}: ${choice}` : null;
+        })
+        .filter((item): item is string => item !== null)
+        .join(" / ")
+    : undefined;
 
   if (slot === "panel") {
     return (
-      <div className="fine-card space-y-3 rounded-2xl p-4">
-        {phase.rules.map((rule) => (
-          <div key={rule.key} className="flex items-center gap-3">
-            <label
-              htmlFor={`rule-${rule.key}`}
-              className="w-28 shrink-0 text-[13px] font-medium text-ink/70"
-            >
-              {rule.element} — {rule.label}
-            </label>
-            <input
-              id={`rule-${rule.key}`}
-              type="text"
-              value={values[rule.key] ?? rule.default}
-              onChange={(e) => updateRule(rule.key, e.target.value)}
-              className="h-9 flex-1 rounded-xl border border-black/8 bg-white px-3 text-[13px] text-ink shadow-[0_1px_0_rgb(255_255_255/0.8)_inset] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
-            />
-            {rule.suffix && (
-              <span className="text-[13px] text-ink/50">{rule.suffix}</span>
-            )}
-          </div>
-        ))}
+      <div className="space-y-4">
+        <PanelInfoCard
+          title={phase.panelCopy.selectTitle}
+          body={phase.panelCopy.selectBody}
+        />
+        <RuleGroup
+          title={phase.panelCopy.normalLabel}
+          rules={normalRules}
+          values={values}
+          onSelect={decideRule}
+        />
+        <RuleGroup
+          title={phase.panelCopy.abnormalLabel}
+          rules={abnormalRules}
+          values={values}
+          onSelect={decideRule}
+        />
       </div>
     );
   }
@@ -65,7 +124,7 @@ export function RulesPhaseView({ phase, slot }: RulesPhaseViewProps) {
       title={phase.title}
       color={phase.color}
       output="ルール"
-      summary="システム要件を入力しました"
+      summary={summary ?? "システム要件を入力しました"}
     >
       <div className="rounded-2xl border border-black/6 bg-white px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
         <p className="text-[11px] font-semibold text-ink/40">一本線</p>

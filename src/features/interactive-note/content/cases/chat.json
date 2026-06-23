@@ -267,16 +267,85 @@
       "kind": "rules",
       "title": "システム要件 — ルールをぶら下げる",
       "color": "#7C8499",
+      "panelCopy": {
+        "selectTitle": "画面の裏側ルールを決める",
+        "selectBody": "正常系と異常系それぞれ、開発に渡すルールを選んでください。",
+        "normalLabel": "正常系",
+        "abnormalLabel": "異常系"
+      },
       "rules": [
-        { "key": "max", "element": "相談メニュー", "label": "最大表示件数", "default": "6", "suffix": "件" },
-        { "key": "empty", "element": "相談メニュー", "label": "該当なしのとき", "default": "「その他の相談」を表示" },
-        { "key": "sync", "element": "相談メニュー", "label": "更新タイミング", "default": "相談範囲の見直しのたび" }
+        {
+          "key": "menu_scope",
+          "element": "相談メニュー",
+          "label": "表示範囲",
+          "category": "normal",
+          "options": [
+            { "key": "サイズ・在庫・比較", "desc": "購入前相談の主要3カテゴリに限定" },
+            { "key": "購入前相談すべて", "desc": "定義済みの相談カテゴリをすべて表示" },
+            { "key": "商品に応じて出し分け", "desc": "商品ページのカテゴリに応じて表示" }
+          ]
+        },
+        {
+          "key": "menu_many",
+          "element": "相談メニュー",
+          "label": "項目が多いとき",
+          "category": "normal",
+          "options": [
+            { "key": "よくある相談を先頭", "desc": "よく選ばれる相談を固定表示する" },
+            { "key": "カテゴリ折りたたみ", "desc": "カテゴリ単位で折りたたむ" },
+            { "key": "検索できる", "desc": "相談内容を検索できるようにする" }
+          ]
+        },
+        {
+          "key": "operator_handoff",
+          "element": "オペレーター連携",
+          "label": "メニュー選択後",
+          "category": "normal",
+          "options": [
+            { "key": "カテゴリ自動付与", "desc": "選択カテゴリを会話ログに自動付与" },
+            { "key": "質問文自動入力", "desc": "最初の質問文を自動入力する" },
+            { "key": "担当振り分け", "desc": "カテゴリに応じて担当候補を振り分ける" }
+          ]
+        },
+        {
+          "key": "menu_empty",
+          "element": "相談メニュー",
+          "label": "紐づく項目0件",
+          "category": "abnormal",
+          "options": [
+            { "key": "Empty State", "desc": "自由入力を促す案内を表示する" },
+            { "key": "その他の相談", "desc": "汎用の「その他の相談」を表示する" },
+            { "key": "トルツメ", "desc": "チャット入口ごと非表示にする" }
+          ]
+        },
+        {
+          "key": "outside_hours",
+          "element": "チャット",
+          "label": "営業時間外",
+          "category": "abnormal",
+          "options": [
+            { "key": "受付フォーム", "desc": "問い合わせ受付フォームへ切り替える" },
+            { "key": "FAQ優先", "desc": "FAQを先に表示する" },
+            { "key": "返信目安表示", "desc": "翌営業日の返信目安を表示する" }
+          ]
+        },
+        {
+          "key": "operator_unavailable",
+          "element": "オペレーター",
+          "label": "接続できないとき",
+          "category": "abnormal",
+          "options": [
+            { "key": "待ち時間表示", "desc": "現在の待ち時間を表示する" },
+            { "key": "折り返し受付", "desc": "折り返し受付フォームへ誘導する" },
+            { "key": "FAQ＋商品情報", "desc": "FAQと関連商品情報を表示する" }
+          ]
+        }
       ],
       "trace": [
         { "layer": "目標", "from": "case.kpi" },
         { "layer": "論点", "from": "decisions" },
         { "layer": "画面", "value": "相談メニュー＋進め方" },
-        { "layer": "ルール", "from": "rules.max" }
+        { "layer": "ルール", "from": "rules.menu_scope" }
       ]
     }
   ],

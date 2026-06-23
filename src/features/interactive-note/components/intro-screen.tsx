@@ -1,8 +1,8 @@
 "use client";
 
-import { ChangeCaseLink } from "@/src/features/interactive-note/components/change-case-link";
 import { IntroBanner } from "@/src/features/interactive-note/components/intro-banner";
 import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
+import { NoteScreenHeader } from "@/src/features/interactive-note/components/note-screen-header";
 import { ProductPreamble } from "@/src/features/interactive-note/components/product-preamble";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 
@@ -48,7 +48,7 @@ function IntroSystemPreview() {
                       {phase.title.split(" — ")[0]}
                     </p>
                     <p className="mt-0.5 truncate text-[10px] text-ink/40">
-                      成果物: {phase.output}
+                      成果物: {"output" in phase ? phase.output : "—"}
                     </p>
                   </div>
                 </div>
@@ -75,17 +75,21 @@ export function IntroScreen() {
   const { startLesson } = useNoteState();
 
   return (
-    <div className="surface-grid h-full overflow-y-auto">
-      <div className="mx-auto grid min-h-full max-w-[1040px] content-center gap-6 px-6 py-8 md:grid-cols-[minmax(0,1fr)_360px] md:px-8">
-        <div className="space-y-5">
-          <ProductPreamble />
-          <IntroBanner />
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <NextStepButton label="はじめる" onClick={startLesson} />
-            <ChangeCaseLink />
+    <div className="flex h-full flex-col overflow-hidden bg-canvas">
+      <header className="shrink-0 border-b border-black/6 bg-white px-4 py-3 md:px-6">
+        <NoteScreenHeader />
+      </header>
+      <div className="surface-grid min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto grid min-h-full max-w-[1040px] content-center gap-6 px-6 py-8 md:grid-cols-[minmax(0,1fr)_360px] md:px-8">
+          <div className="space-y-5">
+            <ProductPreamble />
+            <IntroBanner />
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <NextStepButton label="はじめる" onClick={startLesson} />
+            </div>
           </div>
+          <IntroSystemPreview />
         </div>
-        <IntroSystemPreview />
       </div>
     </div>
   );

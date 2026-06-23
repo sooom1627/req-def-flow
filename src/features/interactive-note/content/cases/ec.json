@@ -267,16 +267,85 @@
       "kind": "rules",
       "title": "システム要件 — ルールをぶら下げる",
       "color": "#7C8499",
+      "panelCopy": {
+        "selectTitle": "画面の裏側ルールを決める",
+        "selectBody": "正常系と異常系それぞれ、開発に渡すルールを選んでください。",
+        "normalLabel": "正常系",
+        "abnormalLabel": "異常系"
+      },
       "rules": [
-        { "key": "max", "element": "カテゴリ", "label": "最大表示件数", "default": "12", "suffix": "件" },
-        { "key": "empty", "element": "カテゴリ", "label": "0件のとき", "default": "「該当なし」を表示" },
-        { "key": "sync", "element": "カテゴリ", "label": "名称更新タイミング", "default": "マスタ改定のたび" }
+        {
+          "key": "category_label_source",
+          "element": "カテゴリ名",
+          "label": "表示ルール",
+          "category": "normal",
+          "options": [
+            { "key": "ユーザー向け名称", "desc": "顧客向けに整えた名称を優先する" },
+            { "key": "社内名＋補足", "desc": "社内名と説明文を併記する" },
+            { "key": "商品例を添える", "desc": "代表商品名をカテゴリ名に添える" }
+          ]
+        },
+        {
+          "key": "category_depth",
+          "element": "カテゴリ階層",
+          "label": "表示深度",
+          "category": "normal",
+          "options": [
+            { "key": "2階層まで", "desc": "大カテゴリと中カテゴリまで表示する" },
+            { "key": "選択中のみ", "desc": "今選んでいる階層だけを表示する" },
+            { "key": "人気子カテゴリ先出し", "desc": "人気のある子カテゴリだけ先に出す" }
+          ]
+        },
+        {
+          "key": "category_order",
+          "element": "カテゴリ一覧",
+          "label": "並び順",
+          "category": "normal",
+          "options": [
+            { "key": "CVR順", "desc": "カテゴリ経由の購入率が高い順" },
+            { "key": "閲覧数順", "desc": "閲覧数が多い順" },
+            { "key": "販促優先順", "desc": "運用で決めた販促優先順" }
+          ]
+        },
+        {
+          "key": "category_empty",
+          "element": "カテゴリ配下",
+          "label": "商品0件のとき",
+          "category": "abnormal",
+          "options": [
+            { "key": "Empty State", "desc": "上位カテゴリへ戻る導線を出す" },
+            { "key": "トルツメ", "desc": "空カテゴリ自体を非表示にする" },
+            { "key": "近いカテゴリ", "desc": "近いカテゴリの商品を代替表示する" }
+          ]
+        },
+        {
+          "key": "category_mapping_missing",
+          "element": "カテゴリ名",
+          "label": "ユーザー向け名称未設定",
+          "category": "abnormal",
+          "options": [
+            { "key": "社内名を表示", "desc": "社内名をそのまま出す" },
+            { "key": "その他にまとめる", "desc": "「その他」カテゴリとしてまとめる" },
+            { "key": "非表示＋警告", "desc": "画面では非表示、管理側に警告を出す" }
+          ]
+        },
+        {
+          "key": "category_renamed",
+          "element": "カテゴリURL",
+          "label": "名称変更後の旧URL",
+          "category": "abnormal",
+          "options": [
+            { "key": "新カテゴリへ転送", "desc": "新カテゴリURLへ301リダイレクト" },
+            { "key": "旧名称で注意", "desc": "旧名称で表示し、変更注意文を出す" },
+            { "key": "カテゴリトップへ", "desc": "404にせずカテゴリトップへ戻す" }
+          ]
+        }
       ],
       "trace": [
         { "layer": "目標", "from": "case.kpi" },
         { "layer": "論点", "from": "decisions" },
         { "layer": "画面", "value": "カテゴリ名＋階層" },
-        { "layer": "ルール", "from": "rules.max" }
+        { "layer": "ルール", "from": "rules.category_label_source" }
       ]
     }
   ],

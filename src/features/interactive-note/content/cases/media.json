@@ -267,16 +267,96 @@
       "kind": "rules",
       "title": "システム要件 — ルールをぶら下げる",
       "color": "#7C8499",
+      "panelCopy": {
+        "selectTitle": "画面の裏側ルールを決める",
+        "selectBody": "正常系と異常系それぞれ、開発に渡すルールを選んでください。",
+        "normalLabel": "正常系",
+        "abnormalLabel": "異常系"
+      },
       "rules": [
-        { "key": "max", "element": "トップ", "label": "最大表示件数", "default": "10", "suffix": "件" },
-        { "key": "empty", "element": "トップ", "label": "0件のとき", "default": "「人気の記事」を表示" },
-        { "key": "sync", "element": "興味タグ", "label": "更新タイミング", "default": "記事を読むたび" }
+        {
+          "key": "feed_source",
+          "element": "トップ",
+          "label": "記事の元データ",
+          "category": "normal",
+          "options": [
+            { "key": "閲覧履歴ベース", "desc": "直近の閲覧履歴から推薦する" },
+            { "key": "フォロータグベース", "desc": "フォロー中タグに基づいて推薦する" },
+            { "key": "人気記事ミックス", "desc": "パーソナルと人気記事を混ぜる" }
+          ]
+        },
+        {
+          "key": "feed_many",
+          "element": "トップ",
+          "label": "候補が多いとき",
+          "category": "normal",
+          "options": [
+            { "key": "無限スクロール", "desc": "スクロールに応じて追加読み込み" },
+            { "key": "もっと見る", "desc": "セクションごとに「もっと見る」を出す" },
+            { "key": "1日上限", "desc": "1日の表示上限本数を決める" }
+          ]
+        },
+        {
+          "key": "reason_display",
+          "element": "おすすめ理由",
+          "label": "出し方",
+          "category": "normal",
+          "options": [
+            { "key": "短いラベル", "desc": "「あなたへのおすすめ」等の短いラベル" },
+            { "key": "一言理由", "desc": "1行で理由を表示する" },
+            { "key": "詳細リンク", "desc": "理由の詳細ページへリンクする" }
+          ]
+        },
+        {
+          "key": "interest_update",
+          "element": "興味タグ",
+          "label": "更新タイミング",
+          "category": "normal",
+          "options": [
+            { "key": "読了時", "desc": "記事を読み終えたときに更新" },
+            { "key": "保存・フォロー時", "desc": "保存やフォロー操作のたびに更新" },
+            { "key": "日次バッチ", "desc": "1日1回バッチで再計算する" }
+          ]
+        },
+        {
+          "key": "feed_empty",
+          "element": "トップ",
+          "label": "推薦0件のとき",
+          "category": "abnormal",
+          "options": [
+            { "key": "Empty State", "desc": "フォロー追加を促す案内を出す" },
+            { "key": "人気記事", "desc": "人気記事を代替表示する" },
+            { "key": "トルツメ", "desc": "トップセクション自体を非表示にする" }
+          ]
+        },
+        {
+          "key": "recommend_failed",
+          "element": "レコメンド",
+          "label": "API失敗時",
+          "category": "abnormal",
+          "options": [
+            { "key": "前回推薦", "desc": "前回表示できた推薦を維持する" },
+            { "key": "ランキング", "desc": "汎用ランキングにフォールバック" },
+            { "key": "エラー＋再読込", "desc": "エラー表示と再読み込みボタン" }
+          ]
+        },
+        {
+          "key": "reason_unavailable",
+          "element": "おすすめ理由",
+          "label": "理由生成不可",
+          "category": "abnormal",
+          "options": [
+            { "key": "理由なし表示", "desc": "理由なしで記事だけ表示する" },
+            { "key": "汎用理由", "desc": "「人気の記事」等の汎用理由を出す" },
+            { "key": "非表示", "desc": "理由が出せない記事は非表示にする" }
+          ]
+        }
       ],
       "trace": [
         { "layer": "目標", "from": "case.kpi" },
         { "layer": "論点", "from": "decisions" },
         { "layer": "画面", "value": "パーソナルトップ＋理由" },
-        { "layer": "ルール", "from": "rules.max" }
+        { "layer": "ルール", "from": "rules.feed_source" }
       ]
     }
   ],

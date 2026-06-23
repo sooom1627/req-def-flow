@@ -53,16 +53,7 @@ type NoteAction =
   | { type: "UPDATE_RULE"; ruleKey: string; value: string }
   | { type: "RESET_ALL" };
 
-function createInitialProgress(content: Content): NoteProgressState {
-  const rulesPhase = content.phases.find((p) => p.kind === "rules");
-  const ruleValues: Record<string, string> = {};
-
-  if (rulesPhase && rulesPhase.kind === "rules") {
-    for (const rule of rulesPhase.rules) {
-      ruleValues[rule.key] = rule.default;
-    }
-  }
-
+function createInitialProgress(): NoteProgressState {
   return {
     planning: {
       completedActionIndexes: [],
@@ -80,7 +71,7 @@ function createInitialProgress(content: Content): NoteProgressState {
       decisions: {},
     },
     rules: {
-      values: ruleValues,
+      values: {},
     },
   };
 }
@@ -102,7 +93,7 @@ function createInitialState(content: Content): NoteState {
     activePhaseId: firstPhaseId,
     viewMode: "intro",
     viewPhaseId: firstPhaseId,
-    progress: createInitialProgress(content),
+    progress: createInitialProgress(),
   };
 }
 
@@ -389,7 +380,7 @@ type NoteContextValue = {
   completeReqWriteStep: (stepIndex: number) => void;
   reqWriteZoomDeeper: () => void;
   decideIssue: (issueId: string, optionKey: string) => void;
-  updateRule: (ruleKey: string, value: string) => void;
+  decideRule: (ruleKey: string, optionKey: string) => void;
   resetAll: () => void;
   getPhaseStatus: (phaseId: string) => PhaseStatus;
   getPreviousArtifact: (phaseId: string) => PreviousArtifact | null;
@@ -454,9 +445,9 @@ export function NoteStateProvider({
       dispatch({ type: "DECIDE_ISSUE", issueId, optionKey }),
     [],
   );
-  const updateRule = useCallback(
-    (ruleKey: string, value: string) =>
-      dispatch({ type: "UPDATE_RULE", ruleKey, value }),
+  const decideRule = useCallback(
+    (ruleKey: string, optionKey: string) =>
+      dispatch({ type: "UPDATE_RULE", ruleKey, value: optionKey }),
     [],
   );
   const resetAll = useCallback(() => dispatch({ type: "RESET_ALL" }), []);
@@ -493,7 +484,7 @@ export function NoteStateProvider({
       completeReqWriteStep,
       reqWriteZoomDeeper,
       decideIssue,
-      updateRule,
+      decideRule,
       resetAll,
       getPhaseStatus,
       getPreviousArtifact: getPreviousArtifactForPhase,
@@ -513,7 +504,7 @@ export function NoteStateProvider({
       completeReqWriteStep,
       reqWriteZoomDeeper,
       decideIssue,
-      updateRule,
+      decideRule,
       resetAll,
       getPhaseStatus,
       getPreviousArtifactForPhase,

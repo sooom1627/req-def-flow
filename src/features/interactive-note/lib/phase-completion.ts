@@ -50,7 +50,9 @@ export function isPhaseComplete(
     case "mockup":
       return phase.completeWhen === "always";
     case "rules":
-      return true;
+      return phase.rules.every(
+        (rule) => progress.rules.values[rule.key] !== undefined,
+      );
     default: {
       const _exhaustive: never = phase;
       return _exhaustive;

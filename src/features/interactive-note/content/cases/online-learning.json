@@ -267,16 +267,85 @@
       "kind": "rules",
       "title": "システム要件 — ルールをぶら下げる",
       "color": "#7C8499",
+      "panelCopy": {
+        "selectTitle": "画面の裏側ルールを決める",
+        "selectBody": "正常系と異常系それぞれ、開発に渡すルールを選んでください。",
+        "normalLabel": "正常系",
+        "abnormalLabel": "異常系"
+      },
       "rules": [
-        { "key": "max", "element": "一覧", "label": "最大表示件数", "default": "20", "suffix": "件" },
-        { "key": "empty", "element": "一覧", "label": "0件のとき", "default": "「まだありません」と表示" },
-        { "key": "sync", "element": "進捗", "label": "更新タイミング", "default": "1章終えるたび" }
+        {
+          "key": "continue_target",
+          "element": "続きから再開",
+          "label": "再開対象の出し方",
+          "category": "normal",
+          "options": [
+            { "key": "未完了講座のみ", "desc": "修了済みは候補から除外する" },
+            { "key": "直近中断を先頭", "desc": "最後に止めた講座を最上段に出す" },
+            { "key": "期限が近い順", "desc": "受講期限が近い講座を優先する" }
+          ]
+        },
+        {
+          "key": "continue_many",
+          "element": "続き候補",
+          "label": "候補が多いとき",
+          "category": "normal",
+          "options": [
+            { "key": "最大3件＋すべて見る", "desc": "先頭3件だけ見せ、残りは別画面へ" },
+            { "key": "期限順ページング", "desc": "受講期限順に20件ずつページング" },
+            { "key": "横スクロール", "desc": "直近順に横スクロールで並べる" }
+          ]
+        },
+        {
+          "key": "progress_save",
+          "element": "進捗",
+          "label": "保存タイミング",
+          "category": "normal",
+          "options": [
+            { "key": "章完了時", "desc": "章を終えるたびに保存する" },
+            { "key": "30秒ごと", "desc": "視聴中は30秒ごとに自動保存する" },
+            { "key": "離脱操作時", "desc": "一時停止・画面離脱時に保存する" }
+          ]
+        },
+        {
+          "key": "continue_empty",
+          "element": "続き候補",
+          "label": "0件のとき",
+          "category": "abnormal",
+          "options": [
+            { "key": "Empty State", "desc": "「新しい講座を探す」導線を表示する" },
+            { "key": "トルツメ", "desc": "セクション自体を非表示にする" },
+            { "key": "おすすめ講座", "desc": "代替としておすすめ講座を表示する" }
+          ]
+        },
+        {
+          "key": "resume_failed",
+          "element": "進捗復元",
+          "label": "復元に失敗したとき",
+          "category": "abnormal",
+          "options": [
+            { "key": "章の先頭から", "desc": "中断章の先頭から再生を始める" },
+            { "key": "前回表示位置", "desc": "前回表示できた位置から再開する" },
+            { "key": "エラー＋再試行", "desc": "エラーを出し、再試行ボタンを表示する" }
+          ]
+        },
+        {
+          "key": "progress_conflict",
+          "element": "進捗",
+          "label": "複数端末でずれたとき",
+          "category": "abnormal",
+          "options": [
+            { "key": "新しい更新を優先", "desc": "更新時刻が新しい方を採用する" },
+            { "key": "進んでいる方を優先", "desc": "進捗率が高い方を採用する" },
+            { "key": "ユーザーに選ばせる", "desc": "どちらを使うかユーザーに確認する" }
+          ]
+        }
       ],
       "trace": [
         { "layer": "目標", "from": "case.kpi" },
         { "layer": "論点", "from": "decisions" },
         { "layer": "画面", "value": "続きから＋進捗" },
-        { "layer": "ルール", "from": "rules.max" }
+        { "layer": "ルール", "from": "rules.continue_many" }
       ]
     }
   ],

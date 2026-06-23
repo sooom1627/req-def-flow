@@ -162,20 +162,31 @@ const mockupPhaseSchema = z.object({
   completeWhen: z.literal("always"),
 });
 
+const ruleOptionSchema = z.object({
+  key: z.string(),
+  desc: z.string(),
+});
+
+const ruleItemSchema = z.object({
+  key: z.string(),
+  element: z.string(),
+  label: z.string(),
+  category: z.enum(["normal", "abnormal"]),
+  options: z.array(ruleOptionSchema),
+});
+
+const rulesPanelCopySchema = selectionPanelCopySchema.extend({
+  normalLabel: z.string(),
+  abnormalLabel: z.string(),
+});
+
 const rulesPhaseSchema = z.object({
   id: z.string(),
   kind: z.literal("rules"),
   title: z.string(),
   color: z.string(),
-  rules: z.array(
-    z.object({
-      key: z.string(),
-      element: z.string(),
-      label: z.string(),
-      default: z.string(),
-      suffix: z.string().optional(),
-    }),
-  ),
+  panelCopy: rulesPanelCopySchema,
+  rules: z.array(ruleItemSchema),
   trace: z.array(
     z.object({
       layer: z.string(),
