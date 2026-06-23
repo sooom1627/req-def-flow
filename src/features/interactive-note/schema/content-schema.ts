@@ -3,6 +3,7 @@ import { z } from "zod";
 const blueprintColumnSchema = z.object({
   id: z.string(),
   action: z.string(),
+  touchpoint: z.string(),
   backstage: z.string(),
 });
 

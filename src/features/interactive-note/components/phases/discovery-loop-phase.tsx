@@ -4,12 +4,14 @@ import { AsisNarrativePanel } from "@/src/features/interactive-note/components/b
 import { ProblemPanel } from "@/src/features/interactive-note/components/blueprint/problem-panel";
 import { ServiceBlueprint } from "@/src/features/interactive-note/components/blueprint/service-blueprint";
 import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
+import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import {
   isProblemComplete,
   renderProblemText,
 } from "@/src/features/interactive-note/lib/problem-template";
+import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
 import type { DiscoveryLoopPhase } from "@/src/features/interactive-note/schema/content-schema";
 
 type DiscoveryLoopPhaseViewProps = {
@@ -23,52 +25,19 @@ function getCurrentActionIndex(completedIndexes: number[]): number {
   return Math.min(maxCompleted + 1, 3);
 }
 
-function NextStepButton({
-  label,
-  onClick,
-}: {
-  label: string;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="h-auto min-h-7 rounded-full bg-black/5 px-3 py-1.5 text-left text-[11px] font-semibold whitespace-normal text-primary hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
-    >
-      {label}
-    </button>
-  );
-}
-
 function DiscoveryPanelContent({ phase }: { phase: DiscoveryLoopPhase }) {
-  const { state, content, zoomDeeper, completePlanningAction } = useNoteState();
+  const { state, content } = useNoteState();
   const { completedActionIndexes, zoomLevel } = state.progress.planning;
   const currentActionIndex = getCurrentActionIndex(completedActionIndexes);
-  const canZoomDeeper =
-    currentActionIndex === 2 && zoomLevel < 3 && completedActionIndexes.includes(1);
-  const canCompleteDetail = currentActionIndex === 2 && zoomLevel >= 3;
 
   return (
     <div className="space-y-4">
       {currentActionIndex === 0 && (
-        <AsisNarrativePanel
-          narrative={phase.asis.narrative}
-          nextLabel={phase.actions[0]?.nextLabel ?? ""}
-          onComplete={() => completePlanningAction(0)}
-        />
+        <AsisNarrativePanel narrative={phase.asis.narrative} />
       )}
 
       {currentActionIndex === 1 && (
-        <div className="space-y-3">
-          <ServiceBlueprint blueprint={phase.blueprint} zoomLevel={1} mode="as_is" />
-          {phase.actions[1]?.nextLabel && (
-            <NextStepButton
-              label={phase.actions[1].nextLabel}
-              onClick={() => completePlanningAction(1)}
-            />
-          )}
-        </div>
+        <ServiceBlueprint blueprint={phase.blueprint} zoomLevel={1} mode="as_is" />
       )}
 
       {currentActionIndex === 2 && (
@@ -84,15 +53,63 @@ function DiscoveryPanelContent({ phase }: { phase: DiscoveryLoopPhase }) {
             zoomLevel={zoomLevel}
             mode="as_is"
           />
+        </div>
+      )}
+
+      {currentActionIndex === 3 && (
+        <div className="space-y-3">
+          <ServiceBlueprint blueprint={phase.blueprint} zoomLevel={3} mode="as_is" />
+          <ProblemPanel problem={phase.problem} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function DiscoveryLoopPhaseFooter({ phase }: { phase: DiscoveryLoopPhase }) {
+  const { state, zoomDeeper, completePlanningAction, completePhase } = useNoteState();
+  const { completedActionIndexes, zoomLevel, filledBlanks } = state.progress.planning;
+  const currentActionIndex = getCurrentActionIndex(completedActionIndexes);
+  const canZoomDeeper =
+    currentActionIndex === 2 && zoomLevel < 3 && completedActionIndexes.includes(1);
+  const canCompleteDetail = currentActionIndex === 2 && zoomLevel >= 3;
+  const isPhaseDone = isPhaseComplete(phase, state.progress);
+
+  if (currentActionIndex === 0 && phase.actions[0]?.nextLabel) {
+    return (
+      <div className="ml-auto">
+        <NextStepButton
+          label={phase.actions[0].nextLabel}
+          onClick={() => completePlanningAction(0)}
+        />
+      </div>
+    );
+  }
+
+  if (currentActionIndex === 1 && phase.actions[1]?.nextLabel) {
+    return (
+      <div className="ml-auto">
+        <NextStepButton
+          label={phase.actions[1].nextLabel}
+          onClick={() => completePlanningAction(1)}
+        />
+      </div>
+    );
+  }
+
+  if (currentActionIndex === 2) {
+    return (
+      <div className="flex w-full items-center justify-between gap-3">
+        <div>
           {canZoomDeeper && (
-            <button
-              type="button"
+            <NextStepButton
+              label="もう一段細かく見る"
+              variant="secondary"
               onClick={zoomDeeper}
-              className="h-7 rounded-full bg-black/5 px-3 text-[11px] font-semibold text-primary hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
-            >
-              もう一段細かく見る
-            </button>
+            />
           )}
+        </div>
+        <div>
           {canCompleteDetail && phase.actions[2]?.nextLabel && (
             <NextStepButton
               label={phase.actions[2].nextLabel}
@@ -100,16 +117,22 @@ function DiscoveryPanelContent({ phase }: { phase: DiscoveryLoopPhase }) {
             />
           )}
         </div>
-      )}
+      </div>
+    );
+  }
 
-      {currentActionIndex === 3 && (
-        <div className="space-y-3">
-          <ServiceBlueprint blueprint={phase.blueprint} zoomLevel={3} mode="as_is" />
-          <ProblemPanel problem={phase.problem} phaseId={phase.id} />
-        </div>
-      )}
-    </div>
-  );
+  if (currentActionIndex === 3 && isPhaseDone && isProblemComplete(phase.problem, filledBlanks)) {
+    return (
+      <div className="ml-auto">
+        <NextStepButton
+          label="次のフェーズへ"
+          onClick={() => completePhase(phase.id)}
+        />
+      </div>
+    );
+  }
+
+  return null;
 }
 
 export function DiscoveryLoopPhaseView({ phase, slot }: DiscoveryLoopPhaseViewProps) {

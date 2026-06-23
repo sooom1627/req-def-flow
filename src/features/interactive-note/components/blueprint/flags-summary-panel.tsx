@@ -1,8 +1,6 @@
 "use client";
 
 import type { Flag } from "@/src/features/interactive-note/schema/content-schema";
-import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
-import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
 import type { WriteBlueprintPhase } from "@/src/features/interactive-note/schema/content-schema";
 
 type FlagsSummaryPanelProps = {
@@ -11,9 +9,6 @@ type FlagsSummaryPanelProps = {
 };
 
 export function FlagsSummaryPanel({ phase, flags }: FlagsSummaryPanelProps) {
-  const { state, completePhase } = useNoteState();
-  const isComplete = isPhaseComplete(phase, state.progress);
-
   return (
     <div className="rounded-lg bg-paper/60 px-4 py-3">
       <p className="text-[11px] font-semibold text-ink/50">論点（出口）</p>
@@ -36,15 +31,6 @@ export function FlagsSummaryPanel({ phase, flags }: FlagsSummaryPanelProps) {
       <p className="mt-3 text-[13px] text-ink/60">
         {phase.writeActions.length}アクションを書き切りました。この場では論点を解きません。
       </p>
-      {isComplete && (
-        <button
-          type="button"
-          onClick={() => completePhase(phase.id)}
-          className="mt-3 h-7 rounded-full bg-black/5 px-4 text-[11px] font-semibold text-primary transition-colors hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
-        >
-          次のフェーズへ
-        </button>
-      )}
     </div>
   );
 }

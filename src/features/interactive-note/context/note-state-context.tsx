@@ -26,20 +26,23 @@ import type {
 
 export type { PhaseStatus };
 
+export type ViewMode = "intro" | "lesson" | "complete";
+
 type NoteState = {
   phaseStatuses: Record<string, PhaseStatus>;
   activePhaseId: string;
-  expandedPhaseIds: string[];
+  viewMode: ViewMode;
+  viewPhaseId: string;
   progress: NoteProgressState;
 };
 
 type NoteAction =
+  | { type: "START_LESSON" }
+  | { type: "NAVIGATE_PHASE"; phaseId: string }
   | { type: "ZOOM_DEEPER" }
   | { type: "COMPLETE_PLANNING_ACTION"; actionIndex: number }
   | { type: "CARRY_STUMBLE"; stumble: Stumble }
   | { type: "COMPLETE_PHASE"; phaseId: string }
-  | { type: "EXPAND_PHASE"; phaseId: string }
-  | { type: "COLLAPSE_PHASE"; phaseId: string }
   | { type: "SET_ACTIVE_PHASE"; phaseId: string }
   | { type: "WRITE_ACTION"; actionIndex: number; flag: { id: string; q: string } | null }
   | { type: "COMPLETE_REQ_WRITE_STEP"; stepIndex: number }
@@ -95,13 +98,33 @@ function createInitialState(content: Content): NoteState {
   return {
     phaseStatuses,
     activePhaseId: firstPhaseId,
-    expandedPhaseIds: [],
+    viewMode: "intro",
+    viewPhaseId: firstPhaseId,
     progress: createInitialProgress(content),
   };
 }
 
 function noteReducer(state: NoteState, action: NoteAction, content: Content): NoteState {
   switch (action.type) {
+    case "START_LESSON": {
+      const firstPhaseId = content.phases[0]?.id ?? "";
+      return {
+        ...state,
+        viewMode: "lesson",
+        viewPhaseId: firstPhaseId,
+      };
+    }
+
+    case "NAVIGATE_PHASE": {
+      const status = state.phaseStatuses[action.phaseId];
+      if (status === "locked") return state;
+      return {
+        ...state,
+        viewMode: "lesson",
+        viewPhaseId: action.phaseId,
+      };
+    }
+
     case "ZOOM_DEEPER": {
       const { completedActionIndexes, zoomLevel: current } = state.progress.planning;
       const isDetailActive =
@@ -180,6 +203,7 @@ function noteReducer(state: NoteState, action: NoteAction, content: Content): No
 
       const phaseIndex = content.phases.findIndex((p) => p.id === action.phaseId);
       const nextPhase = content.phases[phaseIndex + 1];
+      const isLastPhase = !nextPhase;
 
       const phaseStatuses = { ...state.phaseStatuses };
       phaseStatuses[action.phaseId] = "done";
@@ -192,32 +216,19 @@ function noteReducer(state: NoteState, action: NoteAction, content: Content): No
         ...state,
         phaseStatuses,
         activePhaseId: nextPhase?.id ?? action.phaseId,
-        expandedPhaseIds: state.expandedPhaseIds.filter(
-          (id) => id !== action.phaseId,
-        ),
+        viewPhaseId: nextPhase?.id ?? action.phaseId,
+        viewMode: isLastPhase ? "complete" : "lesson",
       };
     }
-
-    case "EXPAND_PHASE":
-      if (state.expandedPhaseIds.includes(action.phaseId)) return state;
-      return {
-        ...state,
-        expandedPhaseIds: [...state.expandedPhaseIds, action.phaseId],
-        activePhaseId: action.phaseId,
-      };
-
-    case "COLLAPSE_PHASE":
-      return {
-        ...state,
-        expandedPhaseIds: state.expandedPhaseIds.filter(
-          (id) => id !== action.phaseId,
-        ),
-      };
 
     case "SET_ACTIVE_PHASE": {
       const status = state.phaseStatuses[action.phaseId];
       if (status === "locked") return state;
-      return { ...state, activePhaseId: action.phaseId };
+      return {
+        ...state,
+        viewMode: "lesson",
+        viewPhaseId: action.phaseId,
+      };
     }
 
     case "REQ_WRITE_ZOOM_DEEPER": {
@@ -339,12 +350,14 @@ function noteReducer(state: NoteState, action: NoteAction, content: Content): No
 type NoteContextValue = {
   content: Content;
   state: NoteState;
+  viewMode: ViewMode;
+  viewPhaseId: string;
+  startLesson: () => void;
+  navigatePhase: (phaseId: string) => void;
   zoomDeeper: () => void;
   completePlanningAction: (actionIndex: number) => void;
   carryStumble: (stumble: Stumble) => void;
   completePhase: (phaseId: string) => void;
-  expandPhase: (phaseId: string) => void;
-  collapsePhase: (phaseId: string) => void;
   setActivePhase: (phaseId: string) => void;
   writeAction: (
     actionIndex: number,
@@ -356,7 +369,6 @@ type NoteContextValue = {
   updateRule: (ruleKey: string, value: string) => void;
   resetAll: () => void;
   getPhaseStatus: (phaseId: string) => PhaseStatus;
-  isPhaseExpanded: (phaseId: string) => boolean;
   getPreviousArtifact: (phaseId: string) => PreviousArtifact | null;
   isAllPhasesDone: boolean;
 };
@@ -371,6 +383,11 @@ export function NoteStateProvider({ children }: { children: ReactNode }) {
     createInitialState,
   );
 
+  const startLesson = useCallback(() => dispatch({ type: "START_LESSON" }), []);
+  const navigatePhase = useCallback(
+    (phaseId: string) => dispatch({ type: "NAVIGATE_PHASE", phaseId }),
+    [],
+  );
   const zoomDeeper = useCallback(() => dispatch({ type: "ZOOM_DEEPER" }), []);
   const completePlanningAction = useCallback(
     (actionIndex: number) =>
@@ -383,14 +400,6 @@ export function NoteStateProvider({ children }: { children: ReactNode }) {
   );
   const completePhase = useCallback(
     (phaseId: string) => dispatch({ type: "COMPLETE_PHASE", phaseId }),
-    [],
-  );
-  const expandPhase = useCallback(
-    (phaseId: string) => dispatch({ type: "EXPAND_PHASE", phaseId }),
-    [],
-  );
-  const collapsePhase = useCallback(
-    (phaseId: string) => dispatch({ type: "COLLAPSE_PHASE", phaseId }),
     [],
   );
   const setActivePhase = useCallback(
@@ -428,11 +437,6 @@ export function NoteStateProvider({ children }: { children: ReactNode }) {
     [state.phaseStatuses],
   );
 
-  const isPhaseExpanded = useCallback(
-    (phaseId: string) => state.expandedPhaseIds.includes(phaseId),
-    [state.expandedPhaseIds],
-  );
-
   const getPreviousArtifactForPhase = useCallback(
     (phaseId: string) => getPreviousArtifact(content, phaseId, state.progress),
     [content, state.progress],
@@ -447,12 +451,14 @@ export function NoteStateProvider({ children }: { children: ReactNode }) {
     () => ({
       content,
       state,
+      viewMode: state.viewMode,
+      viewPhaseId: state.viewPhaseId,
+      startLesson,
+      navigatePhase,
       zoomDeeper,
       completePlanningAction,
       carryStumble,
       completePhase,
-      expandPhase,
-      collapsePhase,
       setActivePhase,
       writeAction,
       completeReqWriteStep,
@@ -461,19 +467,18 @@ export function NoteStateProvider({ children }: { children: ReactNode }) {
       updateRule,
       resetAll,
       getPhaseStatus,
-      isPhaseExpanded,
       getPreviousArtifact: getPreviousArtifactForPhase,
       isAllPhasesDone: allPhasesDone,
     }),
     [
       content,
       state,
+      startLesson,
+      navigatePhase,
       zoomDeeper,
       completePlanningAction,
       carryStumble,
       completePhase,
-      expandPhase,
-      collapsePhase,
       setActivePhase,
       writeAction,
       completeReqWriteStep,
@@ -482,7 +487,6 @@ export function NoteStateProvider({ children }: { children: ReactNode }) {
       updateRule,
       resetAll,
       getPhaseStatus,
-      isPhaseExpanded,
       getPreviousArtifactForPhase,
       allPhasesDone,
     ],

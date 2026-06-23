@@ -3,12 +3,12 @@
 import { FlagsSummaryPanel } from "@/src/features/interactive-note/components/blueprint/flags-summary-panel";
 import { ServiceBlueprint } from "@/src/features/interactive-note/components/blueprint/service-blueprint";
 import { ToBeNarrativePanel } from "@/src/features/interactive-note/components/blueprint/to-be-narrative-panel";
+import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
+import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
 import type { WriteBlueprintPhase } from "@/src/features/interactive-note/schema/content-schema";
-
-import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
 
 type WriteBlueprintPhaseViewProps = {
   phase: WriteBlueprintPhase;
@@ -21,42 +21,11 @@ function getCurrentStepIndex(completedIndexes: number[]): number {
   return Math.min(maxCompleted + 1, 3);
 }
 
-function NextStepButton({
-  label,
-  onClick,
-}: {
-  label: string;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="h-auto min-h-7 rounded-full bg-black/5 px-3 py-1.5 text-left text-[11px] font-semibold whitespace-normal text-primary hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
-    >
-      {label}
-    </button>
-  );
-}
-
 function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
-  const {
-    state,
-    content,
-    writeAction,
-    completeReqWriteStep,
-    reqWriteZoomDeeper,
-  } = useNoteState();
+  const { state, content, writeAction } = useNoteState();
   const { completedStepIndexes, zoomLevel, writtenActionIndexes } =
     state.progress.reqWrite;
   const currentStepIndex = getCurrentStepIndex(completedStepIndexes);
-
-  const canZoomDeeper =
-    currentStepIndex === 2 && zoomLevel < 3 && completedStepIndexes.includes(1);
-  const allActionsWritten =
-    writtenActionIndexes.length === phase.writeActions.length;
-  const canCompleteDetail =
-    currentStepIndex === 2 && zoomLevel >= 3 && allActionsWritten;
 
   const nextUnwrittenIndex = phase.writeActions.findIndex(
     (_, index) => !writtenActionIndexes.includes(index),
@@ -82,23 +51,11 @@ function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
   return (
     <div className="space-y-4">
       {currentStepIndex === 0 && (
-        <ToBeNarrativePanel
-          narrative={phase.toBe.narrative}
-          nextLabel={phase.steps[0]?.nextLabel ?? ""}
-          onComplete={() => completeReqWriteStep(0)}
-        />
+        <ToBeNarrativePanel narrative={phase.toBe.narrative} />
       )}
 
       {currentStepIndex === 1 && (
-        <div className="space-y-3">
-          <ServiceBlueprint blueprint={phase.blueprint} zoomLevel={1} mode="to_be" />
-          {phase.steps[1]?.nextLabel && (
-            <NextStepButton
-              label={phase.steps[1].nextLabel}
-              onClick={() => completeReqWriteStep(1)}
-            />
-          )}
-        </div>
+        <ServiceBlueprint blueprint={phase.blueprint} zoomLevel={1} mode="to_be" />
       )}
 
       {currentStepIndex === 2 && (
@@ -141,23 +98,6 @@ function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
               </button>
             </div>
           )}
-
-          {canZoomDeeper && (
-            <button
-              type="button"
-              onClick={reqWriteZoomDeeper}
-              className="h-7 rounded-full bg-black/5 px-3 text-[11px] font-semibold text-primary hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
-            >
-              もう一段細かく見る
-            </button>
-          )}
-
-          {canCompleteDetail && phase.steps[2]?.nextLabel && (
-            <NextStepButton
-              label={phase.steps[2].nextLabel}
-              onClick={() => completeReqWriteStep(2)}
-            />
-          )}
         </div>
       )}
 
@@ -166,6 +106,81 @@ function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
       )}
     </div>
   );
+}
+
+export function WriteBlueprintPhaseFooter({ phase }: { phase: WriteBlueprintPhase }) {
+  const { state, completeReqWriteStep, reqWriteZoomDeeper, completePhase } =
+    useNoteState();
+  const { completedStepIndexes, zoomLevel, writtenActionIndexes } =
+    state.progress.reqWrite;
+  const currentStepIndex = getCurrentStepIndex(completedStepIndexes);
+
+  const canZoomDeeper =
+    currentStepIndex === 2 && zoomLevel < 3 && completedStepIndexes.includes(1);
+  const allActionsWritten =
+    writtenActionIndexes.length === phase.writeActions.length;
+  const canCompleteDetail =
+    currentStepIndex === 2 && zoomLevel >= 3 && allActionsWritten;
+  const isComplete = isPhaseComplete(phase, state.progress);
+
+  if (currentStepIndex === 0 && phase.steps[0]?.nextLabel) {
+    return (
+      <div className="ml-auto">
+        <NextStepButton
+          label={phase.steps[0].nextLabel}
+          onClick={() => completeReqWriteStep(0)}
+        />
+      </div>
+    );
+  }
+
+  if (currentStepIndex === 1 && phase.steps[1]?.nextLabel) {
+    return (
+      <div className="ml-auto">
+        <NextStepButton
+          label={phase.steps[1].nextLabel}
+          onClick={() => completeReqWriteStep(1)}
+        />
+      </div>
+    );
+  }
+
+  if (currentStepIndex === 2) {
+    return (
+      <div className="flex w-full items-center justify-between gap-3">
+        <div>
+          {canZoomDeeper && (
+            <NextStepButton
+              label="もう一段細かく見る"
+              variant="secondary"
+              onClick={reqWriteZoomDeeper}
+            />
+          )}
+        </div>
+        <div>
+          {canCompleteDetail && phase.steps[2]?.nextLabel && (
+            <NextStepButton
+              label={phase.steps[2].nextLabel}
+              onClick={() => completeReqWriteStep(2)}
+            />
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  if (currentStepIndex === 3 && isComplete) {
+    return (
+      <div className="ml-auto">
+        <NextStepButton
+          label="次のフェーズへ"
+          onClick={() => completePhase(phase.id)}
+        />
+      </div>
+    );
+  }
+
+  return null;
 }
 
 export function WriteBlueprintPhaseView({ phase, slot }: WriteBlueprintPhaseViewProps) {

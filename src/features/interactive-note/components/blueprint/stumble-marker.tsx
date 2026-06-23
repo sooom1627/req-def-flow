@@ -9,40 +9,34 @@ type StumbleMarkerProps = {
 };
 
 export function StumbleMarker({ stumble, visible }: StumbleMarkerProps) {
-  const { carryStumble, state, content } = useNoteState();
+  const { state, content } = useNoteState();
   const isCarried = state.progress.planning.carriedStumbleIds.includes(stumble.id);
   const stumbleColor = content.ui.palette.stumble;
-  const { addStumble, addedStumble } = content.ui.labels;
 
   if (!visible) return null;
 
   return (
-    <div
-      className={`mt-2 rounded-r-md border-l-2 bg-paper/40 px-2 py-1.5 ${
+    <span
+      className={`mt-1.5 inline-flex max-w-full items-center gap-1 rounded px-1.5 py-0.5 ${
         isCarried ? "opacity-50" : ""
       }`}
-      style={{ borderLeftColor: stumbleColor }}
+      style={{ backgroundColor: `${stumbleColor}18` }}
     >
-      <p
-        className={`text-[11px] leading-snug ${
-          isCarried ? "text-ink/40 line-through" : "text-ink/70"
+      <span
+        className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full text-[8px] font-bold text-white"
+        style={{ backgroundColor: stumbleColor }}
+        aria-hidden
+      >
+        !
+      </span>
+      <span
+        className={`truncate text-[10px] leading-tight ${
+          isCarried ? "text-ink/40 line-through" : ""
         }`}
+        style={{ color: isCarried ? undefined : stumbleColor }}
       >
         {stumble.label}
-      </p>
-      {!isCarried && (
-        <button
-          type="button"
-          onClick={() => carryStumble(stumble)}
-          className="mt-1.5 h-6 rounded-full bg-black/5 px-2.5 text-[10px] font-semibold hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
-          style={{ color: stumbleColor }}
-        >
-          {addStumble}
-        </button>
-      )}
-      {isCarried && (
-        <p className="mt-1 text-[10px] text-ink/40">{addedStumble}</p>
-      )}
-    </div>
+      </span>
+    </span>
   );
 }

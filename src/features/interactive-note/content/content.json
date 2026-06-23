@@ -69,11 +69,11 @@
         "coarseColumnIds": ["c1", "c2", "c5"],
         "detailColumnIds": ["c1", "c2", "c3", "c4", "c5"],
         "columns": [
-          { "id": "c1", "action": "講座を探す", "backstage": "検索" },
-          { "id": "c2", "action": "受講する", "backstage": "視聴ログ" },
-          { "id": "c3", "action": "中断する", "backstage": "進捗の保存" },
-          { "id": "c4", "action": "再開する", "backstage": "進捗の同期" },
-          { "id": "c5", "action": "完了する", "backstage": "修了記録" }
+          { "id": "c1", "action": "講座を探す", "touchpoint": "講座一覧", "backstage": "検索" },
+          { "id": "c2", "action": "受講する", "touchpoint": "再生画面", "backstage": "視聴ログ" },
+          { "id": "c3", "action": "中断する", "touchpoint": "（離脱…）", "backstage": "進捗の保存" },
+          { "id": "c4", "action": "再開する", "touchpoint": "再開導線？", "backstage": "進捗の同期" },
+          { "id": "c5", "action": "完了する", "touchpoint": "完了画面", "backstage": "修了記録" }
         ],
         "stumbles": [
           {
@@ -86,7 +86,7 @@
           {
             "id": "b",
             "layer": "action",
-            "columnId": "c2",
+            "columnId": "c3",
             "label": "どこまでやったか残らない",
             "fills": {}
           },
@@ -94,7 +94,7 @@
             "id": "c",
             "layer": "backstage",
             "columnId": "c4",
-            "label": "進捗データがPC↔モバイルで同期されない",
+            "label": "PC ↔ モバイルで未同期",
             "fills": { "cause": "進捗データ", "reason": "端末間の同期不足" }
           }
         ]
@@ -147,10 +147,10 @@
         "coarseColumnIds": ["t1", "t2", "t4"],
         "detailColumnIds": ["t1", "t2", "t3", "t4"],
         "columns": [
-          { "id": "t1", "action": "講座一覧から続きを選ぶ", "backstage": "一覧API" },
-          { "id": "t2", "action": "続きから再開する", "backstage": "進捗の復元" },
-          { "id": "t3", "action": "進捗を確認する", "backstage": "進捗集計" },
-          { "id": "t4", "action": "完了を実感する", "backstage": "修了記録" }
+          { "id": "t1", "action": "講座一覧から続きを選ぶ", "touchpoint": "講座一覧", "backstage": "一覧API" },
+          { "id": "t2", "action": "続きから再開する", "touchpoint": "再生画面", "backstage": "進捗の復元" },
+          { "id": "t3", "action": "進捗を確認する", "touchpoint": "進捗バー", "backstage": "進捗集計" },
+          { "id": "t4", "action": "完了を実感する", "touchpoint": "完了画面", "backstage": "修了記録" }
         ]
       },
       "writeActions": [

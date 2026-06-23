@@ -12,12 +12,23 @@ export function FlagMarker({ flag }: FlagMarkerProps) {
   const requirementsColor = content.ui.palette.requirements;
 
   return (
-    <div
-      className="mt-2 rounded-r-md border-l-2 bg-paper/40 px-2 py-1.5"
-      style={{ borderLeftColor: requirementsColor }}
+    <span
+      className="mt-1.5 inline-flex max-w-full items-center gap-1 rounded px-1.5 py-0.5"
+      style={{ backgroundColor: `${requirementsColor}18` }}
     >
-      <p className="text-[10px] font-semibold text-ink/40">論点</p>
-      <p className="text-[11px] leading-snug text-ink/70">{flag.q}</p>
-    </div>
+      <span
+        className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full text-[8px] font-bold text-white"
+        style={{ backgroundColor: requirementsColor }}
+        aria-hidden
+      >
+        ?
+      </span>
+      <span
+        className="truncate text-[10px] leading-tight"
+        style={{ color: requirementsColor }}
+      >
+        {flag.q}
+      </span>
+    </span>
   );
 }

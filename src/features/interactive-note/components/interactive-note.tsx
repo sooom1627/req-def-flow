@@ -1,16 +1,15 @@
 "use client";
 
 import { CompletionSummary } from "@/src/features/interactive-note/components/completion-summary";
-import { ProductPreamble } from "@/src/features/interactive-note/components/product-preamble";
-import { IntroBanner } from "@/src/features/interactive-note/components/intro-banner";
-import { PhaseStepper } from "@/src/features/interactive-note/components/phase-stepper";
+import { IntroScreen } from "@/src/features/interactive-note/components/intro-screen";
+import { LessonHeader } from "@/src/features/interactive-note/components/lesson-header";
+import { LessonLayout } from "@/src/features/interactive-note/components/lesson-layout";
 import { DiscoveryLoopPhaseView } from "@/src/features/interactive-note/components/phases/discovery-loop-phase";
 import { MockupPhaseView } from "@/src/features/interactive-note/components/phases/mockup-phase";
 import { ResolveIssuesPhaseView } from "@/src/features/interactive-note/components/phases/resolve-issues-phase";
 import { RulesPhaseView } from "@/src/features/interactive-note/components/phases/rules-phase";
 import { WriteBlueprintPhaseView } from "@/src/features/interactive-note/components/phases/write-blueprint-phase";
-import { ResetButton } from "@/src/features/interactive-note/components/reset-button";
-import { SplitLayout } from "@/src/features/interactive-note/components/split-layout";
+import { PhasePanelFooter } from "@/src/features/interactive-note/components/phase-panel-footer";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import type { Content } from "@/src/features/interactive-note/schema/content-schema";
 
@@ -35,39 +34,34 @@ function renderPhase(phase: Content["phases"][number], slot: PhaseSlot) {
   }
 }
 
-function ActivePhasePanel() {
-  const { content, getPhaseStatus, isPhaseExpanded } = useNoteState();
-  const visiblePhase = content.phases.find((p) => {
-    const status = getPhaseStatus(p.id);
-    return status === "active" || (status === "done" && isPhaseExpanded(p.id));
-  });
-
-  if (!visiblePhase) return null;
-  return renderPhase(visiblePhase, "panel");
-}
-
 export function InteractiveNote() {
-  const { content, isAllPhasesDone } = useNoteState();
+  const { content, viewMode, viewPhaseId } = useNoteState();
 
-  return (
-    <SplitLayout>
-      <SplitLayout.Text>
-        <div className="space-y-5">
-          <div className="flex items-start justify-between gap-4">
-            <ProductPreamble />
-            <ResetButton />
-          </div>
-          <IntroBanner />
-          <PhaseStepper />
-          <div className="space-y-4">
-            {content.phases.map((phase) => renderPhase(phase, "text"))}
-            {isAllPhasesDone && <CompletionSummary />}
+  if (viewMode === "intro") {
+    return <IntroScreen />;
+  }
+
+  if (viewMode === "complete") {
+    return (
+      <LessonLayout header={<LessonHeader />}>
+        <div className="w-full overflow-y-auto px-6 py-8 md:px-8">
+          <div className="mx-auto max-w-[720px]">
+            <CompletionSummary />
           </div>
         </div>
-      </SplitLayout.Text>
-      <SplitLayout.Panel>
-        <ActivePhasePanel />
-      </SplitLayout.Panel>
-    </SplitLayout>
+      </LessonLayout>
+    );
+  }
+
+  const phase = content.phases.find((p) => p.id === viewPhaseId);
+  if (!phase) return null;
+
+  return (
+    <LessonLayout header={<LessonHeader />}>
+      <LessonLayout.Text>{renderPhase(phase, "text")}</LessonLayout.Text>
+      <LessonLayout.Panel footer={<PhasePanelFooter phase={phase} />}>
+        {renderPhase(phase, "panel")}
+      </LessonLayout.Panel>
+    </LessonLayout>
   );
 }

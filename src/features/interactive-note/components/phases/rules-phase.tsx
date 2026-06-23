@@ -1,6 +1,7 @@
 "use client";
 
 import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
+import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
@@ -12,48 +13,48 @@ type RulesPhaseViewProps = {
   slot: PhaseSlot;
 };
 
-export function RulesPhaseView({ phase, slot }: RulesPhaseViewProps) {
-  const { state, content, updateRule, completePhase } = useNoteState();
-  const { values } = state.progress.rules;
+export function RulesPhaseFooter({ phase }: { phase: RulesPhase }) {
+  const { state, completePhase } = useNoteState();
   const isComplete = isPhaseComplete(phase, state.progress);
+
+  if (!isComplete) return null;
+
+  return (
+    <div className="ml-auto">
+      <NextStepButton label="完了" onClick={() => completePhase(phase.id)} />
+    </div>
+  );
+}
+
+export function RulesPhaseView({ phase, slot }: RulesPhaseViewProps) {
+  const { state, content, updateRule } = useNoteState();
+  const { values } = state.progress.rules;
 
   const traceItems = resolveTraceItems(phase, content, state.progress);
 
   if (slot === "panel") {
     return (
-      <div className="space-y-4">
-        <div className="space-y-3">
-          {phase.rules.map((rule) => (
-            <div key={rule.key} className="flex items-center gap-3">
-              <label
-                htmlFor={`rule-${rule.key}`}
-                className="w-28 shrink-0 text-[13px] text-ink/70"
-              >
-                {rule.element} — {rule.label}
-              </label>
-              <input
-                id={`rule-${rule.key}`}
-                type="text"
-                value={values[rule.key] ?? rule.default}
-                onChange={(e) => updateRule(rule.key, e.target.value)}
-                className="flex-1 rounded border border-black/10 bg-white px-2 py-1 text-[13px] text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
-              />
-              {rule.suffix && (
-                <span className="text-[13px] text-ink/50">{rule.suffix}</span>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {isComplete && (
-          <button
-            type="button"
-            onClick={() => completePhase(phase.id)}
-            className="h-7 rounded-full bg-black/5 px-4 text-[11px] font-semibold text-primary hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
-          >
-            完了
-          </button>
-        )}
+      <div className="space-y-3">
+        {phase.rules.map((rule) => (
+          <div key={rule.key} className="flex items-center gap-3">
+            <label
+              htmlFor={`rule-${rule.key}`}
+              className="w-28 shrink-0 text-[13px] text-ink/70"
+            >
+              {rule.element} — {rule.label}
+            </label>
+            <input
+              id={`rule-${rule.key}`}
+              type="text"
+              value={values[rule.key] ?? rule.default}
+              onChange={(e) => updateRule(rule.key, e.target.value)}
+              className="flex-1 rounded border border-black/10 bg-white px-2 py-1 text-[13px] text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+            />
+            {rule.suffix && (
+              <span className="text-[13px] text-ink/50">{rule.suffix}</span>
+            )}
+          </div>
+        ))}
       </div>
     );
   }

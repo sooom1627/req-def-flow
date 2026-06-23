@@ -1,6 +1,7 @@
 "use client";
 
 import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
+import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
@@ -11,8 +12,21 @@ type ResolveIssuesPhaseViewProps = {
   slot: PhaseSlot;
 };
 
+export function ResolveIssuesPhaseFooter({ phase }: { phase: ResolveIssuesPhase }) {
+  const { state, completePhase } = useNoteState();
+  const isComplete = isPhaseComplete(phase, state.progress);
+
+  if (!isComplete) return null;
+
+  return (
+    <div className="ml-auto">
+      <NextStepButton label="次のフェーズへ" onClick={() => completePhase(phase.id)} />
+    </div>
+  );
+}
+
 export function ResolveIssuesPhaseView({ phase, slot }: ResolveIssuesPhaseViewProps) {
-  const { state, decideIssue, completePhase } = useNoteState();
+  const { state, decideIssue } = useNoteState();
   const flaggedIds = state.progress.reqWrite.flags.map((f) => f.id);
   const relevantIssues = phase.issues.filter((issue) =>
     flaggedIds.includes(issue.id),
@@ -63,16 +77,6 @@ export function ResolveIssuesPhaseView({ phase, slot }: ResolveIssuesPhaseViewPr
               </div>
             </div>
           ))
-        )}
-
-        {isComplete && (
-          <button
-            type="button"
-            onClick={() => completePhase(phase.id)}
-            className="h-7 rounded-full bg-black/5 px-4 text-[11px] font-semibold text-primary hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
-          >
-            次のフェーズへ
-          </button>
         )}
       </div>
     );
