@@ -1,12 +1,13 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import { AsisNarrativePanel } from "@/src/features/interactive-note/components/blueprint/asis-narrative-panel";
-import { PanelInfoCard } from "@/src/features/interactive-note/components/blueprint/panel-info-card";
-import { PanelTaskHeader } from "@/src/features/interactive-note/components/blueprint/panel-task-header";
 import { ProblemPanel } from "@/src/features/interactive-note/components/blueprint/problem-panel";
 import { ServiceBlueprint } from "@/src/features/interactive-note/components/blueprint/service-blueprint";
 import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
 import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
+import { PhaseFooterActions } from "@/src/features/interactive-note/components/phase-footer-actions";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import {
@@ -31,7 +32,6 @@ function DiscoveryPanelContent({ phase }: { phase: DiscoveryLoopPhase }) {
   const { state, content } = useNoteState();
   const { completedActionIndexes, zoomLevel } = state.progress.planning;
   const currentActionIndex = getCurrentActionIndex(completedActionIndexes);
-  const { panelCopy } = phase;
 
   return (
     <div className="space-y-4">
@@ -52,26 +52,6 @@ function DiscoveryPanelContent({ phase }: { phase: DiscoveryLoopPhase }) {
             </span>
           </p>
 
-          {zoomLevel === 2 && (
-            <>
-              <PanelTaskHeader
-                title={panelCopy.zoom2HeaderTitle}
-                body={panelCopy.zoom2HeaderBody}
-              />
-              <PanelInfoCard
-                title={panelCopy.zoom2PromptTitle}
-                body={panelCopy.zoom2PromptBody}
-              />
-            </>
-          )}
-
-          {zoomLevel === 3 && (
-            <PanelInfoCard
-              title={panelCopy.zoom3InfoTitle}
-              body={panelCopy.zoom3InfoBody}
-            />
-          )}
-
           <ServiceBlueprint
             blueprint={phase.blueprint}
             zoomLevel={zoomLevel}
@@ -82,10 +62,6 @@ function DiscoveryPanelContent({ phase }: { phase: DiscoveryLoopPhase }) {
 
       {currentActionIndex === 3 && (
         <div className="space-y-3">
-          <PanelInfoCard
-            title={panelCopy.stumbleSelectTitle}
-            body={panelCopy.stumbleSelectBody}
-          />
           <ServiceBlueprint blueprint={phase.blueprint} zoomLevel={3} mode="as_is" />
           <ProblemPanel
             problem={phase.problem}
@@ -99,28 +75,46 @@ function DiscoveryPanelContent({ phase }: { phase: DiscoveryLoopPhase }) {
 }
 
 export function DiscoveryLoopPhaseFooter({ phase }: { phase: DiscoveryLoopPhase }) {
-  const { state, zoomDeeper, completePlanningAction, completePhase } = useNoteState();
+  const {
+    content,
+    state,
+    zoomDeeper,
+    completePlanningAction,
+    completePhase,
+    goBackPlanning,
+    canGoBackPlanning,
+  } = useNoteState();
   const { completedActionIndexes, zoomLevel, filledBlanks } = state.progress.planning;
   const currentActionIndex = getCurrentActionIndex(completedActionIndexes);
   const canZoomDeeper =
     currentActionIndex === 2 && zoomLevel < 3 && completedActionIndexes.includes(1);
   const isPhaseDone = isPhaseComplete(phase, state.progress);
+  const backLabel = content.ui.labels.prevStep;
+
+  const wrapNext = (nextButton: ReactNode) => (
+    <PhaseFooterActions
+      canGoBack={canGoBackPlanning}
+      backLabel={backLabel}
+      onGoBack={goBackPlanning}
+      nextButton={nextButton}
+    />
+  );
 
   if (currentActionIndex === 0 && phase.actions[0]?.nextLabel) {
-    return (
+    return wrapNext(
       <NextStepButton
         label={phase.actions[0].nextLabel}
         onClick={() => completePlanningAction(0)}
-      />
+      />,
     );
   }
 
   if (currentActionIndex === 1 && phase.actions[1]?.nextLabel) {
-    return (
+    return wrapNext(
       <NextStepButton
         label={phase.actions[1].nextLabel}
         onClick={() => completePlanningAction(1)}
-      />
+      />,
     );
   }
 
@@ -128,20 +122,20 @@ export function DiscoveryLoopPhaseFooter({ phase }: { phase: DiscoveryLoopPhase 
     const nextLabel = phase.actions[2]?.nextLabel ?? "";
 
     if (zoomLevel >= 3) {
-      return (
+      return wrapNext(
         <NextStepButton
           label={nextLabel}
           onClick={() => completePlanningAction(2)}
-        />
+        />,
       );
     }
 
-    return (
+    return wrapNext(
       <NextStepButton
         label={phase.panelCopy.zoomDeeperLabel}
         disabled={!canZoomDeeper}
         onClick={zoomDeeper}
-      />
+      />,
     );
   }
 
@@ -149,12 +143,12 @@ export function DiscoveryLoopPhaseFooter({ phase }: { phase: DiscoveryLoopPhase 
     const canProceed =
       isPhaseDone && isProblemComplete(phase.problem, filledBlanks);
 
-    return (
+    return wrapNext(
       <NextStepButton
         label="次のフェーズへ"
         disabled={!canProceed}
         onClick={() => completePhase(phase.id)}
-      />
+      />,
     );
   }
 
@@ -162,7 +156,7 @@ export function DiscoveryLoopPhaseFooter({ phase }: { phase: DiscoveryLoopPhase 
 }
 
 export function DiscoveryLoopPhaseView({ phase, slot }: DiscoveryLoopPhaseViewProps) {
-  const { state, content } = useNoteState();
+  const { state } = useNoteState();
   const { completedActionIndexes } = state.progress.planning;
   const currentActionIndex = getCurrentActionIndex(completedActionIndexes);
 
@@ -182,13 +176,6 @@ export function DiscoveryLoopPhaseView({ phase, slot }: DiscoveryLoopPhaseViewPr
       output={phase.output}
       summary={summary}
     >
-      <div className="mb-4 rounded-2xl border border-black/6 bg-white px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
-        <p className="text-[11px] font-semibold text-ink/40">{content.engine.name}</p>
-        <p className="mt-0.5 text-[13px] text-ink/70">
-          {content.engine.loop.join(" → ")}
-        </p>
-      </div>
-
       <ol className="divide-y divide-black/6">
         {phase.actions.map((action, index) => {
           const isCompleted = completedActionIndexes.includes(index);

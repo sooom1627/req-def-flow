@@ -26,7 +26,7 @@ function Panel({ children, footer }: PanelProps) {
         <div className="mx-auto max-w-[860px]">{children}</div>
       </div>
       {footer && (
-        <div className="flex w-full shrink-0 justify-end border-t border-black/6 bg-white px-6 py-4 md:px-8">
+        <div className="flex w-full shrink-0 border-t border-black/6 bg-white px-6 py-4 md:px-8">
           {footer}
         </div>
       )}

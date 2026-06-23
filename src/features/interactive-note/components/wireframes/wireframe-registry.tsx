@@ -74,7 +74,7 @@ export function WireframeVariant({
 
   return (
     <WireframeSizeProvider size={size}>
-      <div className={`h-full w-full ${className}`} aria-hidden="true">
+      <div className={`w-full ${className}`} aria-hidden="true">
         <Component />
       </div>
     </WireframeSizeProvider>

@@ -21,6 +21,12 @@ import {
   type PreviousArtifact,
 } from "@/src/features/interactive-note/lib/previous-artifacts";
 import { mergeStumbleFills } from "@/src/features/interactive-note/lib/problem-template";
+import {
+  applyGoBackPlanning,
+  applyGoBackReqWrite,
+  canGoBackPlanning,
+  canGoBackReqWrite,
+} from "@/src/features/interactive-note/lib/step-navigation";
 import type {
   Content,
   Stumble,
@@ -51,6 +57,8 @@ type NoteAction =
   | { type: "REQ_WRITE_ZOOM_DEEPER" }
   | { type: "DECIDE_ISSUE"; issueId: string; optionKey: string }
   | { type: "UPDATE_RULE"; ruleKey: string; value: string }
+  | { type: "GO_BACK_PLANNING" }
+  | { type: "GO_BACK_REQ_WRITE" }
   | { type: "RESET_ALL" };
 
 function createInitialProgress(): NoteProgressState {
@@ -353,6 +361,42 @@ function noteReducer(state: NoteState, action: NoteAction, content: Content): No
         },
       };
 
+    case "GO_BACK_PLANNING": {
+      const planningPhase = content.phases.find((phase) => phase.kind === "discovery_loop");
+      if (!planningPhase) return state;
+      if (state.phaseStatuses[planningPhase.id] !== "active") return state;
+      if (state.viewPhaseId !== state.activePhaseId) return state;
+
+      const nextPlanning = applyGoBackPlanning(state.progress.planning);
+      if (!nextPlanning) return state;
+
+      return {
+        ...state,
+        progress: {
+          ...state.progress,
+          planning: nextPlanning,
+        },
+      };
+    }
+
+    case "GO_BACK_REQ_WRITE": {
+      const writePhase = content.phases.find((phase) => phase.kind === "write_blueprint");
+      if (!writePhase || writePhase.kind !== "write_blueprint") return state;
+      if (state.phaseStatuses[writePhase.id] !== "active") return state;
+      if (state.viewPhaseId !== state.activePhaseId) return state;
+
+      const nextReqWrite = applyGoBackReqWrite(state.progress.reqWrite, writePhase);
+      if (!nextReqWrite) return state;
+
+      return {
+        ...state,
+        progress: {
+          ...state.progress,
+          reqWrite: nextReqWrite,
+        },
+      };
+    }
+
     case "RESET_ALL":
       return createInitialState(content);
 
@@ -381,6 +425,10 @@ type NoteContextValue = {
   reqWriteZoomDeeper: () => void;
   decideIssue: (issueId: string, optionKey: string) => void;
   decideRule: (ruleKey: string, optionKey: string) => void;
+  goBackPlanning: () => void;
+  goBackReqWrite: () => void;
+  canGoBackPlanning: boolean;
+  canGoBackReqWrite: boolean;
   resetAll: () => void;
   getPhaseStatus: (phaseId: string) => PhaseStatus;
   getPreviousArtifact: (phaseId: string) => PreviousArtifact | null;
@@ -451,6 +499,55 @@ export function NoteStateProvider({
     [],
   );
   const resetAll = useCallback(() => dispatch({ type: "RESET_ALL" }), []);
+  const goBackPlanning = useCallback(
+    () => dispatch({ type: "GO_BACK_PLANNING" }),
+    [],
+  );
+  const goBackReqWrite = useCallback(
+    () => dispatch({ type: "GO_BACK_REQ_WRITE" }),
+    [],
+  );
+
+  const planningPhaseId = useMemo(
+    () => content.phases.find((phase) => phase.kind === "discovery_loop")?.id ?? "",
+    [content.phases],
+  );
+  const writePhaseId = useMemo(
+    () => content.phases.find((phase) => phase.kind === "write_blueprint")?.id ?? "",
+    [content.phases],
+  );
+
+  const canGoBackPlanningValue = useMemo(
+    () =>
+      canGoBackPlanning(state.progress.planning, {
+        phaseStatus: state.phaseStatuses[planningPhaseId] ?? "locked",
+        viewPhaseId: state.viewPhaseId,
+        activePhaseId: state.activePhaseId,
+      }),
+    [
+      state.progress.planning,
+      state.phaseStatuses,
+      state.viewPhaseId,
+      state.activePhaseId,
+      planningPhaseId,
+    ],
+  );
+
+  const canGoBackReqWriteValue = useMemo(
+    () =>
+      canGoBackReqWrite(state.progress.reqWrite, {
+        phaseStatus: state.phaseStatuses[writePhaseId] ?? "locked",
+        viewPhaseId: state.viewPhaseId,
+        activePhaseId: state.activePhaseId,
+      }),
+    [
+      state.progress.reqWrite,
+      state.phaseStatuses,
+      state.viewPhaseId,
+      state.activePhaseId,
+      writePhaseId,
+    ],
+  );
 
   const getPhaseStatus = useCallback(
     (phaseId: string) => state.phaseStatuses[phaseId] ?? "locked",
@@ -485,6 +582,10 @@ export function NoteStateProvider({
       reqWriteZoomDeeper,
       decideIssue,
       decideRule,
+      goBackPlanning,
+      goBackReqWrite,
+      canGoBackPlanning: canGoBackPlanningValue,
+      canGoBackReqWrite: canGoBackReqWriteValue,
       resetAll,
       getPhaseStatus,
       getPreviousArtifact: getPreviousArtifactForPhase,
@@ -505,6 +606,10 @@ export function NoteStateProvider({
       reqWriteZoomDeeper,
       decideIssue,
       decideRule,
+      goBackPlanning,
+      goBackReqWrite,
+      canGoBackPlanningValue,
+      canGoBackReqWriteValue,
       resetAll,
       getPhaseStatus,
       getPreviousArtifactForPhase,

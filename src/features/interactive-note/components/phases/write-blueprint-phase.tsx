@@ -1,7 +1,8 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import { FlagsSummaryPanel } from "@/src/features/interactive-note/components/blueprint/flags-summary-panel";
-import { PanelInfoCard } from "@/src/features/interactive-note/components/blueprint/panel-info-card";
 import { PanelTaskHeader } from "@/src/features/interactive-note/components/blueprint/panel-task-header";
 import { ServiceBlueprint } from "@/src/features/interactive-note/components/blueprint/service-blueprint";
 import { ToBeNarrativePanel } from "@/src/features/interactive-note/components/blueprint/to-be-narrative-panel";
@@ -9,6 +10,7 @@ import { StumbleResolutionCard } from "@/src/features/interactive-note/component
 import { WriteActionPanel } from "@/src/features/interactive-note/components/blueprint/write-action-panel";
 import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
 import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
+import { PhaseFooterActions } from "@/src/features/interactive-note/components/phase-footer-actions";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
@@ -35,6 +37,7 @@ function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
     state.progress.reqWrite;
   const currentStepIndex = getCurrentStepIndex(completedStepIndexes);
   const { panelCopy } = phase;
+  const stumbleResolutions = getStumbleResolutions(content, state.progress);
 
   const nextUnwrittenIndex = phase.writeActions.findIndex(
     (_, index) => !writtenActionIndexes.includes(index),
@@ -59,9 +62,6 @@ function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
 
   const totalActions = phase.writeActions.length;
   const allActionsWritten = writtenActionIndexes.length === totalActions;
-  const currentActionNumber =
-    nextUnwrittenIndex >= 0 ? nextUnwrittenIndex + 1 : totalActions;
-  const progressLabel = `${currentActionNumber}/${totalActions}`;
   const isLastAction = nextUnwrittenIndex === totalActions - 1;
   const nextAction =
     nextUnwrittenIndex >= 0 ? phase.writeActions[nextUnwrittenIndex] : null;
@@ -74,7 +74,18 @@ function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
   return (
     <div className="space-y-4">
       {currentStepIndex === 0 && (
-        <ToBeNarrativePanel narrative={phase.toBe.narrative} />
+        <div className="space-y-4">
+          <StumbleResolutionCard
+            title={panelCopy.resolveTableTitle}
+            resolutions={stumbleResolutions}
+          />
+          {stumbleResolutions.length > 0 && (
+            <div className="flex justify-center py-0.5" aria-hidden>
+              <span className="text-[15px] font-medium leading-none text-ink/30">↓</span>
+            </div>
+          )}
+          <ToBeNarrativePanel narrative={phase.toBe.narrative} />
+        </div>
       )}
 
       {currentStepIndex === 1 && (
@@ -83,61 +94,6 @@ function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
 
       {currentStepIndex === 2 && (
         <div className="space-y-3">
-          <p className="text-[13px] text-ink/60">
-            深掘り:{" "}
-            <span className="font-medium text-ink">
-              {content.engine.zoomLevels[zoomLevel - 1]}
-            </span>
-          </p>
-
-          {zoomLevel === 2 && (
-            <>
-              <PanelTaskHeader
-                title={panelCopy.zoom2HeaderTitle}
-                body={panelCopy.zoom2HeaderBody}
-              />
-              <PanelInfoCard
-                title={panelCopy.zoom2PromptTitle}
-                body={panelCopy.zoom2PromptBody}
-              />
-            </>
-          )}
-
-          {zoomLevel === 3 && (
-            <PanelInfoCard
-              title={panelCopy.zoom3InfoTitle}
-              body={panelCopy.zoom3InfoBody}
-            />
-          )}
-
-          {zoomLevel === 3 && !allActionsWritten && (
-            <PanelTaskHeader
-              title={panelCopy.confirmHeaderTitle}
-              body={
-                isLastAction
-                  ? panelCopy.confirmHeaderBodyLast
-                  : panelCopy.confirmHeaderBody
-              }
-              progress={progressLabel}
-            />
-          )}
-
-          {zoomLevel === 3 && allActionsWritten && (
-            <PanelTaskHeader
-              title={panelCopy.allDoneTitle}
-              body={panelCopy.allDoneBody}
-            />
-          )}
-
-          <ServiceBlueprint
-            blueprint={phase.blueprint}
-            zoomLevel={zoomLevel}
-            mode="to_be"
-            writtenColumnIds={writtenColumnIds}
-            activeColumnId={activeColumnId}
-            flagsByColumnId={flagsByColumnId}
-          />
-
           {zoomLevel >= 3 && nextUnwrittenIndex >= 0 && nextAction && (
             <WriteActionPanel
               actionIndex={nextUnwrittenIndex}
@@ -149,19 +105,50 @@ function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
               resolvedStumbleLabel={resolvedStumbleLabel}
             />
           )}
+
+          {zoomLevel === 3 && allActionsWritten && (
+            <PanelTaskHeader
+              title={panelCopy.allDoneTitle}
+              body={panelCopy.allDoneBody}
+            />
+          )}
+
+          <p className="text-[13px] text-ink/60">
+            深掘り:{" "}
+            <span className="font-medium text-ink">
+              {content.engine.zoomLevels[zoomLevel - 1]}
+            </span>
+          </p>
+
+          <ServiceBlueprint
+            blueprint={phase.blueprint}
+            zoomLevel={zoomLevel}
+            mode="to_be"
+            writtenColumnIds={writtenColumnIds}
+            activeColumnId={activeColumnId}
+            flagsByColumnId={flagsByColumnId}
+          />
         </div>
       )}
 
       {currentStepIndex === 3 && (
-        <FlagsSummaryPanel phase={phase} flags={state.progress.reqWrite.flags} />
+        <FlagsSummaryPanel flags={state.progress.reqWrite.flags} />
       )}
     </div>
   );
 }
 
 export function WriteBlueprintPhaseFooter({ phase }: { phase: WriteBlueprintPhase }) {
-  const { state, content, writeAction, reqWriteZoomDeeper, completeReqWriteStep, completePhase } =
-    useNoteState();
+  const {
+    state,
+    content,
+    writeAction,
+    reqWriteZoomDeeper,
+    completeReqWriteStep,
+    completePhase,
+    goBackReqWrite,
+    canGoBackReqWrite,
+  } = useNoteState();
   const { completedStepIndexes, zoomLevel, writtenActionIndexes } =
     state.progress.reqWrite;
   const currentStepIndex = getCurrentStepIndex(completedStepIndexes);
@@ -175,26 +162,36 @@ export function WriteBlueprintPhaseFooter({ phase }: { phase: WriteBlueprintPhas
     currentStepIndex === 2 && zoomLevel < 3 && completedStepIndexes.includes(1);
   const allActionsWritten = writtenActionIndexes.length === totalActions;
   const isComplete = isPhaseComplete(phase, state.progress);
+  const backLabel = content.ui.labels.prevStep;
 
   const confirmLabel = isLastAction
     ? content.ui.labels.confirmWriteActionLast
     : content.ui.labels.confirmWriteAction;
 
+  const wrapNext = (nextButton: ReactNode) => (
+    <PhaseFooterActions
+      canGoBack={canGoBackReqWrite}
+      backLabel={backLabel}
+      onGoBack={goBackReqWrite}
+      nextButton={nextButton}
+    />
+  );
+
   if (currentStepIndex === 0 && phase.steps[0]?.nextLabel) {
-    return (
+    return wrapNext(
       <NextStepButton
         label={phase.steps[0].nextLabel}
         onClick={() => completeReqWriteStep(0)}
-      />
+      />,
     );
   }
 
   if (currentStepIndex === 1 && phase.steps[1]?.nextLabel) {
-    return (
+    return wrapNext(
       <NextStepButton
         label={phase.steps[1].nextLabel}
         onClick={() => completeReqWriteStep(1)}
-      />
+      />,
     );
   }
 
@@ -202,18 +199,18 @@ export function WriteBlueprintPhaseFooter({ phase }: { phase: WriteBlueprintPhas
     const stepNextLabel = phase.steps[2]?.nextLabel ?? "";
 
     if (allActionsWritten && zoomLevel >= 3) {
-      return (
+      return wrapNext(
         <NextStepButton
           label={stepNextLabel}
           onClick={() => completeReqWriteStep(2)}
-        />
+        />,
       );
     }
 
     if (zoomLevel >= 3 && nextUnwrittenIndex >= 0) {
       const action = phase.writeActions[nextUnwrittenIndex];
 
-      return (
+      return wrapNext(
         <NextStepButton
           label={confirmLabel}
           disabled={!action}
@@ -221,26 +218,26 @@ export function WriteBlueprintPhaseFooter({ phase }: { phase: WriteBlueprintPhas
             if (!action) return;
             writeAction(nextUnwrittenIndex, action.flag);
           }}
-        />
+        />,
       );
     }
 
-    return (
+    return wrapNext(
       <NextStepButton
         label={phase.panelCopy.zoomDeeperLabel}
         disabled={!canZoomDeeper}
         onClick={reqWriteZoomDeeper}
-      />
+      />,
     );
   }
 
   if (currentStepIndex === 3) {
-    return (
+    return wrapNext(
       <NextStepButton
         label="次のフェーズへ"
         disabled={!isComplete}
         onClick={() => completePhase(phase.id)}
-      />
+      />,
     );
   }
 
@@ -248,11 +245,10 @@ export function WriteBlueprintPhaseFooter({ phase }: { phase: WriteBlueprintPhas
 }
 
 export function WriteBlueprintPhaseView({ phase, slot }: WriteBlueprintPhaseViewProps) {
-  const { state, content } = useNoteState();
+  const { state } = useNoteState();
   const { completedStepIndexes, flags } = state.progress.reqWrite;
   const currentStepIndex = getCurrentStepIndex(completedStepIndexes);
   const isComplete = isPhaseComplete(phase, state.progress);
-  const stumbleResolutions = getStumbleResolutions(content, state.progress);
 
   const summary = isComplete
     ? `${flags.length}件の論点を旗として立て、${phase.writeActions.length}アクションを確定しました`
@@ -270,19 +266,6 @@ export function WriteBlueprintPhaseView({ phase, slot }: WriteBlueprintPhaseView
       output={phase.output}
       summary={summary}
     >
-      <StumbleResolutionCard
-        title={phase.panelCopy.resolveTableTitle}
-        resolutions={stumbleResolutions}
-      />
-
-      <div className="mb-4 rounded-2xl border border-black/6 bg-white px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
-        <p className="text-[11px] font-semibold text-ink/40">{content.engine.name}</p>
-        <p className="mt-0.5 text-[13px] text-ink/70">
-          {content.engine.loop.join(" → ")}
-        </p>
-        <p className="mt-1 text-[13px] text-ink/60">{phase.rule}</p>
-      </div>
-
       <ol className="divide-y divide-black/6">
         {phase.steps.map((step, index) => {
           const isCompleted = completedStepIndexes.includes(index);

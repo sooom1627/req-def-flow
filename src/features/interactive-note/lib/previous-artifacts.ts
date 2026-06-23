@@ -9,6 +9,8 @@ export type PreviousArtifactContent =
 export type PreviousArtifact = {
   title: string;
   borderColor: string;
+  preface?: string;
+  nextFlow?: string;
   content: PreviousArtifactContent;
 };
 
@@ -30,6 +32,8 @@ export function getPreviousArtifact(
       return {
         title: "企画で定まった課題",
         borderColor: prevPhase.color,
+        preface: prevPhase.asis.narrative,
+        nextFlow: "あるべき姿を言語化→具体化",
         content: {
           type: "text",
           text: renderProblemText(prevPhase.problem, progress.planning.filledBlanks),

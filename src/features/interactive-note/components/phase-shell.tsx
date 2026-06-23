@@ -31,6 +31,8 @@ export function PhaseShell({
 
   return (
     <section id={`phase-${phaseId}`} className="space-y-4">
+      {previousArtifact && <PreviousArtifactBox artifact={previousArtifact} />}
+
       <header className="rounded-2xl border border-black/6 bg-white px-4 py-4 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
         <div className="flex flex-wrap items-center gap-2">
           <span
@@ -55,7 +57,6 @@ export function PhaseShell({
         )}
       </header>
 
-      {previousArtifact && <PreviousArtifactBox artifact={previousArtifact} />}
       {children}
     </section>
   );

@@ -92,7 +92,7 @@ export function ReferenceScreenSlot({
             key={key}
             className="flex min-h-[200px] flex-col overflow-hidden rounded-2xl border border-black/10 bg-white p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)] sm:p-5"
           >
-            <WireframeVariant wireframeKey={key} size="lg" className="flex-1" />
+            <WireframeVariant wireframeKey={key} size="lg" className="w-full" />
           </div>
         ))}
       </div>

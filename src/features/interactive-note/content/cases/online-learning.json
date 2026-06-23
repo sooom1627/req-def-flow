@@ -34,7 +34,7 @@
     {
       "id": "planning",
       "kind": "discovery_loop",
-      "title": "企画 — なぜ・何をやる",
+      "title": "企画・どんな課題を解決する？",
       "color": "#D98E26",
       "mode": "as_is",
       "output": "課題",
@@ -51,13 +51,13 @@
         {
           "id": "blueprint",
           "label": "ユーザーの本当の課題を深掘りする",
-          "hint": "行動の流れを並べると、文章だけでは見えなかったつまずきが浮かぶ",
+          "hint": "行動を並べてユーザーのつまづきポイントを探すきっかけを作る",
           "nextLabel": "次: もう一段深掘りする"
         },
         {
           "id": "detail",
           "label": "ブループリントをもう一段深掘りする",
-          "hint": "行動レベル→裏側まで見て、本当の課題の手がかりを探す",
+          "hint": "行動→接点→裏側の動きまで見て、本当の課題を探す",
           "nextLabel": "次: つまずきから課題を定める"
         },
         {
@@ -73,7 +73,7 @@
         "columns": [
           { "id": "c1", "action": "講座を探す", "touchpoint": "講座一覧", "backstage": "検索" },
           { "id": "c2", "action": "受講する", "touchpoint": "再生画面", "backstage": "視聴ログ" },
-          { "id": "c3", "action": "途中で止まる", "touchpoint": "中断地点", "backstage": "進捗の保存" },
+          { "id": "c3", "action": "途中で離脱", "touchpoint": "中断地点", "backstage": "進捗の保存" },
           { "id": "c4", "action": "再開しようとする", "touchpoint": "再開導線", "backstage": "進捗の復元" },
           { "id": "c5", "action": "未完了のまま離れる", "touchpoint": "未完了状態", "backstage": "未完了ログ" }
         ],
@@ -84,13 +84,6 @@
             "columnId": "c4",
             "label": "再開導線が見つからない",
             "fills": { "where": "中断のあと", "scene": "再開しようとする場面" }
-          },
-          {
-            "id": "b",
-            "layer": "action",
-            "columnId": "c2",
-            "label": "どこまで進んだか見えない",
-            "fills": {}
           },
           {
             "id": "c",
@@ -122,24 +115,24 @@
     {
       "id": "req_write",
       "kind": "write_blueprint",
-      "title": "要件 ① 書く — To Beを要件にする",
+      "title": "要件 ① あるべき姿を具体化してみる",
       "color": "#6A5BC2",
       "mode": "to_be",
       "output": "論点",
       "rule": "書いている途中は解かない。引っかかりは論点として残すだけ。",
       "toBe": {
-        "narrative": "学習者は一覧で続きがすぐ見え、ワンタップで再開できる。進捗が常に見え、最後まで迷わず進めて修了を実感できる。"
+        "narrative": "学習者は一覧で続きがすぐ見え、ワンタップで再開できる。"
       },
       "steps": [
         {
           "id": "write_tobe",
-          "label": "To Beを文章で書く",
+          "label": "あるべき姿を言語化",
           "hint": "目指す体験を、ユーザー目線の文章にする",
-          "nextLabel": "次: To Beの行動フローを並べる"
+          "nextLabel": "次: 具体化する"
         },
         {
           "id": "blueprint",
-          "label": "To Beの行動フローを並べる",
+          "label": "具体化",
           "hint": "理想の行動を時間順に並べると、要件の全体像が見える",
           "nextLabel": "次: 裏側まで見ながら確定する"
         },
@@ -151,8 +144,7 @@
         },
         {
           "id": "flags",
-          "label": "残した論点を確認する",
-          "hint": "確定の途中で残した論点を確認する（この場では解かない）",
+          "label": "具体化の途中で残った論点を確認する",
           "nextLabel": null
         }
       ],
@@ -181,8 +173,7 @@
         {
           "columnId": "t3",
           "act": "進捗を確認する",
-          "flag": { "id": "prog", "q": "進捗の見せ方は？" },
-          "resolvesStumbleId": "b"
+          "flag": { "id": "prog", "q": "進捗の見せ方は？" }
         },
         { "columnId": "t4", "act": "修了を実感する", "flag": null }
       ],
@@ -211,7 +202,7 @@
     {
       "id": "req_decide",
       "kind": "resolve_issues",
-      "title": "要件 ② 決める — 論点を解決する",
+      "title": "要件 ② 参考を並べて比較して決める",
       "color": "#6A5BC2",
       "rule": "前のフェーズで残した論点を、1つずつ解く。参考画面から選ぶ。",
       "panelCopy": {
@@ -243,7 +234,7 @@
     {
       "id": "mock",
       "kind": "mockup",
-      "title": "デザインモック — 図形で具体化",
+      "title": "デザインモック - 図形で具体化(参考にしたデザインをつける)",
       "color": "#2C9883",
       "device": "mobile",
       "bindings": {
@@ -369,7 +360,8 @@
       "originalChallenge": "元々の課題感",
       "discoveredChallenge": "今見えた課題感",
       "confirmWriteAction": "確認して次へ",
-      "confirmWriteActionLast": "確定して次へ"
+      "confirmWriteActionLast": "確定して次へ",
+      "prevStep": "1つ戻る"
     }
   }
 }

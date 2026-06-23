@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
+import { useCaseSelection } from "@/src/features/interactive-note/context/case-selection-context";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import { ReferenceScreenSlot } from "@/src/features/interactive-note/components/wireframes/wireframe-slot";
 import { getMockSlots } from "@/src/features/interactive-note/lib/mock-slots";
@@ -41,6 +43,7 @@ function LabeledPanel({
 
 export function CompletionSummary() {
   const { content, state } = useNoteState();
+  const { clearCase } = useCaseSelection();
   const sectionRef = useRef<HTMLElement>(null);
   const hasScrolledRef = useRef(false);
 
@@ -103,7 +106,7 @@ export function CompletionSummary() {
         </div>
 
         {document.summaryTrace.length > 0 && (
-          <LabeledPanel label="一本線の全体像">
+          <LabeledPanel label="企画→要件の繋がりの全体像">
             <div className="flex flex-wrap items-center gap-1 text-[12px] text-ink/70">
               {document.summaryTrace.map((item, index) => (
                 <span key={item.layer} className="flex items-center gap-1">
@@ -248,7 +251,7 @@ export function CompletionSummary() {
                 </LabeledPanel>
               )}
               {systemRequirements.trace.length > 0 && (
-                <LabeledPanel label="一本線">
+                <LabeledPanel label="企画→要件の繋がり">
                   <div className="flex flex-wrap items-center gap-1 text-[12px] text-ink/70">
                     {systemRequirements.trace.map((item, index) => (
                       <span key={item.layer} className="flex items-center gap-1">
@@ -264,6 +267,13 @@ export function CompletionSummary() {
           </DocumentSection>
         </div>
 
+        <div className="flex justify-center border-t border-black/6 pt-5">
+          <NextStepButton
+            label="コース選択画面に戻る"
+            variant="secondary"
+            onClick={clearCase}
+          />
+        </div>
       </div>
     </section>
   );

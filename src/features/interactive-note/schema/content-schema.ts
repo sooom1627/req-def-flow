@@ -263,6 +263,7 @@ export const contentSchema = z.object({
       discoveredChallenge: z.string(),
       confirmWriteAction: z.string(),
       confirmWriteActionLast: z.string(),
+      prevStep: z.string(),
     }),
   }),
 });

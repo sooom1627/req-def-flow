@@ -32,7 +32,7 @@ export function WireframeFrame({ children, className = "" }: WireframeFrameProps
 
   return (
     <div
-      className={`h-full w-full overflow-hidden border border-black/10 bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04)] ${
+      className={`w-full overflow-hidden border border-black/10 bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04)] ${
         isLg ? "rounded-xl p-4" : "rounded-lg p-2.5"
       } ${className}`}
     >
@@ -114,18 +114,19 @@ export function Grid3ColWireframe() {
 
 export function BarWireframe() {
   const isLg = useWireframeSize() === "lg";
+  const barHeight = isLg ? "h-2.5" : "h-2";
 
   return (
     <WireframeFrame>
-      <Line w="w-1/3" />
-      <div
-        className={`mt-1.5 w-full overflow-hidden rounded-full bg-black/8 ${
-          isLg ? "h-4" : "h-3"
-        }`}
-      >
-        <div className="h-full w-[62%] rounded-full bg-primary/60" />
+      <div className={isLg ? "space-y-2" : "space-y-1.5"}>
+        <Line w="w-1/3" />
+        <div
+          className={`relative w-full overflow-hidden rounded-full bg-black/8 ${barHeight}`}
+        >
+          <div className="absolute inset-y-0 left-0 w-[62%] rounded-full bg-primary/55" />
+        </div>
+        <Line w="w-1/4" />
       </div>
-      <Line w="w-1/4" />
     </WireframeFrame>
   );
 }
