@@ -3,8 +3,14 @@ import { renderProblemText } from "@/src/features/interactive-note/lib/problem-t
 import { resolveTraceItems } from "@/src/features/interactive-note/lib/trace-items";
 import type { Content } from "@/src/features/interactive-note/schema/content-schema";
 
+function truncateText(text: string, maxLength: number): string {
+  if (text.length <= maxLength) return text;
+  return `${text.slice(0, maxLength)}…`;
+}
+
 export type RequirementsDocument = {
   title: string;
+  summaryTrace: { layer: string; value: string }[];
   sections: {
     planning: {
       caseName: string;
@@ -99,8 +105,29 @@ export function buildRequirementsDocument(
         }))
       : [];
 
+  const listStyle = progress.reqDecide.decisions.list ?? "未決定";
+  const progressStyle = progress.reqDecide.decisions.prog ?? "未決定";
+  const decisionsSummary =
+    decisions.length > 0
+      ? decisions.map((d) => `${d.title}: ${d.choice}`).join(", ")
+      : "—";
+  const primaryRule =
+    rules.find((rule) => rule.label === "最大表示件数") ?? rules[0];
+
+  const summaryTrace = [
+    { layer: "目標", value: content.case.kpi },
+    { layer: "課題", value: truncateText(problemText || "—", 40) },
+    { layer: "論点", value: truncateText(decisionsSummary, 40) },
+    { layer: "画面", value: `${listStyle} / ${progressStyle}` },
+    {
+      layer: "ルール",
+      value: primaryRule ? `${primaryRule.value}${primaryRule.suffix ?? ""}` : "—",
+    },
+  ];
+
   return {
     title: `${content.case.name} 要件定義書`,
+    summaryTrace,
     sections: {
       planning: {
         caseName: content.case.name,
@@ -126,8 +153,8 @@ export function buildRequirementsDocument(
         decisions,
       },
       concreteImage: {
-        listStyle: progress.reqDecide.decisions.list ?? "未決定",
-        progressStyle: progress.reqDecide.decisions.prog ?? "未決定",
+        listStyle,
+        progressStyle,
         mockNote:
           mockPhase && mockPhase.kind === "mockup"
             ? mockPhase.referenceSlot.note

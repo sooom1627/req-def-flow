@@ -85,6 +85,20 @@ export function CompletionSummary() {
           </p>
         </div>
 
+        {document.summaryTrace.length > 0 && (
+          <LabeledPanel label="一本線の全体像">
+            <div className="flex flex-wrap items-center gap-1 text-[12px] text-ink/70">
+              {document.summaryTrace.map((item, index) => (
+                <span key={item.layer} className="flex items-center gap-1">
+                  {index > 0 && <span className="text-ink/30">→</span>}
+                  <span className="font-medium">{item.layer}</span>
+                  <span className="text-ink/50">({item.value})</span>
+                </span>
+              ))}
+            </div>
+          </LabeledPanel>
+        )}
+
         <div className="space-y-6 divide-y divide-black/6">
           <DocumentSection title="1. 企画">
             <div className="space-y-3">
@@ -224,7 +238,7 @@ export function CompletionSummary() {
         </div>
 
         <div className="flex justify-end border-t border-black/6 pt-4">
-          <ResetButton />
+          <ResetButton label="最初からやり直す" />
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { MockPreview } from "@/src/features/interactive-note/components/mock-preview";
+import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
@@ -8,23 +9,18 @@ import type { MockupPhase } from "@/src/features/interactive-note/schema/content
 
 type MockupPhaseViewProps = {
   phase: MockupPhase;
+  slot: PhaseSlot;
 };
 
-export function MockupPhaseView({ phase }: MockupPhaseViewProps) {
+export function MockupPhaseView({ phase, slot }: MockupPhaseViewProps) {
   const { state, completePhase } = useNoteState();
   const { decisions } = state.progress.reqDecide;
   const listDecision = decisions.list ?? "未決定";
   const progDecision = decisions.prog ?? "未決定";
   const isComplete = isPhaseComplete(phase, state.progress);
 
-  return (
-    <PhaseShell
-      phaseId={phase.id}
-      title={phase.title}
-      color={phase.color}
-      output="画面イメージ"
-      summary={`一覧: ${listDecision} / 進捗: ${progDecision}`}
-    >
+  if (slot === "panel") {
+    return (
       <div className="space-y-4">
         <div className="flex flex-wrap gap-4">
           <MockPreview listDecision={listDecision} progDecision={progDecision} />
@@ -44,6 +40,20 @@ export function MockupPhaseView({ phase }: MockupPhaseViewProps) {
           </button>
         )}
       </div>
+    );
+  }
+
+  return (
+    <PhaseShell
+      phaseId={phase.id}
+      title={phase.title}
+      color={phase.color}
+      output="画面イメージ"
+      summary={`一覧: ${listDecision} / 進捗: ${progDecision}`}
+    >
+      <p className="text-[13px] text-ink/60">
+        一覧: <span className="font-medium text-ink">{listDecision}</span> / 進捗: <span className="font-medium text-ink">{progDecision}</span>
+      </p>
     </PhaseShell>
   );
 }

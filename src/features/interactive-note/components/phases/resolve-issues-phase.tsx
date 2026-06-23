@@ -1,5 +1,6 @@
 "use client";
 
+import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
@@ -7,9 +8,10 @@ import type { ResolveIssuesPhase } from "@/src/features/interactive-note/schema/
 
 type ResolveIssuesPhaseViewProps = {
   phase: ResolveIssuesPhase;
+  slot: PhaseSlot;
 };
 
-export function ResolveIssuesPhaseView({ phase }: ResolveIssuesPhaseViewProps) {
+export function ResolveIssuesPhaseView({ phase, slot }: ResolveIssuesPhaseViewProps) {
   const { state, decideIssue, completePhase } = useNoteState();
   const flaggedIds = state.progress.reqWrite.flags.map((f) => f.id);
   const relevantIssues = phase.issues.filter((issue) =>
@@ -23,17 +25,9 @@ export function ResolveIssuesPhaseView({ phase }: ResolveIssuesPhaseViewProps) {
         .join(" / ")
     : undefined;
 
-  return (
-    <PhaseShell
-      phaseId={phase.id}
-      title={phase.title}
-      color={phase.color}
-      output="決定"
-      summary={summary}
-    >
+  if (slot === "panel") {
+    return (
       <div className="space-y-4">
-        <p className="text-[13px] text-ink/60">{phase.rule}</p>
-
         {relevantIssues.length === 0 ? (
           <p className="text-[13px] text-ink/50">
             要件①で旗が立った論点がありません。
@@ -44,7 +38,7 @@ export function ResolveIssuesPhaseView({ phase }: ResolveIssuesPhaseViewProps) {
               <p className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
                 {issue.title}
               </p>
-              <div className="grid gap-2 sm:grid-cols-3">
+              <div className="grid gap-2 sm:grid-cols-2">
                 {issue.options.map((option) => {
                   const isSelected = decisions[issue.id] === option.key;
                   return (
@@ -81,6 +75,30 @@ export function ResolveIssuesPhaseView({ phase }: ResolveIssuesPhaseViewProps) {
           </button>
         )}
       </div>
+    );
+  }
+
+  return (
+    <PhaseShell
+      phaseId={phase.id}
+      title={phase.title}
+      color={phase.color}
+      output="決定"
+      summary={summary}
+    >
+      <p className="text-[13px] text-ink/60">{phase.rule}</p>
+      {relevantIssues.length > 0 && (
+        <ul className="mt-3 space-y-1">
+          {relevantIssues.map((issue) => (
+            <li key={issue.id} className="text-[13px] text-ink/70">
+              · {issue.title}
+              {decisions[issue.id] && (
+                <span className="ml-1 text-primary">→ {decisions[issue.id]}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
     </PhaseShell>
   );
 }

@@ -8,8 +8,11 @@ import { useNoteState } from "@/src/features/interactive-note/context/note-state
 import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
 import type { WriteBlueprintPhase } from "@/src/features/interactive-note/schema/content-schema";
 
+import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
+
 type WriteBlueprintPhaseViewProps = {
   phase: WriteBlueprintPhase;
+  slot: PhaseSlot;
 };
 
 function getCurrentStepIndex(completedIndexes: number[]): number {
@@ -36,7 +39,7 @@ function NextStepButton({
   );
 }
 
-export function WriteBlueprintPhaseView({ phase }: WriteBlueprintPhaseViewProps) {
+function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
   const {
     state,
     content,
@@ -44,10 +47,9 @@ export function WriteBlueprintPhaseView({ phase }: WriteBlueprintPhaseViewProps)
     completeReqWriteStep,
     reqWriteZoomDeeper,
   } = useNoteState();
-  const { completedStepIndexes, zoomLevel, writtenActionIndexes, flags } =
+  const { completedStepIndexes, zoomLevel, writtenActionIndexes } =
     state.progress.reqWrite;
   const currentStepIndex = getCurrentStepIndex(completedStepIndexes);
-  const isComplete = isPhaseComplete(phase, state.progress);
 
   const canZoomDeeper =
     currentStepIndex === 2 && zoomLevel < 3 && completedStepIndexes.includes(1);
@@ -69,7 +71,7 @@ export function WriteBlueprintPhaseView({ phase }: WriteBlueprintPhaseViewProps)
     .map((action) => action.columnId);
 
   const flagsByColumnId = phase.writeActions.reduce<
-    Record<string, (typeof flags)[number]>
+    Record<string, (typeof state.progress.reqWrite.flags)[number]>
   >((acc, action, index) => {
     if (action.flag && writtenActionIndexes.includes(index)) {
       acc[action.columnId] = action.flag;
@@ -77,9 +79,108 @@ export function WriteBlueprintPhaseView({ phase }: WriteBlueprintPhaseViewProps)
     return acc;
   }, {});
 
+  return (
+    <div className="space-y-4">
+      {currentStepIndex === 0 && (
+        <ToBeNarrativePanel
+          narrative={phase.toBe.narrative}
+          nextLabel={phase.steps[0]?.nextLabel ?? ""}
+          onComplete={() => completeReqWriteStep(0)}
+        />
+      )}
+
+      {currentStepIndex === 1 && (
+        <div className="space-y-3">
+          <ServiceBlueprint blueprint={phase.blueprint} zoomLevel={1} mode="to_be" />
+          {phase.steps[1]?.nextLabel && (
+            <NextStepButton
+              label={phase.steps[1].nextLabel}
+              onClick={() => completeReqWriteStep(1)}
+            />
+          )}
+        </div>
+      )}
+
+      {currentStepIndex === 2 && (
+        <div className="space-y-3">
+          <p className="text-[13px] text-ink/60">
+            深掘り:{" "}
+            <span className="font-medium text-ink">
+              {content.engine.zoomLevels[zoomLevel - 1]}
+            </span>
+          </p>
+          <ServiceBlueprint
+            blueprint={phase.blueprint}
+            zoomLevel={zoomLevel}
+            mode="to_be"
+            writtenColumnIds={writtenColumnIds}
+            activeColumnId={activeColumnId}
+            flagsByColumnId={flagsByColumnId}
+          />
+
+          {zoomLevel >= 2 && nextUnwrittenIndex >= 0 && (
+            <div className="rounded-lg border border-black/6 bg-white px-3 py-2.5">
+              <p className="text-[13px] text-ink">
+                {phase.writeActions[nextUnwrittenIndex]?.act}
+              </p>
+              {phase.writeActions[nextUnwrittenIndex]?.flag && (
+                <p className="mt-1 text-[11px] text-ink/40">
+                  論点: {phase.writeActions[nextUnwrittenIndex]?.flag?.q}
+                </p>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  const action = phase.writeActions[nextUnwrittenIndex];
+                  if (!action) return;
+                  writeAction(nextUnwrittenIndex, action.flag);
+                }}
+                className="mt-2 h-7 rounded-full bg-black/5 px-3 text-[11px] font-semibold text-primary hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+              >
+                {content.ui.labels.confirmWriteAction}
+              </button>
+            </div>
+          )}
+
+          {canZoomDeeper && (
+            <button
+              type="button"
+              onClick={reqWriteZoomDeeper}
+              className="h-7 rounded-full bg-black/5 px-3 text-[11px] font-semibold text-primary hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+            >
+              もう一段細かく見る
+            </button>
+          )}
+
+          {canCompleteDetail && phase.steps[2]?.nextLabel && (
+            <NextStepButton
+              label={phase.steps[2].nextLabel}
+              onClick={() => completeReqWriteStep(2)}
+            />
+          )}
+        </div>
+      )}
+
+      {currentStepIndex === 3 && (
+        <FlagsSummaryPanel phase={phase} flags={state.progress.reqWrite.flags} />
+      )}
+    </div>
+  );
+}
+
+export function WriteBlueprintPhaseView({ phase, slot }: WriteBlueprintPhaseViewProps) {
+  const { state, content } = useNoteState();
+  const { completedStepIndexes, flags } = state.progress.reqWrite;
+  const currentStepIndex = getCurrentStepIndex(completedStepIndexes);
+  const isComplete = isPhaseComplete(phase, state.progress);
+
   const summary = isComplete
     ? `${flags.length}件の論点を旗として立て、${phase.writeActions.length}アクションを書き切りました`
     : undefined;
+
+  if (slot === "panel") {
+    return <WriteBlueprintPanelContent phase={phase} />;
+  }
 
   return (
     <PhaseShell
@@ -129,99 +230,8 @@ export function WriteBlueprintPhaseView({ phase }: WriteBlueprintPhaseViewProps)
                   >
                     {step.label}
                   </p>
-
                   {isCurrent && step.hint && (
                     <p className="mt-1 text-[13px] text-ink/60">{step.hint}</p>
-                  )}
-
-                  {isCurrent && index === 0 && step.nextLabel && (
-                    <div className="mt-3">
-                      <ToBeNarrativePanel
-                        narrative={phase.toBe.narrative}
-                        nextLabel={step.nextLabel}
-                        onComplete={() => completeReqWriteStep(0)}
-                      />
-                    </div>
-                  )}
-
-                  {isCurrent && index === 1 && step.nextLabel && (
-                    <div className="mt-3 space-y-3">
-                      <ServiceBlueprint
-                        blueprint={phase.blueprint}
-                        zoomLevel={1}
-                        mode="to_be"
-                      />
-                      <NextStepButton
-                        label={step.nextLabel}
-                        onClick={() => completeReqWriteStep(1)}
-                      />
-                    </div>
-                  )}
-
-                  {isCurrent && index === 2 && step.nextLabel && (
-                    <div className="mt-3 space-y-3">
-                      <p className="text-[13px] text-ink/60">
-                        深掘り:{" "}
-                        <span className="font-medium text-ink">
-                          {content.engine.zoomLevels[zoomLevel - 1]}
-                        </span>
-                      </p>
-                      <ServiceBlueprint
-                        blueprint={phase.blueprint}
-                        zoomLevel={zoomLevel}
-                        mode="to_be"
-                        writtenColumnIds={writtenColumnIds}
-                        activeColumnId={activeColumnId}
-                        flagsByColumnId={flagsByColumnId}
-                      />
-
-                      {zoomLevel >= 2 && nextUnwrittenIndex >= 0 && (
-                        <div className="rounded-lg border border-black/6 bg-white px-3 py-2.5">
-                          <p className="text-[13px] text-ink">
-                            {phase.writeActions[nextUnwrittenIndex]?.act}
-                          </p>
-                          {phase.writeActions[nextUnwrittenIndex]?.flag && (
-                            <p className="mt-1 text-[11px] text-ink/40">
-                              論点: {phase.writeActions[nextUnwrittenIndex]?.flag?.q}
-                            </p>
-                          )}
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const action = phase.writeActions[nextUnwrittenIndex];
-                              if (!action) return;
-                              writeAction(nextUnwrittenIndex, action.flag);
-                            }}
-                            className="mt-2 h-7 rounded-full bg-black/5 px-3 text-[11px] font-semibold text-primary hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
-                          >
-                            {content.ui.labels.confirmWriteAction}
-                          </button>
-                        </div>
-                      )}
-
-                      {canZoomDeeper && (
-                        <button
-                          type="button"
-                          onClick={reqWriteZoomDeeper}
-                          className="h-7 rounded-full bg-black/5 px-3 text-[11px] font-semibold text-primary hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
-                        >
-                          もう一段細かく見る
-                        </button>
-                      )}
-
-                      {canCompleteDetail && (
-                        <NextStepButton
-                          label={step.nextLabel}
-                          onClick={() => completeReqWriteStep(2)}
-                        />
-                      )}
-                    </div>
-                  )}
-
-                  {isCurrent && index === 3 && (
-                    <div className="mt-3">
-                      <FlagsSummaryPanel phase={phase} flags={flags} />
-                    </div>
                   )}
                 </div>
               </div>

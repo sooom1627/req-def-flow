@@ -3,6 +3,7 @@
 import { AsisNarrativePanel } from "@/src/features/interactive-note/components/blueprint/asis-narrative-panel";
 import { ProblemPanel } from "@/src/features/interactive-note/components/blueprint/problem-panel";
 import { ServiceBlueprint } from "@/src/features/interactive-note/components/blueprint/service-blueprint";
+import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import {
@@ -13,6 +14,7 @@ import type { DiscoveryLoopPhase } from "@/src/features/interactive-note/schema/
 
 type DiscoveryLoopPhaseViewProps = {
   phase: DiscoveryLoopPhase;
+  slot: PhaseSlot;
 };
 
 function getCurrentActionIndex(completedIndexes: number[]): number {
@@ -39,7 +41,7 @@ function NextStepButton({
   );
 }
 
-export function DiscoveryLoopPhaseView({ phase }: DiscoveryLoopPhaseViewProps) {
+function DiscoveryPanelContent({ phase }: { phase: DiscoveryLoopPhase }) {
   const { state, content, zoomDeeper, completePlanningAction } = useNoteState();
   const { completedActionIndexes, zoomLevel } = state.progress.planning;
   const currentActionIndex = getCurrentActionIndex(completedActionIndexes);
@@ -47,9 +49,81 @@ export function DiscoveryLoopPhaseView({ phase }: DiscoveryLoopPhaseViewProps) {
     currentActionIndex === 2 && zoomLevel < 3 && completedActionIndexes.includes(1);
   const canCompleteDetail = currentActionIndex === 2 && zoomLevel >= 3;
 
+  return (
+    <div className="space-y-4">
+      {currentActionIndex === 0 && (
+        <AsisNarrativePanel
+          narrative={phase.asis.narrative}
+          nextLabel={phase.actions[0]?.nextLabel ?? ""}
+          onComplete={() => completePlanningAction(0)}
+        />
+      )}
+
+      {currentActionIndex === 1 && (
+        <div className="space-y-3">
+          <ServiceBlueprint blueprint={phase.blueprint} zoomLevel={1} mode="as_is" />
+          {phase.actions[1]?.nextLabel && (
+            <NextStepButton
+              label={phase.actions[1].nextLabel}
+              onClick={() => completePlanningAction(1)}
+            />
+          )}
+        </div>
+      )}
+
+      {currentActionIndex === 2 && (
+        <div className="space-y-3">
+          <p className="text-[13px] text-ink/60">
+            深掘り:{" "}
+            <span className="font-medium text-ink">
+              {content.engine.zoomLevels[zoomLevel - 1]}
+            </span>
+          </p>
+          <ServiceBlueprint
+            blueprint={phase.blueprint}
+            zoomLevel={zoomLevel}
+            mode="as_is"
+          />
+          {canZoomDeeper && (
+            <button
+              type="button"
+              onClick={zoomDeeper}
+              className="h-7 rounded-full bg-black/5 px-3 text-[11px] font-semibold text-primary hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+            >
+              もう一段細かく見る
+            </button>
+          )}
+          {canCompleteDetail && phase.actions[2]?.nextLabel && (
+            <NextStepButton
+              label={phase.actions[2].nextLabel}
+              onClick={() => completePlanningAction(2)}
+            />
+          )}
+        </div>
+      )}
+
+      {currentActionIndex === 3 && (
+        <div className="space-y-3">
+          <ServiceBlueprint blueprint={phase.blueprint} zoomLevel={3} mode="as_is" />
+          <ProblemPanel problem={phase.problem} phaseId={phase.id} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function DiscoveryLoopPhaseView({ phase, slot }: DiscoveryLoopPhaseViewProps) {
+  const { state, content } = useNoteState();
+  const { completedActionIndexes } = state.progress.planning;
+  const currentActionIndex = getCurrentActionIndex(completedActionIndexes);
+
   const summary = isProblemComplete(phase.problem, state.progress.planning.filledBlanks)
     ? renderProblemText(phase.problem, state.progress.planning.filledBlanks)
     : undefined;
+
+  if (slot === "panel") {
+    return <DiscoveryPanelContent phase={phase} />;
+  }
 
   return (
     <PhaseShell
@@ -98,75 +172,8 @@ export function DiscoveryLoopPhaseView({ phase }: DiscoveryLoopPhaseViewProps) {
                   >
                     {action.label}
                   </p>
-
                   {isCurrent && action.hint && (
                     <p className="mt-1 text-[13px] text-ink/60">{action.hint}</p>
-                  )}
-
-                  {isCurrent && index === 0 && action.nextLabel && (
-                    <div className="mt-3">
-                      <AsisNarrativePanel
-                        narrative={phase.asis.narrative}
-                        nextLabel={action.nextLabel}
-                        onComplete={() => completePlanningAction(0)}
-                      />
-                    </div>
-                  )}
-
-                  {isCurrent && index === 1 && action.nextLabel && (
-                    <div className="mt-3 space-y-3">
-                      <ServiceBlueprint
-                        blueprint={phase.blueprint}
-                        zoomLevel={1}
-                        mode="as_is"
-                      />
-                      <NextStepButton
-                        label={action.nextLabel}
-                        onClick={() => completePlanningAction(1)}
-                      />
-                    </div>
-                  )}
-
-                  {isCurrent && index === 2 && action.nextLabel && (
-                    <div className="mt-3 space-y-3">
-                      <p className="text-[13px] text-ink/60">
-                        深掘り:{" "}
-                        <span className="font-medium text-ink">
-                          {content.engine.zoomLevels[zoomLevel - 1]}
-                        </span>
-                      </p>
-                      <ServiceBlueprint
-                        blueprint={phase.blueprint}
-                        zoomLevel={zoomLevel}
-                        mode="as_is"
-                      />
-                      {canZoomDeeper && (
-                        <button
-                          type="button"
-                          onClick={zoomDeeper}
-                          className="h-7 rounded-full bg-black/5 px-3 text-[11px] font-semibold text-primary hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
-                        >
-                          もう一段細かく見る
-                        </button>
-                      )}
-                      {canCompleteDetail && (
-                        <NextStepButton
-                          label={action.nextLabel}
-                          onClick={() => completePlanningAction(2)}
-                        />
-                      )}
-                    </div>
-                  )}
-
-                  {isCurrent && index === 3 && (
-                    <div className="mt-3 space-y-3">
-                      <ServiceBlueprint
-                        blueprint={phase.blueprint}
-                        zoomLevel={3}
-                        mode="as_is"
-                      />
-                      <ProblemPanel problem={phase.problem} phaseId={phase.id} />
-                    </div>
                   )}
                 </div>
               </div>
