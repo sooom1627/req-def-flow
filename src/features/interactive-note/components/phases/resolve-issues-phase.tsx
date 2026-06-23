@@ -1,11 +1,12 @@
 "use client";
 
-import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
+import type { PhaseSlot } from "@/src/features/interactive-note/components/phase-view";
 import { PanelInfoCard } from "@/src/features/interactive-note/components/blueprint/panel-info-card";
 import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { WireframeSlot } from "@/src/features/interactive-note/components/wireframes/wireframe-slot";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
+import { useNoteNavigation } from "@/src/features/interactive-note/hooks/use-note-navigation";
 import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
 import { getWireframeKey } from "@/src/features/interactive-note/lib/wireframe-key";
 import type { ResolveIssuesPhase } from "@/src/features/interactive-note/schema/content-schema";
@@ -16,14 +17,15 @@ type ResolveIssuesPhaseViewProps = {
 };
 
 export function ResolveIssuesPhaseFooter({ phase }: { phase: ResolveIssuesPhase }) {
-  const { state, completePhase } = useNoteState();
+  const { state } = useNoteState();
+  const { handleCompletePhase } = useNoteNavigation();
   const isComplete = isPhaseComplete(phase, state.progress);
 
   return (
     <NextStepButton
       label="次のフェーズへ"
       disabled={!isComplete}
-      onClick={() => completePhase(phase.id)}
+      onClick={() => handleCompletePhase(phase.id)}
     />
   );
 }

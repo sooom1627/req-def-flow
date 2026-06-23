@@ -59,7 +59,10 @@ type NoteAction =
   | { type: "UPDATE_RULE"; ruleKey: string; value: string }
   | { type: "GO_BACK_PLANNING" }
   | { type: "GO_BACK_REQ_WRITE" }
-  | { type: "RESET_ALL" };
+  | { type: "RESET_ALL" }
+  | { type: "SYNC_ROUTE_INTRO" }
+  | { type: "SYNC_ROUTE_PHASE"; phaseId: string }
+  | { type: "SYNC_ROUTE_COMPLETE" };
 
 function createInitialProgress(): NoteProgressState {
   return {
@@ -400,6 +403,32 @@ function noteReducer(state: NoteState, action: NoteAction, content: Content): No
     case "RESET_ALL":
       return createInitialState(content);
 
+    case "SYNC_ROUTE_INTRO":
+      return {
+        ...state,
+        viewMode: "intro",
+      };
+
+    case "SYNC_ROUTE_PHASE": {
+      const status = state.phaseStatuses[action.phaseId];
+      if (status === "locked") return state;
+      return {
+        ...state,
+        viewMode: "lesson",
+        viewPhaseId: action.phaseId,
+      };
+    }
+
+    case "SYNC_ROUTE_COMPLETE": {
+      if (!isAllPhasesDone(content, state.phaseStatuses)) return state;
+      const lastPhaseId = content.phases[content.phases.length - 1]?.id ?? state.viewPhaseId;
+      return {
+        ...state,
+        viewMode: "complete",
+        viewPhaseId: lastPhaseId,
+      };
+    }
+
     default:
       return state;
   }
@@ -430,6 +459,7 @@ type NoteContextValue = {
   canGoBackPlanning: boolean;
   canGoBackReqWrite: boolean;
   resetAll: () => void;
+  syncFromRoute: (route: { view: "intro" } | { view: "phase"; phaseId: string } | { view: "complete" }) => void;
   getPhaseStatus: (phaseId: string) => PhaseStatus;
   getPreviousArtifact: (phaseId: string) => PreviousArtifact | null;
   isAllPhasesDone: boolean;
@@ -499,6 +529,20 @@ export function NoteStateProvider({
     [],
   );
   const resetAll = useCallback(() => dispatch({ type: "RESET_ALL" }), []);
+  const syncFromRoute = useCallback(
+    (route: { view: "intro" } | { view: "phase"; phaseId: string } | { view: "complete" }) => {
+      if (route.view === "intro") {
+        dispatch({ type: "SYNC_ROUTE_INTRO" });
+        return;
+      }
+      if (route.view === "phase") {
+        dispatch({ type: "SYNC_ROUTE_PHASE", phaseId: route.phaseId });
+        return;
+      }
+      dispatch({ type: "SYNC_ROUTE_COMPLETE" });
+    },
+    [],
+  );
   const goBackPlanning = useCallback(
     () => dispatch({ type: "GO_BACK_PLANNING" }),
     [],
@@ -587,6 +631,7 @@ export function NoteStateProvider({
       canGoBackPlanning: canGoBackPlanningValue,
       canGoBackReqWrite: canGoBackReqWriteValue,
       resetAll,
+      syncFromRoute,
       getPhaseStatus,
       getPreviousArtifact: getPreviousArtifactForPhase,
       isAllPhasesDone: allPhasesDone,
@@ -611,6 +656,7 @@ export function NoteStateProvider({
       canGoBackPlanningValue,
       canGoBackReqWriteValue,
       resetAll,
+      syncFromRoute,
       getPhaseStatus,
       getPreviousArtifactForPhase,
       allPhasesDone,

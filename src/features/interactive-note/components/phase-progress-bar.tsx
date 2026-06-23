@@ -1,9 +1,11 @@
 "use client";
 
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
+import { useNoteNavigation } from "@/src/features/interactive-note/hooks/use-note-navigation";
 
 export function PhaseProgressBar() {
-  const { content, viewPhaseId, getPhaseStatus, navigatePhase } = useNoteState();
+  const { content, viewPhaseId, getPhaseStatus } = useNoteState();
+  const { handleNavigatePhase } = useNoteNavigation();
 
   return (
     <nav
@@ -22,7 +24,7 @@ export function PhaseProgressBar() {
               type="button"
               disabled={!isClickable}
               title={phase.title}
-              onClick={() => navigatePhase(phase.id)}
+              onClick={() => handleNavigatePhase(phase.id)}
               className={`group flex min-w-0 flex-1 flex-col items-start gap-1 rounded-lg px-2 py-1.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 ${
                 isCurrent
                   ? "bg-white shadow-sm"

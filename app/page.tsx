@@ -1,5 +1,5 @@
-import { InteractiveNote } from "@/src/features/interactive-note/components/interactive-note";
+import { CaseSelectScreen } from "@/src/features/interactive-note/components/case-select-screen";
 
 export default function Home() {
-  return <InteractiveNote />;
+  return <CaseSelectScreen />;
 }

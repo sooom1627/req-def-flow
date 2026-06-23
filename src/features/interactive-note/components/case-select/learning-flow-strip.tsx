@@ -2,30 +2,35 @@ import { NOTE_LEARNING_FLOW } from "@/src/features/interactive-note/content/note
 
 export function LearningFlowStrip() {
   return (
-    <div className="fine-card overflow-hidden rounded-2xl">
-      <div className="border-b border-black/6 px-4 py-3 md:px-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/40">
-          学習の流れ
-        </p>
-        <p className="mt-0.5 text-[13px] text-ink/70">
-          企画からシステム要件まで、約15分で一気通貫
-        </p>
+    <div className="flex flex-col gap-2 rounded-lg bg-black/[0.02] p-4 text-[12px]">
+      <div className="flex items-center gap-2 text-ink/50">
+        <svg
+          viewBox="0 0 24 24"
+          className="size-3.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 6v6l4 2" />
+        </svg>
+        <span>所要時間: 約15分</span>
       </div>
-      <ol className="grid divide-y divide-black/6 md:grid-cols-5 md:divide-x md:divide-y-0">
-        {NOTE_LEARNING_FLOW.map((item) => (
-          <li key={item.step} className="px-4 py-3 md:px-3 md:py-4">
-            <span className="text-[10px] font-semibold tabular-nums text-primary/70">
-              STEP {item.step}
+      <div className="mt-2 flex flex-wrap gap-x-6 gap-y-3">
+        {NOTE_LEARNING_FLOW.map((item, index) => (
+          <div key={item.phase} className="flex items-center gap-2">
+            <span className="flex size-4 items-center justify-center rounded-sm bg-black/[0.06] text-[9px] font-medium text-ink/60">
+              {index + 1}
             </span>
-            <p className="mt-1 text-[13px] font-semibold tracking-[-0.01em] text-ink">
-              {item.phase}
-            </p>
-            <p className="mt-0.5 text-[11px] leading-relaxed text-ink/55">
-              {item.desc}
-            </p>
-          </li>
+            <div>
+              <span className="font-medium text-ink">{item.phase}</span>
+              <span className="ml-1.5 text-ink/40">{item.desc}</span>
+            </div>
+          </div>
         ))}
-      </ol>
+      </div>
     </div>
   );
 }

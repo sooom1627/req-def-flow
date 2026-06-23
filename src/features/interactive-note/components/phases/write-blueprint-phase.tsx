@@ -8,11 +8,12 @@ import { ServiceBlueprint } from "@/src/features/interactive-note/components/blu
 import { ToBeNarrativePanel } from "@/src/features/interactive-note/components/blueprint/to-be-narrative-panel";
 import { StumbleResolutionCard } from "@/src/features/interactive-note/components/blueprint/stumble-resolution-card";
 import { WriteActionPanel } from "@/src/features/interactive-note/components/blueprint/write-action-panel";
-import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
+import type { PhaseSlot } from "@/src/features/interactive-note/components/phase-view";
 import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
 import { PhaseFooterActions } from "@/src/features/interactive-note/components/phase-footer-actions";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
+import { useNoteNavigation } from "@/src/features/interactive-note/hooks/use-note-navigation";
 import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
 import {
   getResolvedStumbleLabel,
@@ -145,10 +146,10 @@ export function WriteBlueprintPhaseFooter({ phase }: { phase: WriteBlueprintPhas
     writeAction,
     reqWriteZoomDeeper,
     completeReqWriteStep,
-    completePhase,
     goBackReqWrite,
     canGoBackReqWrite,
   } = useNoteState();
+  const { handleCompletePhase } = useNoteNavigation();
   const { completedStepIndexes, zoomLevel, writtenActionIndexes } =
     state.progress.reqWrite;
   const currentStepIndex = getCurrentStepIndex(completedStepIndexes);
@@ -236,7 +237,7 @@ export function WriteBlueprintPhaseFooter({ phase }: { phase: WriteBlueprintPhas
       <NextStepButton
         label="次のフェーズへ"
         disabled={!isComplete}
-        onClick={() => completePhase(phase.id)}
+        onClick={() => handleCompletePhase(phase.id)}
       />,
     );
   }

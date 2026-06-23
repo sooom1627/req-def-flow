@@ -3,12 +3,10 @@
 import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
 import { NoteScreenHeader } from "@/src/features/interactive-note/components/note-screen-header";
 import { ProductPreamble } from "@/src/features/interactive-note/components/product-preamble";
-import { useCaseSelection } from "@/src/features/interactive-note/context/case-selection-context";
-import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
+import { useNoteNavigation } from "@/src/features/interactive-note/hooks/use-note-navigation";
 
 export function IntroScreen() {
-  const { startLesson } = useNoteState();
-  const { clearCase } = useCaseSelection();
+  const { handleStartLesson, goHome } = useNoteNavigation();
 
   return (
     <div className="flex h-full flex-col overflow-hidden bg-canvas">
@@ -20,11 +18,11 @@ export function IntroScreen() {
           <div className="space-y-5">
             <ProductPreamble />
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <NextStepButton label="はじめる" onClick={startLesson} />
+              <NextStepButton label="はじめる" onClick={handleStartLesson} />
               <NextStepButton
                 label="コース選択に戻る"
                 variant="secondary"
-                onClick={clearCase}
+                onClick={goHome}
               />
             </div>
           </div>

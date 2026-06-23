@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
-import { useCaseSelection } from "@/src/features/interactive-note/context/case-selection-context";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
+import { useNoteNavigation } from "@/src/features/interactive-note/hooks/use-note-navigation";
 import { ReferenceScreenSlot } from "@/src/features/interactive-note/components/wireframes/wireframe-slot";
 import { getMockSlots } from "@/src/features/interactive-note/lib/mock-slots";
 import { buildRequirementsDocument } from "@/src/features/interactive-note/lib/requirements-document";
@@ -43,7 +43,7 @@ function LabeledPanel({
 
 export function CompletionSummary() {
   const { content, state } = useNoteState();
-  const { clearCase } = useCaseSelection();
+  const { goHome } = useNoteNavigation();
   const sectionRef = useRef<HTMLElement>(null);
   const hasScrolledRef = useRef(false);
 
@@ -271,7 +271,7 @@ export function CompletionSummary() {
           <NextStepButton
             label="コース選択画面に戻る"
             variant="secondary"
-            onClick={clearCase}
+            onClick={goHome}
           />
         </div>
       </div>

@@ -1,10 +1,11 @@
 "use client";
 
-import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
+import type { PhaseSlot } from "@/src/features/interactive-note/components/phase-view";
 import { PanelInfoCard } from "@/src/features/interactive-note/components/blueprint/panel-info-card";
 import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
+import { useNoteNavigation } from "@/src/features/interactive-note/hooks/use-note-navigation";
 import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
 import { resolveTraceItems } from "@/src/features/interactive-note/lib/trace-items";
 import type { RulesPhase } from "@/src/features/interactive-note/schema/content-schema";
@@ -62,14 +63,15 @@ function RuleGroup({
 }
 
 export function RulesPhaseFooter({ phase }: { phase: RulesPhase }) {
-  const { state, completePhase } = useNoteState();
+  const { state } = useNoteState();
+  const { handleCompletePhase } = useNoteNavigation();
   const isComplete = isPhaseComplete(phase, state.progress);
 
   return (
     <NextStepButton
       label="完了"
       disabled={!isComplete}
-      onClick={() => completePhase(phase.id)}
+      onClick={() => handleCompletePhase(phase.id)}
     />
   );
 }

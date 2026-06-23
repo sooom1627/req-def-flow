@@ -2,14 +2,14 @@
 
 import { useCallback, useRef } from "react";
 import { ConfirmActionDialog } from "@/src/features/interactive-note/components/confirm-action-dialog";
-import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
+import { useNoteNavigation } from "@/src/features/interactive-note/hooks/use-note-navigation";
 
 type ResetButtonProps = {
   label?: string;
 };
 
 export function ResetButton({ label = "最初から" }: ResetButtonProps) {
-  const { resetAll } = useNoteState();
+  const { handleResetAll } = useNoteNavigation();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const openDialog = useCallback(() => {
@@ -17,8 +17,8 @@ export function ResetButton({ label = "最初から" }: ResetButtonProps) {
   }, []);
 
   const handleConfirm = useCallback(() => {
-    resetAll();
-  }, [resetAll]);
+    handleResetAll();
+  }, [handleResetAll]);
 
   return (
     <>

@@ -2,11 +2,8 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { ConfirmActionDialog } from "@/src/features/interactive-note/components/confirm-action-dialog";
-import { useCaseSelection } from "@/src/features/interactive-note/context/case-selection-context";
-import {
-  useNoteState,
-  type ViewMode,
-} from "@/src/features/interactive-note/context/note-state-context";
+import type { ViewMode } from "@/src/features/interactive-note/context/note-state-context";
+import { useNoteNavigation } from "@/src/features/interactive-note/hooks/use-note-navigation";
 
 type NoteNavPanelProps = {
   open: boolean;
@@ -19,8 +16,7 @@ function needsLeaveConfirm(viewMode: ViewMode): boolean {
 }
 
 export function NoteNavPanel({ open, onClose, viewMode }: NoteNavPanelProps) {
-  const { clearCase } = useCaseSelection();
-  const { resetAll } = useNoteState();
+  const { goHome, handleResetAll } = useNoteNavigation();
   const leaveDialogRef = useRef<HTMLDialogElement>(null);
   const resetDialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -49,12 +45,12 @@ export function NoteNavPanel({ open, onClose, viewMode }: NoteNavPanelProps) {
       leaveDialogRef.current?.showModal();
       return;
     }
-    clearCase();
-  }, [clearCase, onClose, viewMode]);
+    goHome();
+  }, [goHome, onClose, viewMode]);
 
   const handleConfirmLeave = useCallback(() => {
-    clearCase();
-  }, [clearCase]);
+    goHome();
+  }, [goHome]);
 
   const handleReset = useCallback(() => {
     onClose();
@@ -62,8 +58,8 @@ export function NoteNavPanel({ open, onClose, viewMode }: NoteNavPanelProps) {
   }, [onClose]);
 
   const handleConfirmReset = useCallback(() => {
-    resetAll();
-  }, [resetAll]);
+    handleResetAll();
+  }, [handleResetAll]);
 
   const showReset = viewMode === "lesson" || viewMode === "complete";
 

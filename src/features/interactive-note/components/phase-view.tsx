@@ -1,9 +1,7 @@
 "use client";
 
-import { CompletionSummary } from "@/src/features/interactive-note/components/completion-summary";
-import { IntroScreen } from "@/src/features/interactive-note/components/intro-screen";
-import { NoteScreenHeader } from "@/src/features/interactive-note/components/note-screen-header";
 import { LessonLayout } from "@/src/features/interactive-note/components/lesson-layout";
+import { NoteScreenHeader } from "@/src/features/interactive-note/components/note-screen-header";
 import { DiscoveryLoopPhaseView } from "@/src/features/interactive-note/components/phases/discovery-loop-phase";
 import { MockupPhaseView } from "@/src/features/interactive-note/components/phases/mockup-phase";
 import { ResolveIssuesPhaseView } from "@/src/features/interactive-note/components/phases/resolve-issues-phase";
@@ -15,7 +13,7 @@ import type { Content } from "@/src/features/interactive-note/schema/content-sch
 
 export type PhaseSlot = "text" | "panel";
 
-function renderPhase(phase: Content["phases"][number], slot: PhaseSlot) {
+export function renderPhase(phase: Content["phases"][number], slot: PhaseSlot) {
   switch (phase.kind) {
     case "discovery_loop":
       return <DiscoveryLoopPhaseView key={`${phase.id}-${slot}`} phase={phase} slot={slot} />;
@@ -34,27 +32,17 @@ function renderPhase(phase: Content["phases"][number], slot: PhaseSlot) {
   }
 }
 
-export function InteractiveNote() {
-  const { content, viewMode, viewPhaseId } = useNoteState();
+type PhasePageViewProps = {
+  phaseId: string;
+};
 
-  if (viewMode === "intro") {
-    return <IntroScreen />;
+export function PhasePageView({ phaseId }: PhasePageViewProps) {
+  const { content } = useNoteState();
+  const phase = content.phases.find((item) => item.id === phaseId);
+
+  if (!phase) {
+    return null;
   }
-
-  if (viewMode === "complete") {
-    return (
-      <LessonLayout header={<NoteScreenHeader />}>
-        <div className="w-full overflow-y-auto px-6 py-8 md:px-8">
-          <div className="mx-auto max-w-[720px]">
-            <CompletionSummary />
-          </div>
-        </div>
-      </LessonLayout>
-    );
-  }
-
-  const phase = content.phases.find((p) => p.id === viewPhaseId);
-  if (!phase) return null;
 
   return (
     <LessonLayout header={<NoteScreenHeader />}>
