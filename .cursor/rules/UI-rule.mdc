@@ -1,0 +1,58 @@
+---
+description: macOS App Store 風 UI のタイポ・レイアウト・トーンを維持する
+globs: app/**/*.{tsx,css},src/features/**/*.tsx,src/shared/components/**/*.tsx
+alwaysApply: false
+---
+
+# App Store UI（rec-design-gallery）
+
+macOS App Store を参考にした **コンパクトで洗練された** UI を守る。派手な見出し・太いボーダー・大きい余白は避ける。
+
+## 参照実装
+
+- シェル: `src/shared/components/layout/app-sidebar.tsx`
+- リスト行: `src/features/gallery/components/service-list-row.tsx`
+- セクション: `src/features/gallery/components/axis-section.tsx`
+- ページ: `app/page.tsx`, `app/axis/[axisId]/page.tsx`
+- トークン: `app/globals.css`（`text-ink`, `text-primary`, `backdrop-frosted` 等）
+
+## タイポグラフィ（ページ UI）
+
+| 用途 | サイズ | 例 |
+|------|--------|-----|
+| ページタイトル | 21px semibold | `text-[21px] font-semibold tracking-[-0.02em]` |
+| セクション見出し | 15px semibold | `text-[15px] font-semibold tracking-[-0.01em]` |
+| サイドバー / 検索 / 行タイトル | 13px | `text-[13px]` |
+| サブタイトル / フッター | 11–12px | `text-[11px]` / `text-[12px]` |
+| アクションリンク | 13px primary | `text-[13px] text-primary` |
+| ピルボタン | 11px semibold | `text-[11px] font-semibold` |
+
+```tsx
+// ❌ ページ UI に display / lead スケールを使わない
+<h1 className="text-display-md">見つける</h1>
+<h2 className="text-lead-airy font-semibold">SNS</h2>
+
+// ✅ 上表のコンパクトサイズを使う
+<h1 className="text-[21px] font-semibold tracking-[-0.02em] text-ink">見つける</h1>
+```
+
+## レイアウト
+
+- **シェル**: 左サイドバー `w-[220px]` + `backdrop-frosted`、右メイン `bg-canvas`
+- **コンテンツ幅**: `mx-auto max-w-[720px] px-6 py-5`
+- **ページヘッダー**: 中央揃えタイトルのみ。説明文・下線ボーダーは付けない
+- **リスト**: `ServiceListRow` を再利用。アイコン `size-12`、行 `py-2.5`、`divide-y divide-black/6`
+- **サイドバー項目**: 「パターン」（5型）→「行動変容」（7変容）→「見つける」（7カテゴリ）の順でアコーディオン。アイコン `size-4 stroke-[1.75]`
+
+## 色・インタラクション
+
+- 区切り・ホバー: `black/6`, `black/4`, `black/3`（`border-hairline` より優先）
+- アクセント: `text-primary`（Action Blue）。リンクは underline ホバーのみ
+- フォーカス: `focus-visible:ring-1 focus-visible:ring-primary-focus/40`
+- ピル CTA: `h-7 min-w-[52px] rounded-full bg-black/5`
+
+## 避けること
+
+- `text-display-*`, `text-lead*` をギャラリー画面の見出しに使う
+- 太い `border-b border-hairline` ヘッダー、大きい `shadow-md`、64px 超のアイコン
+- カード型グリッドをリスト画面に混在させる（`AxisCard` は別用途）
