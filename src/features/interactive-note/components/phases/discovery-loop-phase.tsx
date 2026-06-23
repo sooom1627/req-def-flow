@@ -59,7 +59,7 @@ function DiscoveryPanelContent({ phase }: { phase: DiscoveryLoopPhase }) {
       {currentActionIndex === 3 && (
         <div className="space-y-3">
           <ServiceBlueprint blueprint={phase.blueprint} zoomLevel={3} mode="as_is" />
-          <ProblemPanel problem={phase.problem} />
+          <ProblemPanel problem={phase.problem} stumbles={phase.blueprint.stumbles} />
         </div>
       )}
     </div>
