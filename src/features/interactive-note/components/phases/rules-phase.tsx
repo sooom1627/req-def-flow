@@ -3,6 +3,7 @@
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
+import { resolveTraceItems } from "@/src/features/interactive-note/lib/trace-items";
 import type { RulesPhase } from "@/src/features/interactive-note/schema/content-schema";
 
 type RulesPhaseViewProps = {
@@ -12,19 +13,9 @@ type RulesPhaseViewProps = {
 export function RulesPhaseView({ phase }: RulesPhaseViewProps) {
   const { state, content, updateRule, completePhase } = useNoteState();
   const { values } = state.progress.rules;
-  const { decisions } = state.progress.reqDecide;
   const isComplete = isPhaseComplete(phase, state.progress);
 
-  const traceItems = phase.trace.map((item) => {
-    if (item.from === "case.kpi") return content.case.kpi;
-    if (item.from === "decisions") {
-      return Object.entries(decisions)
-        .map(([id, val]) => `${id}:${val}`)
-        .join(", ") || "—";
-    }
-    if (item.from === "rules.max") return values.max ?? phase.rules[0]?.default;
-    return item.value ?? "—";
-  });
+  const traceItems = resolveTraceItems(phase, content, state.progress);
 
   return (
     <PhaseShell

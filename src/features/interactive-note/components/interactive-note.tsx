@@ -1,5 +1,6 @@
 "use client";
 
+import { CompletionSummary } from "@/src/features/interactive-note/components/completion-summary";
 import { ProductPreamble } from "@/src/features/interactive-note/components/product-preamble";
 import { IntroBanner } from "@/src/features/interactive-note/components/intro-banner";
 import { DiscoveryLoopPhaseView } from "@/src/features/interactive-note/components/phases/discovery-loop-phase";
@@ -12,7 +13,7 @@ import { useNoteState } from "@/src/features/interactive-note/context/note-state
 import { PageContainer } from "@/src/shared/components/layout/page-container";
 
 function PhaseRouter() {
-  const { content } = useNoteState();
+  const { content, isAllPhasesDone } = useNoteState();
 
   return (
     <div className="space-y-4">
@@ -34,6 +35,7 @@ function PhaseRouter() {
           }
         }
       })}
+      {isAllPhasesDone && <CompletionSummary />}
     </div>
   );
 }

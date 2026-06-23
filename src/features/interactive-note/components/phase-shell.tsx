@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { PreviousArtifactBox } from "@/src/features/interactive-note/components/previous-artifact-box";
 import {
   useNoteState,
   type PhaseStatus,
@@ -28,11 +29,18 @@ export function PhaseShell({
   summary,
   children,
 }: PhaseShellProps) {
-  const { getPhaseStatus, isPhaseExpanded, expandPhase, collapsePhase } =
-    useNoteState();
+  const {
+    getPhaseStatus,
+    isPhaseExpanded,
+    expandPhase,
+    collapsePhase,
+    getPreviousArtifact,
+  } = useNoteState();
   const status = getPhaseStatus(phaseId);
   const isExpanded = isPhaseExpanded(phaseId);
   const statusLabel = getStatusLabel(status);
+  const previousArtifact =
+    status !== "locked" ? getPreviousArtifact(phaseId) : null;
 
   if (status === "done" && !isExpanded) {
     return (
@@ -91,7 +99,10 @@ export function PhaseShell({
       </header>
 
       <div className={status === "locked" ? "pointer-events-none select-none blur-sm" : ""}>
-        <div className="px-4 py-4">{children}</div>
+        <div className="px-4 py-4">
+          {previousArtifact && <PreviousArtifactBox artifact={previousArtifact} />}
+          {children}
+        </div>
       </div>
 
       {status === "locked" && statusLabel && (

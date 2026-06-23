@@ -17,7 +17,8 @@ const stumbleSchema = z.object({
 const planningActionSchema = z.object({
   id: z.string(),
   label: z.string(),
-  completeLabel: z.string().nullable(),
+  hint: z.string().optional(),
+  nextLabel: z.string().nullable(),
 });
 
 const problemSchema = z.object({
@@ -25,6 +26,27 @@ const problemSchema = z.object({
   template: z.string(),
   blanks: z.array(z.string()),
   completeWhen: z.array(z.string()),
+});
+
+const blueprintBaseSchema = z.object({
+  coarseColumnIds: z.array(z.string()),
+  detailColumnIds: z.array(z.string()),
+  columns: z.array(blueprintColumnSchema),
+});
+
+const asIsBlueprintSchema = blueprintBaseSchema.extend({
+  stumbles: z.array(stumbleSchema),
+});
+
+const flagSchema = z.object({
+  id: z.string(),
+  q: z.string(),
+});
+
+const writeActionSchema = z.object({
+  columnId: z.string(),
+  act: z.string(),
+  flag: flagSchema.nullable(),
 });
 
 const discoveryLoopPhaseSchema = z.object({
@@ -38,18 +60,8 @@ const discoveryLoopPhaseSchema = z.object({
     narrative: z.string(),
   }),
   actions: z.array(planningActionSchema),
-  blueprint: z.object({
-    coarseColumnIds: z.array(z.string()),
-    detailColumnIds: z.array(z.string()),
-    columns: z.array(blueprintColumnSchema),
-    stumbles: z.array(stumbleSchema),
-  }),
+  blueprint: asIsBlueprintSchema,
   problem: problemSchema,
-});
-
-const flagSchema = z.object({
-  id: z.string(),
-  q: z.string(),
 });
 
 const writeBlueprintPhaseSchema = z.object({
@@ -60,12 +72,12 @@ const writeBlueprintPhaseSchema = z.object({
   mode: z.string(),
   output: z.string(),
   rule: z.string(),
-  actions: z.array(
-    z.object({
-      act: z.string(),
-      flag: flagSchema.nullable(),
-    }),
-  ),
+  toBe: z.object({
+    narrative: z.string(),
+  }),
+  steps: z.array(planningActionSchema),
+  blueprint: blueprintBaseSchema,
+  writeActions: z.array(writeActionSchema),
   completeWhen: z.literal("all_written"),
 });
 
@@ -192,6 +204,11 @@ export const contentSchema = z.object({
     motion: z.object({
       respectReducedMotion: z.boolean(),
     }),
+    labels: z.object({
+      addStumble: z.string(),
+      addedStumble: z.string(),
+      confirmWriteAction: z.string(),
+    }),
   }),
 });
 
@@ -204,6 +221,10 @@ export type MockupPhase = z.infer<typeof mockupPhaseSchema>;
 export type RulesPhase = z.infer<typeof rulesPhaseSchema>;
 export type Stumble = z.infer<typeof stumbleSchema>;
 export type BlueprintColumn = z.infer<typeof blueprintColumnSchema>;
+export type BlueprintBase = z.infer<typeof blueprintBaseSchema>;
+export type AsIsBlueprint = z.infer<typeof asIsBlueprintSchema>;
 export type PlanningAction = z.infer<typeof planningActionSchema>;
 export type Problem = z.infer<typeof problemSchema>;
+export type WriteAction = z.infer<typeof writeActionSchema>;
+export type Flag = z.infer<typeof flagSchema>;
 export type PhaseKind = Phase["kind"];

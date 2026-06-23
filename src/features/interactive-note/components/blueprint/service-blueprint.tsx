@@ -1,37 +1,48 @@
 "use client";
 
 import type {
+  AsIsBlueprint,
+  BlueprintBase,
   BlueprintColumn,
-  DiscoveryLoopPhase,
+  Flag,
   Stumble,
 } from "@/src/features/interactive-note/schema/content-schema";
+import { FlagMarker } from "@/src/features/interactive-note/components/blueprint/flag-marker";
 import { StumbleMarker } from "@/src/features/interactive-note/components/blueprint/stumble-marker";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import { useReducedMotion } from "@/src/features/interactive-note/hooks/use-reduced-motion";
 
 type ServiceBlueprintProps = {
-  phase: DiscoveryLoopPhase;
-  zoomLevel?: 1 | 2 | 3;
+  blueprint: BlueprintBase | AsIsBlueprint;
+  zoomLevel: 1 | 2 | 3;
+  mode?: "as_is" | "to_be";
+  writtenColumnIds?: string[];
+  activeColumnId?: string | null;
+  flagsByColumnId?: Record<string, Flag>;
 };
 
 function getColumnIdsForZoom(
-  phase: DiscoveryLoopPhase,
+  blueprint: BlueprintBase,
   zoomLevel: 1 | 2 | 3,
 ): string[] {
-  const { blueprint } = phase;
   if (zoomLevel === 1) return blueprint.coarseColumnIds;
   return blueprint.detailColumnIds;
 }
 
 function getColumnsForZoom(
-  phase: DiscoveryLoopPhase,
+  blueprint: BlueprintBase,
   zoomLevel: 1 | 2 | 3,
 ): BlueprintColumn[] {
-  const ids = getColumnIdsForZoom(phase, zoomLevel);
-  const columnMap = new Map(phase.blueprint.columns.map((c) => [c.id, c]));
+  const ids = getColumnIdsForZoom(blueprint, zoomLevel);
+  const columnMap = new Map(blueprint.columns.map((c) => [c.id, c]));
   return ids
     .map((id) => columnMap.get(id))
     .filter((c): c is BlueprintColumn => c !== undefined);
+}
+
+function getStumbles(blueprint: BlueprintBase | AsIsBlueprint): Stumble[] {
+  if ("stumbles" in blueprint) return blueprint.stumbles;
+  return [];
 }
 
 function getVisibleStumbles(
@@ -70,6 +81,10 @@ type BlueprintColumnCellProps = {
   columnStumbles: Stumble[];
   showBackstage: boolean;
   showStumbles: boolean;
+  mode: "as_is" | "to_be";
+  isWritten?: boolean;
+  isActive?: boolean;
+  flag?: Flag;
 };
 
 function BlueprintColumnCell({
@@ -78,33 +93,52 @@ function BlueprintColumnCell({
   columnStumbles,
   showBackstage,
   showStumbles,
+  mode,
+  isWritten = false,
+  isActive = false,
+  flag,
 }: BlueprintColumnCellProps) {
   const actionStumbles = columnStumbles.filter((s) => s.layer === "action");
   const backstageStumbles = columnStumbles.filter((s) => s.layer === "backstage");
 
+  const actionCellClass =
+    mode === "to_be" && isActive
+      ? "rounded-lg border border-primary/30 bg-primary/5 px-2.5 py-2.5 text-center text-[12px] leading-snug text-ink ring-1 ring-primary/20"
+      : mode === "to_be" && isWritten
+        ? "rounded-lg border border-black/10 bg-white px-2.5 py-2.5 text-center text-[12px] leading-snug text-ink/50"
+        : "rounded-lg border border-black/10 bg-white px-2.5 py-2.5 text-center text-[12px] leading-snug text-ink";
+
   return (
     <div className="flex w-[128px] shrink-0 flex-col items-stretch">
       <div className="mb-1.5 flex justify-center">
-        <span className="inline-flex size-5 items-center justify-center rounded-full bg-black/5 text-[10px] font-semibold text-ink/50">
-          {index + 1}
+        <span
+          className={`inline-flex size-5 items-center justify-center rounded-full text-[10px] font-semibold ${
+            mode === "to_be" && isWritten
+              ? "bg-primary/10 text-primary"
+              : "bg-black/5 text-ink/50"
+          }`}
+        >
+          {mode === "to_be" && isWritten ? "✓" : index + 1}
         </span>
       </div>
 
-      <div className="rounded-lg border border-black/10 bg-white px-2.5 py-2.5 text-center text-[12px] leading-snug text-ink">
-        {column.action}
-      </div>
+      <div className={actionCellClass}>{column.action}</div>
 
-      {showStumbles &&
+      {mode === "as_is" &&
+        showStumbles &&
         actionStumbles.map((stumble) => (
           <StumbleMarker key={stumble.id} stumble={stumble} visible />
         ))}
+
+      {mode === "to_be" && flag && <FlagMarker flag={flag} />}
 
       {showBackstage && (
         <div className="mt-3">
           <div className="rounded-lg border border-dashed border-black/15 bg-paper/50 px-2.5 py-2.5 text-center text-[12px] leading-snug text-ink/70">
             {column.backstage}
           </div>
-          {showStumbles &&
+          {mode === "as_is" &&
+            showStumbles &&
             backstageStumbles.map((stumble) => (
               <StumbleMarker key={stumble.id} stumble={stumble} visible />
             ))}
@@ -114,14 +148,20 @@ function BlueprintColumnCell({
   );
 }
 
-export function ServiceBlueprint({ phase, zoomLevel: zoomOverride }: ServiceBlueprintProps) {
-  const { state, content } = useNoteState();
-  const zoomLevel = zoomOverride ?? state.progress.planning.zoomLevel;
-  const { blueprint } = phase;
-  const columns = getColumnsForZoom(phase, zoomLevel);
-  const visibleStumbles = getVisibleStumbles(blueprint.stumbles, zoomLevel);
+export function ServiceBlueprint({
+  blueprint,
+  zoomLevel,
+  mode = "as_is",
+  writtenColumnIds = [],
+  activeColumnId = null,
+  flagsByColumnId = {},
+}: ServiceBlueprintProps) {
+  const { content } = useNoteState();
+  const columns = getColumnsForZoom(blueprint, zoomLevel);
+  const stumbles = getStumbles(blueprint);
+  const visibleStumbles = getVisibleStumbles(stumbles, zoomLevel);
   const showBackstage = zoomLevel >= 3;
-  const showStumbles = zoomLevel >= 2;
+  const showStumbles = mode === "as_is" && zoomLevel >= 2;
   const reducedMotion = useReducedMotion(content.ui.motion.respectReducedMotion);
   const transitionClass = reducedMotion ? "" : "transition-all duration-300";
 
@@ -138,6 +178,8 @@ export function ServiceBlueprint({ phase, zoomLevel: zoomOverride }: ServiceBlue
           <div className="flex items-start gap-1">
             {columns.map((column, index) => {
               const columnStumbles = getStumblesForColumn(visibleStumbles, column.id);
+              const isWritten = writtenColumnIds.includes(column.id);
+              const isActive = activeColumnId === column.id;
 
               return (
                 <div key={column.id} className="flex items-start gap-1">
@@ -148,6 +190,10 @@ export function ServiceBlueprint({ phase, zoomLevel: zoomOverride }: ServiceBlue
                     columnStumbles={columnStumbles}
                     showBackstage={false}
                     showStumbles={showStumbles}
+                    mode={mode}
+                    isWritten={isWritten}
+                    isActive={isActive}
+                    flag={flagsByColumnId[column.id]}
                   />
                 </div>
               );

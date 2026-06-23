@@ -10,15 +10,21 @@ import {
 } from "react";
 import { loadContent } from "@/src/features/interactive-note/lib/load-content";
 import {
+  isAllPhasesDone,
   isPhaseComplete,
   type NoteProgressState,
+  type PhaseStatus,
 } from "@/src/features/interactive-note/lib/phase-completion";
+import {
+  getPreviousArtifact,
+  type PreviousArtifact,
+} from "@/src/features/interactive-note/lib/previous-artifacts";
 import type {
   Content,
   Stumble,
 } from "@/src/features/interactive-note/schema/content-schema";
 
-export type PhaseStatus = "locked" | "active" | "done";
+export type { PhaseStatus };
 
 type NoteState = {
   phaseStatuses: Record<string, PhaseStatus>;
@@ -36,6 +42,8 @@ type NoteAction =
   | { type: "COLLAPSE_PHASE"; phaseId: string }
   | { type: "SET_ACTIVE_PHASE"; phaseId: string }
   | { type: "WRITE_ACTION"; actionIndex: number; flag: { id: string; q: string } | null }
+  | { type: "COMPLETE_REQ_WRITE_STEP"; stepIndex: number }
+  | { type: "REQ_WRITE_ZOOM_DEEPER" }
   | { type: "DECIDE_ISSUE"; issueId: string; optionKey: string }
   | { type: "UPDATE_RULE"; ruleKey: string; value: string }
   | { type: "RESET_ALL" };
@@ -58,6 +66,8 @@ function createInitialProgress(content: Content): NoteProgressState {
       filledBlanks: {},
     },
     reqWrite: {
+      completedStepIndexes: [],
+      zoomLevel: 1,
       writtenActionIndexes: [],
       flags: [],
     },
@@ -210,6 +220,61 @@ function noteReducer(state: NoteState, action: NoteAction, content: Content): No
       return { ...state, activePhaseId: action.phaseId };
     }
 
+    case "REQ_WRITE_ZOOM_DEEPER": {
+      const { completedStepIndexes, zoomLevel: current } = state.progress.reqWrite;
+      const isDetailActive =
+        completedStepIndexes.includes(1) && !completedStepIndexes.includes(2);
+      if (!isDetailActive || current >= 3) return state;
+      return {
+        ...state,
+        progress: {
+          ...state.progress,
+          reqWrite: {
+            ...state.progress.reqWrite,
+            zoomLevel: (current + 1) as 1 | 2 | 3,
+          },
+        },
+      };
+    }
+
+    case "COMPLETE_REQ_WRITE_STEP": {
+      const writePhase = content.phases.find((p) => p.kind === "write_blueprint");
+      if (!writePhase || writePhase.kind !== "write_blueprint") return state;
+
+      const { stepIndex } = action;
+      const { completedStepIndexes, zoomLevel, writtenActionIndexes } =
+        state.progress.reqWrite;
+      if (completedStepIndexes.includes(stepIndex)) return state;
+
+      if (stepIndex === 2) {
+        if (zoomLevel < 3) return state;
+        if (writtenActionIndexes.length !== writePhase.writeActions.length) {
+          return state;
+        }
+      }
+
+      const nextCompleted = [...completedStepIndexes, stepIndex];
+      let nextZoomLevel = zoomLevel;
+
+      if (stepIndex === 0) {
+        nextZoomLevel = 1;
+      } else if (stepIndex === 1) {
+        nextZoomLevel = 2;
+      }
+
+      return {
+        ...state,
+        progress: {
+          ...state.progress,
+          reqWrite: {
+            ...state.progress.reqWrite,
+            completedStepIndexes: nextCompleted,
+            zoomLevel: nextZoomLevel,
+          },
+        },
+      };
+    }
+
     case "WRITE_ACTION": {
       if (state.progress.reqWrite.writtenActionIndexes.includes(action.actionIndex)) {
         return state;
@@ -224,6 +289,7 @@ function noteReducer(state: NoteState, action: NoteAction, content: Content): No
         progress: {
           ...state.progress,
           reqWrite: {
+            ...state.progress.reqWrite,
             writtenActionIndexes: [
               ...state.progress.reqWrite.writtenActionIndexes,
               action.actionIndex,
@@ -284,11 +350,15 @@ type NoteContextValue = {
     actionIndex: number,
     flag: { id: string; q: string } | null,
   ) => void;
+  completeReqWriteStep: (stepIndex: number) => void;
+  reqWriteZoomDeeper: () => void;
   decideIssue: (issueId: string, optionKey: string) => void;
   updateRule: (ruleKey: string, value: string) => void;
   resetAll: () => void;
   getPhaseStatus: (phaseId: string) => PhaseStatus;
   isPhaseExpanded: (phaseId: string) => boolean;
+  getPreviousArtifact: (phaseId: string) => PreviousArtifact | null;
+  isAllPhasesDone: boolean;
 };
 
 const NoteContext = createContext<NoteContextValue | null>(null);
@@ -332,6 +402,15 @@ export function NoteStateProvider({ children }: { children: ReactNode }) {
       dispatch({ type: "WRITE_ACTION", actionIndex, flag }),
     [],
   );
+  const completeReqWriteStep = useCallback(
+    (stepIndex: number) =>
+      dispatch({ type: "COMPLETE_REQ_WRITE_STEP", stepIndex }),
+    [],
+  );
+  const reqWriteZoomDeeper = useCallback(
+    () => dispatch({ type: "REQ_WRITE_ZOOM_DEEPER" }),
+    [],
+  );
   const decideIssue = useCallback(
     (issueId: string, optionKey: string) =>
       dispatch({ type: "DECIDE_ISSUE", issueId, optionKey }),
@@ -354,6 +433,16 @@ export function NoteStateProvider({ children }: { children: ReactNode }) {
     [state.expandedPhaseIds],
   );
 
+  const getPreviousArtifactForPhase = useCallback(
+    (phaseId: string) => getPreviousArtifact(content, phaseId, state.progress),
+    [content, state.progress],
+  );
+
+  const allPhasesDone = useMemo(
+    () => isAllPhasesDone(content, state.phaseStatuses),
+    [content, state.phaseStatuses],
+  );
+
   const value = useMemo(
     () => ({
       content,
@@ -366,11 +455,15 @@ export function NoteStateProvider({ children }: { children: ReactNode }) {
       collapsePhase,
       setActivePhase,
       writeAction,
+      completeReqWriteStep,
+      reqWriteZoomDeeper,
       decideIssue,
       updateRule,
       resetAll,
       getPhaseStatus,
       isPhaseExpanded,
+      getPreviousArtifact: getPreviousArtifactForPhase,
+      isAllPhasesDone: allPhasesDone,
     }),
     [
       content,
@@ -383,11 +476,15 @@ export function NoteStateProvider({ children }: { children: ReactNode }) {
       collapsePhase,
       setActivePhase,
       writeAction,
+      completeReqWriteStep,
+      reqWriteZoomDeeper,
       decideIssue,
       updateRule,
       resetAll,
       getPhaseStatus,
       isPhaseExpanded,
+      getPreviousArtifactForPhase,
+      allPhasesDone,
     ],
   );
 

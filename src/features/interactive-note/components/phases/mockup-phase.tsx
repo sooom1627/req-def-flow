@@ -1,5 +1,6 @@
 "use client";
 
+import { MockPreview } from "@/src/features/interactive-note/components/mock-preview";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
 import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
@@ -26,18 +27,7 @@ export function MockupPhaseView({ phase }: MockupPhaseViewProps) {
     >
       <div className="space-y-4">
         <div className="flex flex-wrap gap-4">
-          <div className="mx-auto w-[200px] rounded-2xl border border-black/10 bg-white p-3 shadow-sm">
-            <div className="mb-2 h-1.5 w-12 rounded-full bg-black/10 mx-auto" />
-            <div className="space-y-2">
-              <div className="h-3 w-full rounded bg-paper" />
-              <div className="h-16 rounded bg-paper/80 flex items-center justify-center text-[10px] text-ink/40">
-                list: {listDecision}
-              </div>
-              <div className="h-8 rounded bg-paper/80 flex items-center justify-center text-[10px] text-ink/40">
-                prog: {progDecision}
-              </div>
-            </div>
-          </div>
+          <MockPreview listDecision={listDecision} progDecision={progDecision} />
           <div className="flex flex-1 min-w-[140px] flex-col items-center justify-center rounded-lg border border-dashed border-black/15 bg-paper/40 px-4 py-6">
             <p className="text-[11px] text-ink/40">実画面見本スロット</p>
             <p className="mt-1 text-[10px] text-ink/30">{phase.referenceSlot.note}</p>

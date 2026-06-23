@@ -43,22 +43,26 @@
         {
           "id": "write_asis",
           "label": "ユーザーのAs Isを文章で書く",
-          "completeLabel": "書いた"
+          "hint": "今の体験を、ユーザー目線の文章にする",
+          "nextLabel": "次のSTEP — ユーザーの本当の課題を深掘りする"
         },
         {
           "id": "blueprint",
-          "label": "ユーザーのAs Isをブループリントにしてみる",
-          "completeLabel": "ブループリントにした"
+          "label": "ユーザーの本当の課題を深掘りする",
+          "hint": "行動の流れを並べると、文章だけでは見えなかったつまずきが浮かぶ",
+          "nextLabel": "次のSTEP — もう一段深掘りする"
         },
         {
           "id": "detail",
-          "label": "ブループリントを細かくする",
-          "completeLabel": "細かくした"
+          "label": "ブループリントをもう一段深掘りする",
+          "hint": "行動レベル→裏側まで見て、本当の課題の手がかりを探す",
+          "nextLabel": "次のSTEP — つまずきから課題を定める"
         },
         {
           "id": "issues",
-          "label": "As Isフローの課題を書き出す",
-          "completeLabel": null
+          "label": "つまずきから課題を定める",
+          "hint": "見つけたつまずきを課題文に追加する",
+          "nextLabel": null
         }
       ],
       "blueprint": {
@@ -110,11 +114,58 @@
       "mode": "to_be",
       "output": "論点",
       "rule": "書いている途中は解かない。引っかかりは論点として旗を立てるだけ。",
-      "actions": [
-        { "act": "講座一覧から続きを選ぶ", "flag": { "id": "list", "q": "一覧の見せ方は？" } },
-        { "act": "続きから再開する", "flag": null },
-        { "act": "進捗を確認する", "flag": { "id": "prog", "q": "進捗の見せ方は？" } },
-        { "act": "完了を実感する", "flag": null }
+      "toBe": {
+        "narrative": "学習者は一覧で続きがすぐ見え、ワンタップで再開できる。進捗が常に見え、最後まで迷わず進めて完了を実感できる。"
+      },
+      "steps": [
+        {
+          "id": "write_tobe",
+          "label": "To Beを文章で書く",
+          "hint": "目指す体験を、ユーザー目線の文章にする",
+          "nextLabel": "次のSTEP — To Beの行動フローを並べる"
+        },
+        {
+          "id": "blueprint",
+          "label": "To Beの行動フローを並べる",
+          "hint": "理想の行動を時間順に並べると、要件の全体像が見える",
+          "nextLabel": "次のSTEP — もう一段深掘りして書き切る"
+        },
+        {
+          "id": "detail",
+          "label": "ブループリントを深掘りして書き切る",
+          "hint": "行動→裏側まで見ながら、各アクションを1つずつ書き切る",
+          "nextLabel": "次のSTEP — 論点を確認する"
+        },
+        {
+          "id": "flags",
+          "label": "立った論点を確認する",
+          "hint": "書き切りの途中で立った旗を確認する（この場では解かない）",
+          "nextLabel": null
+        }
+      ],
+      "blueprint": {
+        "coarseColumnIds": ["t1", "t2", "t4"],
+        "detailColumnIds": ["t1", "t2", "t3", "t4"],
+        "columns": [
+          { "id": "t1", "action": "講座一覧から続きを選ぶ", "backstage": "一覧API" },
+          { "id": "t2", "action": "続きから再開する", "backstage": "進捗の復元" },
+          { "id": "t3", "action": "進捗を確認する", "backstage": "進捗集計" },
+          { "id": "t4", "action": "完了を実感する", "backstage": "修了記録" }
+        ]
+      },
+      "writeActions": [
+        {
+          "columnId": "t1",
+          "act": "講座一覧から続きを選ぶ",
+          "flag": { "id": "list", "q": "一覧の見せ方は？" }
+        },
+        { "columnId": "t2", "act": "続きから再開する", "flag": null },
+        {
+          "columnId": "t3",
+          "act": "進捗を確認する",
+          "flag": { "id": "prog", "q": "進捗の見せ方は？" }
+        },
+        { "columnId": "t4", "act": "完了を実感する", "flag": null }
       ],
       "completeWhen": "all_written"
     },
@@ -199,6 +250,11 @@
       "panel": "#FBFCFE",
       "ink": "#161B29"
     },
-    "motion": { "respectReducedMotion": true }
+    "motion": { "respectReducedMotion": true },
+    "labels": {
+      "addStumble": "課題に追加する",
+      "addedStumble": "追加済",
+      "confirmWriteAction": "このアクションを確定"
+    }
   }
 }

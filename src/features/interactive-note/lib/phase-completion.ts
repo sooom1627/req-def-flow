@@ -4,6 +4,8 @@ import type {
 } from "@/src/features/interactive-note/schema/content-schema";
 import { isProblemComplete } from "@/src/features/interactive-note/lib/problem-template";
 
+export type PhaseStatus = "locked" | "active" | "done";
+
 export type NoteProgressState = {
   planning: {
     completedActionIndexes: number[];
@@ -12,6 +14,8 @@ export type NoteProgressState = {
     filledBlanks: Record<string, string>;
   };
   reqWrite: {
+    completedStepIndexes: number[];
+    zoomLevel: 1 | 2 | 3;
     writtenActionIndexes: number[];
     flags: { id: string; q: string }[];
   };
@@ -32,7 +36,7 @@ export function isPhaseComplete(
       return isProblemComplete(phase.problem, progress.planning.filledBlanks);
     case "write_blueprint":
       return (
-        progress.reqWrite.writtenActionIndexes.length === phase.actions.length
+        progress.reqWrite.writtenActionIndexes.length === phase.writeActions.length
       );
     case "resolve_issues": {
       const flaggedIds = progress.reqWrite.flags.map((f) => f.id);
@@ -59,4 +63,11 @@ export function getPhaseById(
   phaseId: string,
 ): Phase | undefined {
   return content.phases.find((p) => p.id === phaseId);
+}
+
+export function isAllPhasesDone(
+  content: Content,
+  phaseStatuses: Record<string, PhaseStatus>,
+): boolean {
+  return content.phases.every((p) => phaseStatuses[p.id] === "done");
 }

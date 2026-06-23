@@ -12,6 +12,7 @@ export function StumbleMarker({ stumble, visible }: StumbleMarkerProps) {
   const { carryStumble, state, content } = useNoteState();
   const isCarried = state.progress.planning.carriedStumbleIds.includes(stumble.id);
   const stumbleColor = content.ui.palette.stumble;
+  const { addStumble, addedStumble } = content.ui.labels;
 
   if (!visible) return null;
 
@@ -36,11 +37,11 @@ export function StumbleMarker({ stumble, visible }: StumbleMarkerProps) {
           className="mt-1.5 h-6 rounded-full bg-black/5 px-2.5 text-[10px] font-semibold hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
           style={{ color: stumbleColor }}
         >
-          持ち帰る
+          {addStumble}
         </button>
       )}
       {isCarried && (
-        <p className="mt-1 text-[10px] text-ink/40">持ち帰り済</p>
+        <p className="mt-1 text-[10px] text-ink/40">{addedStumble}</p>
       )}
     </div>
   );
