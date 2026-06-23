@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ProgressRail } from "@/src/features/interactive-note/components/progress-rail";
-import { AppShell } from "@/src/shared/components/layout/app-shell";
+import { NoteAppShell } from "@/src/features/interactive-note/components/note-app-shell";
 import content from "@/src/features/interactive-note/content/content.json";
 import "./globals.css";
 
@@ -31,7 +30,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-        <AppShell sidebar={<ProgressRail />}>{children}</AppShell>
+        <NoteAppShell>{children}</NoteAppShell>
       </body>
     </html>
   );

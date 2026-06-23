@@ -1,9 +1,5 @@
-import { PageContainer } from "@/src/shared/components/layout/page-container";
+import { InteractiveNote } from "@/src/features/interactive-note/components/interactive-note";
 
 export default function Home() {
-  return (
-    <PageContainer>
-      <p className="text-[13px] text-ink">hello</p>
-    </PageContainer>
-  );
+  return <InteractiveNote />;
 }

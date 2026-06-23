@@ -9,6 +9,7 @@
   --paper: #e9ecf3;
   --rail-connected: #2c9883;
   --rail-locked: #c9d0de;
+  --stumble: #d9554f;
 }
 
 @theme inline {
@@ -20,6 +21,7 @@
   --color-paper: var(--paper);
   --color-rail-connected: var(--rail-connected);
   --color-rail-locked: var(--rail-locked);
+  --color-stumble: var(--stumble);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

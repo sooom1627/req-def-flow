@@ -1,0 +1,86 @@
+"use client";
+
+import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
+import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
+import { isPhaseComplete } from "@/src/features/interactive-note/lib/phase-completion";
+import type { ResolveIssuesPhase } from "@/src/features/interactive-note/schema/content-schema";
+
+type ResolveIssuesPhaseViewProps = {
+  phase: ResolveIssuesPhase;
+};
+
+export function ResolveIssuesPhaseView({ phase }: ResolveIssuesPhaseViewProps) {
+  const { state, decideIssue, completePhase } = useNoteState();
+  const flaggedIds = state.progress.reqWrite.flags.map((f) => f.id);
+  const relevantIssues = phase.issues.filter((issue) =>
+    flaggedIds.includes(issue.id),
+  );
+  const { decisions } = state.progress.reqDecide;
+  const isComplete = isPhaseComplete(phase, state.progress);
+  const summary = isComplete
+    ? relevantIssues
+        .map((issue) => `${issue.title}: ${decisions[issue.id]}`)
+        .join(" / ")
+    : undefined;
+
+  return (
+    <PhaseShell
+      phaseId={phase.id}
+      title={phase.title}
+      color={phase.color}
+      output="決定"
+      summary={summary}
+    >
+      <div className="space-y-4">
+        <p className="text-[13px] text-ink/60">{phase.rule}</p>
+
+        {relevantIssues.length === 0 ? (
+          <p className="text-[13px] text-ink/50">
+            要件①で旗が立った論点がありません。
+          </p>
+        ) : (
+          relevantIssues.map((issue) => (
+            <div key={issue.id} className="space-y-2">
+              <p className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
+                {issue.title}
+              </p>
+              <div className="grid gap-2 sm:grid-cols-3">
+                {issue.options.map((option) => {
+                  const isSelected = decisions[issue.id] === option.key;
+                  return (
+                    <button
+                      key={option.key}
+                      type="button"
+                      onClick={() => decideIssue(issue.id, option.key)}
+                      className={`rounded-lg border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 ${
+                        isSelected
+                          ? "border-primary/40 bg-primary/5"
+                          : "border-black/6 bg-white hover:bg-black/3"
+                      }`}
+                    >
+                      <p className="text-[13px] font-medium text-ink">{option.key}</p>
+                      <p className="mt-0.5 text-[11px] text-ink/50">{option.desc}</p>
+                      <div className="mt-2 flex h-16 items-center justify-center rounded bg-paper/80 text-[10px] text-ink/30">
+                        実画面スロット
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))
+        )}
+
+        {isComplete && (
+          <button
+            type="button"
+            onClick={() => completePhase(phase.id)}
+            className="h-7 rounded-full bg-black/5 px-4 text-[11px] font-semibold text-primary hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+          >
+            次のフェーズへ
+          </button>
+        )}
+      </div>
+    </PhaseShell>
+  );
+}

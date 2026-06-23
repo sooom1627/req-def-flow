@@ -6,6 +6,6 @@ type PageContainerProps = {
 
 export function PageContainer({ children }: PageContainerProps) {
   return (
-    <div className="mx-auto max-w-[720px] px-6 pt-8 pb-5">{children}</div>
+    <div className="w-full px-6 pt-8 pb-5">{children}</div>
   );
 }
