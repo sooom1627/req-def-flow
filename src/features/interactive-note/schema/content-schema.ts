@@ -1,11 +1,23 @@
 import { z } from "zod";
 
+const blueprintColumnSchema = z.object({
+  id: z.string(),
+  action: z.string(),
+  backstage: z.string(),
+});
+
 const stumbleSchema = z.object({
   id: z.string(),
   layer: z.enum(["action", "backstage"]),
-  col: z.number(),
+  columnId: z.string(),
   label: z.string(),
   fills: z.record(z.string(), z.string()),
+});
+
+const planningActionSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  completeLabel: z.string().nullable(),
 });
 
 const problemSchema = z.object({
@@ -22,9 +34,14 @@ const discoveryLoopPhaseSchema = z.object({
   color: z.string(),
   mode: z.string(),
   output: z.string(),
+  asis: z.object({
+    narrative: z.string(),
+  }),
+  actions: z.array(planningActionSchema),
   blueprint: z.object({
-    stepsByZoom: z.record(z.string(), z.array(z.string())),
-    backCells: z.array(z.string()),
+    coarseColumnIds: z.array(z.string()),
+    detailColumnIds: z.array(z.string()),
+    columns: z.array(blueprintColumnSchema),
     stumbles: z.array(stumbleSchema),
   }),
   problem: problemSchema,
@@ -133,6 +150,10 @@ export const contentSchema = z.object({
     subtitle: z.string(),
     audience: z.string(),
     value: z.string(),
+    premise: z.object({
+      overview: z.string(),
+      challenge: z.string(),
+    }),
     intro: z.object({
       term: z.string(),
       plain: z.string(),
@@ -146,6 +167,8 @@ export const contentSchema = z.object({
   }),
   case: z.object({
     name: z.string(),
+    overview: z.string(),
+    challenge: z.string(),
     toBe: z.string(),
     kpi: z.string(),
   }),
@@ -180,5 +203,7 @@ export type ResolveIssuesPhase = z.infer<typeof resolveIssuesPhaseSchema>;
 export type MockupPhase = z.infer<typeof mockupPhaseSchema>;
 export type RulesPhase = z.infer<typeof rulesPhaseSchema>;
 export type Stumble = z.infer<typeof stumbleSchema>;
+export type BlueprintColumn = z.infer<typeof blueprintColumnSchema>;
+export type PlanningAction = z.infer<typeof planningActionSchema>;
 export type Problem = z.infer<typeof problemSchema>;
 export type PhaseKind = Phase["kind"];

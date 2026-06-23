@@ -29,6 +29,7 @@ type NoteState = {
 
 type NoteAction =
   | { type: "ZOOM_DEEPER" }
+  | { type: "COMPLETE_PLANNING_ACTION"; actionIndex: number }
   | { type: "CARRY_STUMBLE"; stumble: Stumble }
   | { type: "COMPLETE_PHASE"; phaseId: string }
   | { type: "EXPAND_PHASE"; phaseId: string }
@@ -51,6 +52,7 @@ function createInitialProgress(content: Content): NoteProgressState {
 
   return {
     planning: {
+      completedActionIndexes: [],
       zoomLevel: 1,
       carriedStumbleIds: [],
       filledBlanks: {},
@@ -91,8 +93,10 @@ function createInitialState(content: Content): NoteState {
 function noteReducer(state: NoteState, action: NoteAction, content: Content): NoteState {
   switch (action.type) {
     case "ZOOM_DEEPER": {
-      const current = state.progress.planning.zoomLevel;
-      if (current >= 3) return state;
+      const { completedActionIndexes, zoomLevel: current } = state.progress.planning;
+      const isDetailActive =
+        completedActionIndexes.includes(1) && !completedActionIndexes.includes(2);
+      if (!isDetailActive || current >= 3) return state;
       return {
         ...state,
         progress: {
@@ -100,6 +104,35 @@ function noteReducer(state: NoteState, action: NoteAction, content: Content): No
           planning: {
             ...state.progress.planning,
             zoomLevel: (current + 1) as 1 | 2 | 3,
+          },
+        },
+      };
+    }
+
+    case "COMPLETE_PLANNING_ACTION": {
+      const { actionIndex } = action;
+      const { completedActionIndexes, zoomLevel } = state.progress.planning;
+      if (completedActionIndexes.includes(actionIndex)) return state;
+
+      if (actionIndex === 2 && zoomLevel < 3) return state;
+
+      const nextCompleted = [...completedActionIndexes, actionIndex];
+      let nextZoomLevel = zoomLevel;
+
+      if (actionIndex === 0) {
+        nextZoomLevel = 1;
+      } else if (actionIndex === 1) {
+        nextZoomLevel = 2;
+      }
+
+      return {
+        ...state,
+        progress: {
+          ...state.progress,
+          planning: {
+            ...state.progress.planning,
+            completedActionIndexes: nextCompleted,
+            zoomLevel: nextZoomLevel,
           },
         },
       };
@@ -241,6 +274,7 @@ type NoteContextValue = {
   content: Content;
   state: NoteState;
   zoomDeeper: () => void;
+  completePlanningAction: (actionIndex: number) => void;
   carryStumble: (stumble: Stumble) => void;
   completePhase: (phaseId: string) => void;
   expandPhase: (phaseId: string) => void;
@@ -268,6 +302,11 @@ export function NoteStateProvider({ children }: { children: ReactNode }) {
   );
 
   const zoomDeeper = useCallback(() => dispatch({ type: "ZOOM_DEEPER" }), []);
+  const completePlanningAction = useCallback(
+    (actionIndex: number) =>
+      dispatch({ type: "COMPLETE_PLANNING_ACTION", actionIndex }),
+    [],
+  );
   const carryStumble = useCallback(
     (stumble: Stumble) => dispatch({ type: "CARRY_STUMBLE", stumble }),
     [],
@@ -320,6 +359,7 @@ export function NoteStateProvider({ children }: { children: ReactNode }) {
       content,
       state,
       zoomDeeper,
+      completePlanningAction,
       carryStumble,
       completePhase,
       expandPhase,
@@ -336,6 +376,7 @@ export function NoteStateProvider({ children }: { children: ReactNode }) {
       content,
       state,
       zoomDeeper,
+      completePlanningAction,
       carryStumble,
       completePhase,
       expandPhase,

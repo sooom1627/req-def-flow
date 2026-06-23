@@ -1,6 +1,7 @@
 "use client";
 
 import type {
+  BlueprintColumn,
   DiscoveryLoopPhase,
   Stumble,
 } from "@/src/features/interactive-note/schema/content-schema";
@@ -10,7 +11,28 @@ import { useReducedMotion } from "@/src/features/interactive-note/hooks/use-redu
 
 type ServiceBlueprintProps = {
   phase: DiscoveryLoopPhase;
+  zoomLevel?: 1 | 2 | 3;
 };
+
+function getColumnIdsForZoom(
+  phase: DiscoveryLoopPhase,
+  zoomLevel: 1 | 2 | 3,
+): string[] {
+  const { blueprint } = phase;
+  if (zoomLevel === 1) return blueprint.coarseColumnIds;
+  return blueprint.detailColumnIds;
+}
+
+function getColumnsForZoom(
+  phase: DiscoveryLoopPhase,
+  zoomLevel: 1 | 2 | 3,
+): BlueprintColumn[] {
+  const ids = getColumnIdsForZoom(phase, zoomLevel);
+  const columnMap = new Map(phase.blueprint.columns.map((c) => [c.id, c]));
+  return ids
+    .map((id) => columnMap.get(id))
+    .filter((c): c is BlueprintColumn => c !== undefined);
+}
 
 function getVisibleStumbles(
   stumbles: Stumble[],
@@ -26,51 +48,107 @@ function getVisibleStumbles(
 
 function getStumblesForColumn(
   stumbles: Stumble[],
-  col: number,
+  columnId: string,
 ): Stumble[] {
-  return stumbles.filter((s) => s.col === col);
+  return stumbles.filter((s) => s.columnId === columnId);
 }
 
-export function ServiceBlueprint({ phase }: ServiceBlueprintProps) {
+function FlowArrow() {
+  return (
+    <div
+      className="flex shrink-0 items-center self-center text-[14px] text-ink/30"
+      aria-hidden
+    >
+      →
+    </div>
+  );
+}
+
+type BlueprintColumnCellProps = {
+  column: BlueprintColumn;
+  index: number;
+  columnStumbles: Stumble[];
+  showBackstage: boolean;
+  showStumbles: boolean;
+};
+
+function BlueprintColumnCell({
+  column,
+  index,
+  columnStumbles,
+  showBackstage,
+  showStumbles,
+}: BlueprintColumnCellProps) {
+  const actionStumbles = columnStumbles.filter((s) => s.layer === "action");
+  const backstageStumbles = columnStumbles.filter((s) => s.layer === "backstage");
+
+  return (
+    <div className="flex w-[128px] shrink-0 flex-col items-stretch">
+      <div className="mb-1.5 flex justify-center">
+        <span className="inline-flex size-5 items-center justify-center rounded-full bg-black/5 text-[10px] font-semibold text-ink/50">
+          {index + 1}
+        </span>
+      </div>
+
+      <div className="rounded-lg border border-black/10 bg-white px-2.5 py-2.5 text-center text-[12px] leading-snug text-ink">
+        {column.action}
+      </div>
+
+      {showStumbles &&
+        actionStumbles.map((stumble) => (
+          <StumbleMarker key={stumble.id} stumble={stumble} visible />
+        ))}
+
+      {showBackstage && (
+        <div className="mt-3">
+          <div className="rounded-lg border border-dashed border-black/15 bg-paper/50 px-2.5 py-2.5 text-center text-[12px] leading-snug text-ink/70">
+            {column.backstage}
+          </div>
+          {showStumbles &&
+            backstageStumbles.map((stumble) => (
+              <StumbleMarker key={stumble.id} stumble={stumble} visible />
+            ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function ServiceBlueprint({ phase, zoomLevel: zoomOverride }: ServiceBlueprintProps) {
   const { state, content } = useNoteState();
-  const { zoomLevel } = state.progress.planning;
+  const zoomLevel = zoomOverride ?? state.progress.planning.zoomLevel;
   const { blueprint } = phase;
-  const steps = blueprint.stepsByZoom[String(zoomLevel)] ?? [];
+  const columns = getColumnsForZoom(phase, zoomLevel);
   const visibleStumbles = getVisibleStumbles(blueprint.stumbles, zoomLevel);
   const showBackstage = zoomLevel >= 3;
+  const showStumbles = zoomLevel >= 2;
   const reducedMotion = useReducedMotion(content.ui.motion.respectReducedMotion);
   const transitionClass = reducedMotion ? "" : "transition-all duration-300";
 
   return (
     <div className={`overflow-x-auto ${transitionClass}`}>
-      <div className="min-w-max space-y-3">
+      <div className="min-w-max space-y-4">
         <div>
           <p className="mb-2 text-[11px] font-semibold text-ink/50">
             ユーザー行動（表）
+            {zoomLevel >= 2 && (
+              <span className="ml-2 font-normal text-ink/40">— 時間の流れ →</span>
+            )}
           </p>
-          <div className="flex gap-2">
-            {steps.map((step, index) => {
-              const col = index + 1;
-              const columnStumbles = getStumblesForColumn(visibleStumbles, col);
+          <div className="flex items-start gap-1">
+            {columns.map((column, index) => {
+              const columnStumbles = getStumblesForColumn(visibleStumbles, column.id);
 
               return (
-                <div
-                  key={`front-${col}-${step}`}
-                  className="flex w-[100px] flex-col items-center"
-                >
-                  <div className="w-full rounded border border-black/10 bg-white px-2 py-2 text-center text-[11px] leading-snug text-ink">
-                    {step}
-                  </div>
-                  {columnStumbles.map((stumble) => (
-                    <StumbleMarker
-                      key={stumble.id}
-                      stumble={stumble}
-                      visible={
-                        stumble.layer === "action" ||
-                        (stumble.layer === "backstage" && showBackstage)
-                      }
-                    />
-                  ))}
+                <div key={column.id} className="flex items-start gap-1">
+                  {index > 0 && <FlowArrow />}
+                  <BlueprintColumnCell
+                    column={column}
+                    index={index}
+                    columnStumbles={columnStumbles}
+                    showBackstage={false}
+                    showStumbles={showStumbles}
+                  />
                 </div>
               );
             })}
@@ -78,33 +156,29 @@ export function ServiceBlueprint({ phase }: ServiceBlueprintProps) {
         </div>
 
         {showBackstage && (
-          <div className={transitionClass}>
+          <div className={`rounded-lg bg-paper/30 px-3 py-3 ${transitionClass}`}>
             <p className="mb-2 text-[11px] font-semibold text-ink/50">
               裏側（舞台裏）
             </p>
-            <div className="flex gap-2">
-              {blueprint.backCells.map((cell, index) => {
-                const col = index + 1;
+            <div className="flex items-start gap-1">
+              {columns.map((column, index) => {
                 const backstageStumbles = getStumblesForColumn(
                   visibleStumbles.filter((s) => s.layer === "backstage"),
-                  col,
+                  column.id,
                 );
 
                 return (
-                  <div
-                    key={`back-${col}-${cell}`}
-                    className="flex w-[100px] flex-col items-center"
-                  >
-                    <div className="w-full rounded border border-dashed border-black/15 bg-paper/50 px-2 py-2 text-center text-[11px] leading-snug text-ink/70">
-                      {cell}
+                  <div key={`back-${column.id}`} className="flex items-start gap-1">
+                    {index > 0 && <FlowArrow />}
+                    <div className="flex w-[128px] shrink-0 flex-col items-stretch">
+                      <div className="rounded-lg border border-dashed border-black/15 bg-paper/50 px-2.5 py-2.5 text-center text-[12px] leading-snug text-ink/70">
+                        {column.backstage}
+                      </div>
+                      {showStumbles &&
+                        backstageStumbles.map((stumble) => (
+                          <StumbleMarker key={stumble.id} stumble={stumble} visible />
+                        ))}
                     </div>
-                    {backstageStumbles.map((stumble) => (
-                      <StumbleMarker
-                        key={stumble.id}
-                        stumble={stumble}
-                        visible
-                      />
-                    ))}
                   </div>
                 );
               })}

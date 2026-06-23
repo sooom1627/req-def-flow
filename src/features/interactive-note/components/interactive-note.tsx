@@ -1,6 +1,6 @@
 "use client";
 
-import { CaseHeader } from "@/src/features/interactive-note/components/case-header";
+import { ProductPreamble } from "@/src/features/interactive-note/components/product-preamble";
 import { IntroBanner } from "@/src/features/interactive-note/components/intro-banner";
 import { DiscoveryLoopPhaseView } from "@/src/features/interactive-note/components/phases/discovery-loop-phase";
 import { MockupPhaseView } from "@/src/features/interactive-note/components/phases/mockup-phase";
@@ -43,7 +43,7 @@ export function InteractiveNote() {
     <PageContainer>
       <div className="space-y-5">
         <div className="flex items-start justify-between gap-4">
-          <CaseHeader />
+          <ProductPreamble />
           <ResetButton />
         </div>
         <IntroBanner />

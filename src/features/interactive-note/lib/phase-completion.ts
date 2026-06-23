@@ -6,6 +6,7 @@ import { isProblemComplete } from "@/src/features/interactive-note/lib/problem-t
 
 export type NoteProgressState = {
   planning: {
+    completedActionIndexes: number[];
     zoomLevel: 1 | 2 | 3;
     carriedStumbleIds: string[];
     filledBlanks: Record<string, string>;

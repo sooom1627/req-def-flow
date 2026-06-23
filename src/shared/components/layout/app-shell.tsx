@@ -7,9 +7,9 @@ type AppShellProps = {
 
 export function AppShell({ sidebar, children }: AppShellProps) {
   return (
-    <div className="flex min-h-screen">
+    <div className="flex h-screen overflow-hidden">
       {sidebar}
-      <main className="flex-1 bg-canvas">{children}</main>
+      <main className="flex-1 overflow-y-auto bg-canvas">{children}</main>
     </div>
   );
 }
