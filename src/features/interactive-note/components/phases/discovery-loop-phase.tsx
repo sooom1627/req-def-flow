@@ -1,8 +1,13 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+
 import { AsisNarrativePanel } from "@/src/features/interactive-note/components/blueprint/asis-narrative-panel";
+import { PanelInfoCard } from "@/src/features/interactive-note/components/blueprint/panel-info-card";
+import { PanelTaskHeader } from "@/src/features/interactive-note/components/blueprint/panel-task-header";
 import { ProblemPanel } from "@/src/features/interactive-note/components/blueprint/problem-panel";
 import { ServiceBlueprint } from "@/src/features/interactive-note/components/blueprint/service-blueprint";
+import { ZoomNarrationBanner } from "@/src/features/interactive-note/components/blueprint/zoom-narration-banner";
 import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
 import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
@@ -29,6 +34,27 @@ function DiscoveryPanelContent({ phase }: { phase: DiscoveryLoopPhase }) {
   const { state, content } = useNoteState();
   const { completedActionIndexes, zoomLevel } = state.progress.planning;
   const currentActionIndex = getCurrentActionIndex(completedActionIndexes);
+  const { panelCopy } = phase;
+
+  const [showZoomNarration, setShowZoomNarration] = useState(false);
+  const prevZoomLevelRef = useRef(zoomLevel);
+
+  useEffect(() => {
+    if (prevZoomLevelRef.current === 2 && zoomLevel === 3) {
+      setShowZoomNarration(true);
+    }
+    prevZoomLevelRef.current = zoomLevel;
+  }, [zoomLevel]);
+
+  useEffect(() => {
+    if (!showZoomNarration) return;
+
+    const timer = window.setTimeout(() => {
+      setShowZoomNarration(false);
+    }, 3000);
+
+    return () => window.clearTimeout(timer);
+  }, [showZoomNarration]);
 
   return (
     <div className="space-y-4">
@@ -48,6 +74,27 @@ function DiscoveryPanelContent({ phase }: { phase: DiscoveryLoopPhase }) {
               {content.engine.zoomLevels[zoomLevel - 1]}
             </span>
           </p>
+
+          {zoomLevel === 2 && (
+            <>
+              <PanelTaskHeader
+                title={panelCopy.zoom2HeaderTitle}
+                body={panelCopy.zoom2HeaderBody}
+              />
+              <PanelInfoCard
+                title={panelCopy.zoom2PromptTitle}
+                body={panelCopy.zoom2PromptBody}
+              />
+            </>
+          )}
+
+          {showZoomNarration && zoomLevel === 3 && (
+            <ZoomNarrationBanner
+              message={panelCopy.zoom3Narration}
+              onDismiss={() => setShowZoomNarration(false)}
+            />
+          )}
+
           <ServiceBlueprint
             blueprint={phase.blueprint}
             zoomLevel={zoomLevel}
@@ -72,63 +119,57 @@ export function DiscoveryLoopPhaseFooter({ phase }: { phase: DiscoveryLoopPhase 
   const currentActionIndex = getCurrentActionIndex(completedActionIndexes);
   const canZoomDeeper =
     currentActionIndex === 2 && zoomLevel < 3 && completedActionIndexes.includes(1);
-  const canCompleteDetail = currentActionIndex === 2 && zoomLevel >= 3;
   const isPhaseDone = isPhaseComplete(phase, state.progress);
 
   if (currentActionIndex === 0 && phase.actions[0]?.nextLabel) {
     return (
-      <div className="ml-auto">
-        <NextStepButton
-          label={phase.actions[0].nextLabel}
-          onClick={() => completePlanningAction(0)}
-        />
-      </div>
+      <NextStepButton
+        label={phase.actions[0].nextLabel}
+        onClick={() => completePlanningAction(0)}
+      />
     );
   }
 
   if (currentActionIndex === 1 && phase.actions[1]?.nextLabel) {
     return (
-      <div className="ml-auto">
-        <NextStepButton
-          label={phase.actions[1].nextLabel}
-          onClick={() => completePlanningAction(1)}
-        />
-      </div>
+      <NextStepButton
+        label={phase.actions[1].nextLabel}
+        onClick={() => completePlanningAction(1)}
+      />
     );
   }
 
   if (currentActionIndex === 2) {
+    const nextLabel = phase.actions[2]?.nextLabel ?? "";
+
+    if (zoomLevel >= 3) {
+      return (
+        <NextStepButton
+          label={nextLabel}
+          onClick={() => completePlanningAction(2)}
+        />
+      );
+    }
+
     return (
-      <div className="flex w-full items-center justify-between gap-3">
-        <div>
-          {canZoomDeeper && (
-            <NextStepButton
-              label="もう一段細かく見る"
-              variant="secondary"
-              onClick={zoomDeeper}
-            />
-          )}
-        </div>
-        <div>
-          {canCompleteDetail && phase.actions[2]?.nextLabel && (
-            <NextStepButton
-              label={phase.actions[2].nextLabel}
-              onClick={() => completePlanningAction(2)}
-            />
-          )}
-        </div>
-      </div>
+      <NextStepButton
+        label={phase.panelCopy.zoomDeeperLabel}
+        disabled={!canZoomDeeper}
+        onClick={zoomDeeper}
+      />
     );
   }
 
-  if (currentActionIndex === 3 && isPhaseDone && isProblemComplete(phase.problem, filledBlanks)) {
+  if (currentActionIndex === 3) {
+    const canProceed =
+      isPhaseDone && isProblemComplete(phase.problem, filledBlanks);
+
     return (
-      <div className="ml-auto">
-        <NextStepButton
-          label="次のフェーズへ"
-          onClick={() => completePhase(phase.id)}
-        />
-      </div>
+      <NextStepButton
+        label="次のフェーズへ"
+        disabled={!canProceed}
+        onClick={() => completePhase(phase.id)}
+      />
     );
   }
 

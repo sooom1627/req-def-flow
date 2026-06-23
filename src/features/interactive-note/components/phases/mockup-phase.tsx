@@ -17,12 +17,12 @@ export function MockupPhaseFooter({ phase }: { phase: MockupPhase }) {
   const { state, completePhase } = useNoteState();
   const isComplete = isPhaseComplete(phase, state.progress);
 
-  if (!isComplete) return null;
-
   return (
-    <div className="ml-auto">
-      <NextStepButton label="次のフェーズへ" onClick={() => completePhase(phase.id)} />
-    </div>
+    <NextStepButton
+      label="次のフェーズへ"
+      disabled={!isComplete}
+      onClick={() => completePhase(phase.id)}
+    />
   );
 }
 

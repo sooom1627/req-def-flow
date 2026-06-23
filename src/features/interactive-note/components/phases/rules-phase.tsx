@@ -17,12 +17,12 @@ export function RulesPhaseFooter({ phase }: { phase: RulesPhase }) {
   const { state, completePhase } = useNoteState();
   const isComplete = isPhaseComplete(phase, state.progress);
 
-  if (!isComplete) return null;
-
   return (
-    <div className="ml-auto">
-      <NextStepButton label="完了" onClick={() => completePhase(phase.id)} />
-    </div>
+    <NextStepButton
+      label="完了"
+      disabled={!isComplete}
+      onClick={() => completePhase(phase.id)}
+    />
   );
 }
 

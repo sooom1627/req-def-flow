@@ -24,7 +24,7 @@ function Panel({ children, footer }: PanelProps) {
     <div className="flex min-h-0 flex-1 flex-col bg-paper/30 max-md:min-h-[50vh]">
       <div className="flex-1 overflow-y-auto px-6 py-6 md:px-8 md:py-8">{children}</div>
       {footer && (
-        <div className="hidden shrink-0 border-t border-black/6 bg-panel/95 px-6 py-4 backdrop-blur-sm has-[button]:flex md:px-8">
+        <div className="flex w-full shrink-0 justify-end border-t border-black/6 bg-panel/95 px-6 py-4 backdrop-blur-sm md:px-8">
           {footer}
         </div>
       )}

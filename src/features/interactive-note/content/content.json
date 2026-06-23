@@ -37,7 +37,7 @@
       "mode": "as_is",
       "output": "課題",
       "asis": {
-        "narrative": "学習者は講座を探して受講を始める。しかし途中で離脱し、再開する導線がなく、最後まで完了する人が少ない。"
+        "narrative": "学習者は講座を探して受講を始める。しかし途中で離脱してしまう人が多い。"
       },
       "actions": [
         {
@@ -98,6 +98,14 @@
             "fills": { "cause": "進捗データ", "reason": "端末間の同期不足" }
           }
         ]
+      },
+      "panelCopy": {
+        "zoom2HeaderTitle": "接点まで見えています",
+        "zoom2HeaderBody": "フッターの「もう一段細かく見る」で裏側を表示し、つまずきの手がかりを探します",
+        "zoom2PromptTitle": "裏側まで表示する",
+        "zoom2PromptBody": "接点の下に裏側が現れ、行動だけでは見えなかったつまずきが浮かびます。",
+        "zoomDeeperLabel": "もう一段細かく見る",
+        "zoom3Narration": "裏側が見えました。赤いマーカーが「つまずき」です。"
       },
       "problem": {
         "initial": "なんとなく、ユーザーが途中でやめてしまう…気がする",
@@ -167,6 +175,23 @@
         },
         { "columnId": "t4", "act": "完了を実感する", "flag": null }
       ],
+      "panelCopy": {
+        "zoom2HeaderTitle": "接点まで見えています",
+        "zoom2HeaderBody": "フッターの「もう一段細かく見る」で裏側を表示してから、アクションを確定します",
+        "zoom2PromptTitle": "裏側まで表示する",
+        "zoom2PromptBody": "接点の下に、画面の裏で動いている処理（一覧API、進捗の復元など）が現れます。操作はフッターから進めてください。",
+        "zoomDeeperLabel": "もう一段細かく見る",
+        "confirmHeaderTitle": "行動を要件に含める",
+        "confirmHeaderBody": "ハイライトの行動を読み、フッターから要件として採用してください",
+        "confirmHeaderBodyLast": "最後の行動です。フッターから採用すると書き切りが完了します",
+        "confirmTitle": "今見ている行動",
+        "confirmHint": "この行動を To Be の要件として採用します",
+        "confirmHintLast": "これで全行動を要件として書き切ります",
+        "flagPreviewPrefix": "採用すると論点として旗が立ちます:",
+        "zoom3Narration": "裏側が見えました。各列の「裏側」は、画面の裏で動いている処理です。",
+        "allDoneTitle": "書き切り完了",
+        "allDoneBody": "フッターから論点を確認する STEP へ進めます"
+      },
       "completeWhen": "all_written"
     },
     {
@@ -254,7 +279,8 @@
     "labels": {
       "addStumble": "課題に追加する",
       "addedStumble": "追加済",
-      "confirmWriteAction": "このアクションを確定"
+      "confirmWriteAction": "確認して次へ",
+      "confirmWriteActionLast": "書き切りを完了する"
     }
   }
 }

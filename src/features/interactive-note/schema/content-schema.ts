@@ -50,6 +50,27 @@ const writeActionSchema = z.object({
   flag: flagSchema.nullable(),
 });
 
+const zoomExplorePanelCopySchema = z.object({
+  zoom2HeaderTitle: z.string(),
+  zoom2HeaderBody: z.string(),
+  zoom2PromptTitle: z.string(),
+  zoom2PromptBody: z.string(),
+  zoomDeeperLabel: z.string(),
+  zoom3Narration: z.string(),
+});
+
+const writePanelCopySchema = zoomExplorePanelCopySchema.extend({
+  confirmHeaderTitle: z.string(),
+  confirmHeaderBody: z.string(),
+  confirmHeaderBodyLast: z.string(),
+  confirmTitle: z.string(),
+  confirmHint: z.string(),
+  confirmHintLast: z.string(),
+  flagPreviewPrefix: z.string(),
+  allDoneTitle: z.string(),
+  allDoneBody: z.string(),
+});
+
 const discoveryLoopPhaseSchema = z.object({
   id: z.string(),
   kind: z.literal("discovery_loop"),
@@ -62,6 +83,7 @@ const discoveryLoopPhaseSchema = z.object({
   }),
   actions: z.array(planningActionSchema),
   blueprint: asIsBlueprintSchema,
+  panelCopy: zoomExplorePanelCopySchema,
   problem: problemSchema,
 });
 
@@ -79,6 +101,7 @@ const writeBlueprintPhaseSchema = z.object({
   steps: z.array(planningActionSchema),
   blueprint: blueprintBaseSchema,
   writeActions: z.array(writeActionSchema),
+  panelCopy: writePanelCopySchema,
   completeWhen: z.literal("all_written"),
 });
 
@@ -209,6 +232,7 @@ export const contentSchema = z.object({
       addStumble: z.string(),
       addedStumble: z.string(),
       confirmWriteAction: z.string(),
+      confirmWriteActionLast: z.string(),
     }),
   }),
 });
@@ -227,5 +251,7 @@ export type AsIsBlueprint = z.infer<typeof asIsBlueprintSchema>;
 export type PlanningAction = z.infer<typeof planningActionSchema>;
 export type Problem = z.infer<typeof problemSchema>;
 export type WriteAction = z.infer<typeof writeActionSchema>;
+export type WritePanelCopy = z.infer<typeof writePanelCopySchema>;
+export type ZoomExplorePanelCopy = z.infer<typeof zoomExplorePanelCopySchema>;
 export type Flag = z.infer<typeof flagSchema>;
 export type PhaseKind = Phase["kind"];

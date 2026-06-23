@@ -113,11 +113,13 @@ function BlueprintCell({
       ? "rounded-lg border border-primary/30 bg-primary/5 px-2 py-2 text-center text-[12px] leading-snug text-ink ring-1 ring-primary/20"
       : mode === "to_be" && lane === "action" && isWritten
         ? "rounded-lg border border-black/10 bg-white px-2 py-2 text-center text-[12px] leading-snug text-ink/50"
-        : isBackstage
-          ? "rounded-lg border border-dashed border-black/15 bg-paper/50 px-2 py-2 text-center text-[12px] leading-snug text-ink/70"
-          : lane === "touchpoint"
-            ? "rounded-lg border border-black/8 bg-paper/40 px-2 py-2 text-center text-[12px] leading-snug text-ink/70"
-            : "rounded-lg border border-black/10 bg-white px-2 py-2 text-center text-[12px] leading-snug text-ink";
+        : mode === "to_be" && lane === "touchpoint" && isActive
+          ? "rounded-lg border border-primary/25 border-t-primary/40 bg-primary/5 px-2 py-2 text-center text-[12px] leading-snug text-ink ring-1 ring-primary/15"
+          : isBackstage
+            ? "rounded-lg border border-dashed border-black/15 bg-paper/50 px-2 py-2 text-center text-[12px] leading-snug text-ink/70"
+            : lane === "touchpoint"
+              ? "rounded-lg border border-black/8 bg-paper/40 px-2 py-2 text-center text-[12px] leading-snug text-ink/70"
+              : "rounded-lg border border-black/10 bg-white px-2 py-2 text-center text-[12px] leading-snug text-ink";
 
   return (
     <div className={`flex min-w-0 flex-col items-stretch ${cellClass}`}>

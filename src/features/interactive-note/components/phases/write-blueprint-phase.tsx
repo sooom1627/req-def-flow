@@ -1,8 +1,14 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+
 import { FlagsSummaryPanel } from "@/src/features/interactive-note/components/blueprint/flags-summary-panel";
+import { PanelInfoCard } from "@/src/features/interactive-note/components/blueprint/panel-info-card";
+import { PanelTaskHeader } from "@/src/features/interactive-note/components/blueprint/panel-task-header";
 import { ServiceBlueprint } from "@/src/features/interactive-note/components/blueprint/service-blueprint";
 import { ToBeNarrativePanel } from "@/src/features/interactive-note/components/blueprint/to-be-narrative-panel";
+import { WriteActionPanel } from "@/src/features/interactive-note/components/blueprint/write-action-panel";
+import { ZoomNarrationBanner } from "@/src/features/interactive-note/components/blueprint/zoom-narration-banner";
 import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
 import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
@@ -22,17 +28,38 @@ function getCurrentStepIndex(completedIndexes: number[]): number {
 }
 
 function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
-  const { state, content, writeAction } = useNoteState();
+  const { state, content } = useNoteState();
   const { completedStepIndexes, zoomLevel, writtenActionIndexes } =
     state.progress.reqWrite;
   const currentStepIndex = getCurrentStepIndex(completedStepIndexes);
+  const { panelCopy } = phase;
+
+  const [showZoomNarration, setShowZoomNarration] = useState(false);
+  const prevZoomLevelRef = useRef(zoomLevel);
+
+  useEffect(() => {
+    if (prevZoomLevelRef.current === 2 && zoomLevel === 3) {
+      setShowZoomNarration(true);
+    }
+    prevZoomLevelRef.current = zoomLevel;
+  }, [zoomLevel]);
+
+  useEffect(() => {
+    if (!showZoomNarration) return;
+
+    const timer = window.setTimeout(() => {
+      setShowZoomNarration(false);
+    }, 3000);
+
+    return () => window.clearTimeout(timer);
+  }, [showZoomNarration]);
 
   const nextUnwrittenIndex = phase.writeActions.findIndex(
     (_, index) => !writtenActionIndexes.includes(index),
   );
   const activeColumnId =
     nextUnwrittenIndex >= 0
-      ? phase.writeActions[nextUnwrittenIndex]?.columnId ?? null
+      ? (phase.writeActions[nextUnwrittenIndex]?.columnId ?? null)
       : null;
 
   const writtenColumnIds = phase.writeActions
@@ -47,6 +74,13 @@ function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
     }
     return acc;
   }, {});
+
+  const totalActions = phase.writeActions.length;
+  const allActionsWritten = writtenActionIndexes.length === totalActions;
+  const currentActionNumber =
+    nextUnwrittenIndex >= 0 ? nextUnwrittenIndex + 1 : totalActions;
+  const progressLabel = `${currentActionNumber}/${totalActions}`;
+  const isLastAction = nextUnwrittenIndex === totalActions - 1;
 
   return (
     <div className="space-y-4">
@@ -66,6 +100,46 @@ function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
               {content.engine.zoomLevels[zoomLevel - 1]}
             </span>
           </p>
+
+          {zoomLevel === 2 && (
+            <>
+              <PanelTaskHeader
+                title={panelCopy.zoom2HeaderTitle}
+                body={panelCopy.zoom2HeaderBody}
+              />
+              <PanelInfoCard
+                title={panelCopy.zoom2PromptTitle}
+                body={panelCopy.zoom2PromptBody}
+              />
+            </>
+          )}
+
+          {zoomLevel === 3 && !allActionsWritten && (
+            <PanelTaskHeader
+              title={panelCopy.confirmHeaderTitle}
+              body={
+                isLastAction
+                  ? panelCopy.confirmHeaderBodyLast
+                  : panelCopy.confirmHeaderBody
+              }
+              progress={progressLabel}
+            />
+          )}
+
+          {zoomLevel === 3 && allActionsWritten && (
+            <PanelTaskHeader
+              title={panelCopy.allDoneTitle}
+              body={panelCopy.allDoneBody}
+            />
+          )}
+
+          {showZoomNarration && zoomLevel === 3 && (
+            <ZoomNarrationBanner
+              message={panelCopy.zoom3Narration}
+              onDismiss={() => setShowZoomNarration(false)}
+            />
+          )}
+
           <ServiceBlueprint
             blueprint={phase.blueprint}
             zoomLevel={zoomLevel}
@@ -75,28 +149,15 @@ function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
             flagsByColumnId={flagsByColumnId}
           />
 
-          {zoomLevel >= 2 && nextUnwrittenIndex >= 0 && (
-            <div className="rounded-lg border border-black/6 bg-white px-3 py-2.5">
-              <p className="text-[13px] text-ink">
-                {phase.writeActions[nextUnwrittenIndex]?.act}
-              </p>
-              {phase.writeActions[nextUnwrittenIndex]?.flag && (
-                <p className="mt-1 text-[11px] text-ink/40">
-                  論点: {phase.writeActions[nextUnwrittenIndex]?.flag?.q}
-                </p>
-              )}
-              <button
-                type="button"
-                onClick={() => {
-                  const action = phase.writeActions[nextUnwrittenIndex];
-                  if (!action) return;
-                  writeAction(nextUnwrittenIndex, action.flag);
-                }}
-                className="mt-2 h-7 rounded-full bg-black/5 px-3 text-[11px] font-semibold text-primary hover:bg-black/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
-              >
-                {content.ui.labels.confirmWriteAction}
-              </button>
-            </div>
+          {zoomLevel >= 3 && nextUnwrittenIndex >= 0 && (
+            <WriteActionPanel
+              actionIndex={nextUnwrittenIndex}
+              totalActions={totalActions}
+              act={phase.writeActions[nextUnwrittenIndex]?.act ?? ""}
+              flag={phase.writeActions[nextUnwrittenIndex]?.flag ?? null}
+              panelCopy={panelCopy}
+              isLast={isLastAction}
+            />
           )}
         </div>
       )}
@@ -109,74 +170,87 @@ function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
 }
 
 export function WriteBlueprintPhaseFooter({ phase }: { phase: WriteBlueprintPhase }) {
-  const { state, completeReqWriteStep, reqWriteZoomDeeper, completePhase } =
+  const { state, content, writeAction, reqWriteZoomDeeper, completeReqWriteStep, completePhase } =
     useNoteState();
   const { completedStepIndexes, zoomLevel, writtenActionIndexes } =
     state.progress.reqWrite;
   const currentStepIndex = getCurrentStepIndex(completedStepIndexes);
 
+  const nextUnwrittenIndex = phase.writeActions.findIndex(
+    (_, index) => !writtenActionIndexes.includes(index),
+  );
+  const totalActions = phase.writeActions.length;
+  const isLastAction = nextUnwrittenIndex === totalActions - 1;
   const canZoomDeeper =
     currentStepIndex === 2 && zoomLevel < 3 && completedStepIndexes.includes(1);
-  const allActionsWritten =
-    writtenActionIndexes.length === phase.writeActions.length;
-  const canCompleteDetail =
-    currentStepIndex === 2 && zoomLevel >= 3 && allActionsWritten;
+  const allActionsWritten = writtenActionIndexes.length === totalActions;
   const isComplete = isPhaseComplete(phase, state.progress);
+
+  const confirmLabel = isLastAction
+    ? content.ui.labels.confirmWriteActionLast
+    : content.ui.labels.confirmWriteAction;
 
   if (currentStepIndex === 0 && phase.steps[0]?.nextLabel) {
     return (
-      <div className="ml-auto">
-        <NextStepButton
-          label={phase.steps[0].nextLabel}
-          onClick={() => completeReqWriteStep(0)}
-        />
-      </div>
+      <NextStepButton
+        label={phase.steps[0].nextLabel}
+        onClick={() => completeReqWriteStep(0)}
+      />
     );
   }
 
   if (currentStepIndex === 1 && phase.steps[1]?.nextLabel) {
     return (
-      <div className="ml-auto">
-        <NextStepButton
-          label={phase.steps[1].nextLabel}
-          onClick={() => completeReqWriteStep(1)}
-        />
-      </div>
+      <NextStepButton
+        label={phase.steps[1].nextLabel}
+        onClick={() => completeReqWriteStep(1)}
+      />
     );
   }
 
   if (currentStepIndex === 2) {
+    const stepNextLabel = phase.steps[2]?.nextLabel ?? "";
+
+    if (allActionsWritten && zoomLevel >= 3) {
+      return (
+        <NextStepButton
+          label={stepNextLabel}
+          onClick={() => completeReqWriteStep(2)}
+        />
+      );
+    }
+
+    if (zoomLevel >= 3 && nextUnwrittenIndex >= 0) {
+      const action = phase.writeActions[nextUnwrittenIndex];
+
+      return (
+        <NextStepButton
+          label={confirmLabel}
+          disabled={!action}
+          onClick={() => {
+            if (!action) return;
+            writeAction(nextUnwrittenIndex, action.flag);
+          }}
+        />
+      );
+    }
+
     return (
-      <div className="flex w-full items-center justify-between gap-3">
-        <div>
-          {canZoomDeeper && (
-            <NextStepButton
-              label="もう一段細かく見る"
-              variant="secondary"
-              onClick={reqWriteZoomDeeper}
-            />
-          )}
-        </div>
-        <div>
-          {canCompleteDetail && phase.steps[2]?.nextLabel && (
-            <NextStepButton
-              label={phase.steps[2].nextLabel}
-              onClick={() => completeReqWriteStep(2)}
-            />
-          )}
-        </div>
-      </div>
+      <NextStepButton
+        label={phase.panelCopy.zoomDeeperLabel}
+        disabled={!canZoomDeeper}
+        onClick={reqWriteZoomDeeper}
+      />
     );
   }
 
-  if (currentStepIndex === 3 && isComplete) {
+  if (currentStepIndex === 3) {
     return (
-      <div className="ml-auto">
-        <NextStepButton
-          label="次のフェーズへ"
-          onClick={() => completePhase(phase.id)}
-        />
-      </div>
+      <NextStepButton
+        label="次のフェーズへ"
+        disabled={!isComplete}
+        onClick={() => completePhase(phase.id)}
+      />
     );
   }
 
