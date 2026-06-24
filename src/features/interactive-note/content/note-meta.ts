@@ -60,7 +60,7 @@ export const NOTE_REFERENCE_LINKS = [
     phase: "要件②",
     label: "UIパターン",
     description: "リスト・タイルなど、よくある画面の型を比較して選ぶときの参考",
-    href: "https://ui-patterns.com/patterns",
+    href: "https://component.gallery/",
   },
   {
     phase: "デザイン",

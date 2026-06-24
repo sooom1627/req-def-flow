@@ -32,8 +32,8 @@ function RuleGroup({
     <div className="space-y-4">
       <p className="text-[13px] font-semibold text-ink/60">{title}</p>
       {rules.map((rule) => (
-        <div key={rule.key} className="space-y-2">
-          <p className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
+        <div key={rule.key} className="space-y-2.5">
+          <p className="text-[14px] font-semibold tracking-[-0.01em] text-ink">
             {rule.element} — {rule.label}
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
@@ -44,14 +44,14 @@ function RuleGroup({
                   key={option.key}
                   type="button"
                   onClick={() => onSelect(rule.key, option.key)}
-                  className={`rounded-lg border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 ${
+                  className={`rounded-md border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 ${
                     isSelected
-                      ? "border-primary/40 bg-primary/5"
-                      : "border-black/[0.08] bg-white hover:bg-black/3"
+                      ? "border-primary/30 bg-primary/[0.03] shadow-sm"
+                      : "border-black/[0.08] bg-white hover:bg-black/[0.02]"
                   }`}
                 >
                   <p className="text-[13px] font-medium text-ink">{option.key}</p>
-                  <p className="mt-0.5 text-[11px] text-ink/50">{option.desc}</p>
+                  <p className="mt-0.5 text-[11.5px] leading-relaxed text-ink/50">{option.desc}</p>
                 </button>
               );
             })}
@@ -128,9 +128,9 @@ export function RulesPhaseView({ phase, slot }: RulesPhaseViewProps) {
       output="ルール"
       summary={summary ?? "システム要件を入力しました"}
     >
-      <div className="rounded-xl border border-black/[0.08] bg-white px-3.5 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-        <p className="text-[11px] font-semibold text-ink/40">企画→要件の繋がり</p>
-        <div className="mt-2 flex flex-wrap items-center gap-1 text-[12px] text-ink/70">
+      <div className="rounded-lg border border-black/[0.08] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <p className="text-[11px] font-medium text-ink/40">企画→要件の繋がり</p>
+        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[12.5px] text-ink/70">
           {phase.trace.map((item, index) => (
             <span key={item.layer} className="flex items-center gap-1">
               {index > 0 && <span className="text-ink/30">→</span>}

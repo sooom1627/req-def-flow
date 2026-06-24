@@ -114,7 +114,7 @@
       },
       "problem": {
         "initial": "ユーザーが1本読んだあとに離脱しているように見える",
-        "template": "ユーザーは【{where}】の【{scene}】でつまずいており、原因は【{cause}】の【{reason}】です",
+        "template": "ユーザーは{where}の{scene}でつまずいており、原因は{cause}の{reason}です",
         "blanks": ["where", "scene", "cause", "reason"],
         "completeWhen": ["where", "cause"]
       }

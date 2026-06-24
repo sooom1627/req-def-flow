@@ -11,8 +11,8 @@
   --surface-muted: #f8f9fb;
   --hairline: rgb(14 23 38 / 0.08);
   --gridline: rgb(14 23 38 / 0.022);
-  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 18px 48px rgb(15 23 42 / 0.08);
-  --shadow-fine: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 12px 32px rgb(15 23 42 / 0.055);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.02);
+  --shadow-fine: 0 1px 2px rgb(0 0 0 / 0.02);
   --rail-connected: #2c9883;
   --rail-locked: #c9d0de;
   --stumble: #d9554f;
@@ -35,9 +35,7 @@
 }
 
 body {
-  background:
-    radial-gradient(circle at 50% -10%, rgb(255 255 255 / 0.95), transparent 38rem),
-    var(--canvas);
+  background: var(--canvas);
   color: var(--ink);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
@@ -56,8 +54,7 @@ body {
 }
 
 .surface-card {
-  background:
-    linear-gradient(180deg, #ffffff, #fafbfc);
+  background: #ffffff;
   border: 1px solid var(--hairline);
   box-shadow: var(--shadow-soft);
 }
@@ -68,8 +65,7 @@ body {
 }
 
 .fine-card {
-  background:
-    linear-gradient(180deg, #ffffff, #fbfcfe);
+  background: #ffffff;
   border: 1px solid var(--hairline);
   box-shadow: var(--shadow-fine);
 }

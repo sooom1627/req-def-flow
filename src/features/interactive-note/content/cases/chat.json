@@ -114,7 +114,7 @@
       },
       "problem": {
         "initial": "チャットを導入しても購入の相談につながっていないように見える",
-        "template": "ユーザーは【{where}】の【{scene}】でつまずいており、原因は【{cause}】の【{reason}】です",
+        "template": "ユーザーは{where}の{scene}でつまずいており、原因は{cause}の{reason}です",
         "blanks": ["where", "scene", "cause", "reason"],
         "completeWhen": ["where", "cause"]
       }

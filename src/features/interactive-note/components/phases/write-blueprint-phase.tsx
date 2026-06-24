@@ -81,9 +81,9 @@ function WriteBlueprintPanelContent({ phase }: { phase: WriteBlueprintPhase }) {
             resolutions={stumbleResolutions}
           />
           {stumbleResolutions.length > 0 && (
-            <div className="flex justify-center py-0.5" aria-hidden>
-              <span className="text-[15px] font-medium leading-none text-ink/30">↓</span>
-            </div>
+              <div className="flex justify-center py-0.5" aria-hidden>
+                <span className="text-[15px] font-medium leading-none text-ink/30">↓</span>
+              </div>
           )}
           <ToBeNarrativePanel narrative={phase.toBe.narrative} />
         </div>
@@ -267,7 +267,7 @@ export function WriteBlueprintPhaseView({ phase, slot }: WriteBlueprintPhaseView
       output={phase.output}
       summary={summary}
     >
-      <ol className="divide-y divide-black/6">
+      <ol className="divide-y divide-black/[0.06]">
         {phase.steps.map((step, index) => {
           const isCompleted = completedStepIndexes.includes(index);
           const isCurrent = index === currentStepIndex;
@@ -277,12 +277,12 @@ export function WriteBlueprintPhaseView({ phase, slot }: WriteBlueprintPhaseView
             <li key={step.id} className="py-3 first:pt-0 last:pb-0">
               <div className="flex items-start gap-2">
                 <span
-                  className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold ${
+                  className={`mt-0.5 flex size-[22px] shrink-0 items-center justify-center rounded-[6px] text-[10px] font-medium ${
                     isCompleted
-                      ? "bg-black/5 text-ink/40"
+                      ? "bg-black/[0.04] text-ink/40"
                       : isCurrent
-                        ? "bg-primary/10 text-primary"
-                        : "bg-black/5 text-ink/30"
+                        ? "bg-black/[0.06] text-ink"
+                        : "bg-black/[0.02] text-ink/30"
                   }`}
                 >
                   {index + 1}

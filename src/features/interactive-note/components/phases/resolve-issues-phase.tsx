@@ -57,8 +57,8 @@ export function ResolveIssuesPhaseView({ phase, slot }: ResolveIssuesPhaseViewPr
           </p>
         ) : (
           relevantIssues.map((issue) => (
-            <div key={issue.id} className="space-y-2">
-              <p className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
+            <div key={issue.id} className="space-y-2.5">
+              <p className="text-[14px] font-semibold tracking-[-0.01em] text-ink">
                 {issue.title}
               </p>
               <div className="grid gap-2 sm:grid-cols-2">
@@ -69,14 +69,14 @@ export function ResolveIssuesPhaseView({ phase, slot }: ResolveIssuesPhaseViewPr
                       key={option.key}
                       type="button"
                       onClick={() => decideIssue(issue.id, option.key)}
-                      className={`rounded-lg border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 ${
+                      className={`rounded-md border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 ${
                         isSelected
-                          ? "border-primary/40 bg-primary/5"
-                          : "border-black/[0.08] bg-white hover:bg-black/3"
+                          ? "border-primary/30 bg-primary/[0.03] shadow-sm"
+                          : "border-black/[0.08] bg-white hover:bg-black/[0.02]"
                       }`}
                     >
                       <p className="text-[13px] font-medium text-ink">{option.key}</p>
-                      <p className="mt-0.5 text-[11px] text-ink/50">{option.desc}</p>
+                      <p className="mt-0.5 text-[11.5px] text-ink/50">{option.desc}</p>
                       <div className="mt-2">
                         <WireframeSlot
                           imageUrl={option.imageUrl || undefined}

@@ -55,9 +55,11 @@ export function MockupPhaseView({ phase, slot }: MockupPhaseViewProps) {
       color={phase.color}
       output="画面イメージ"
     >
-      <p className="text-[13px] leading-relaxed text-ink/60">
-        {phase.referenceSlot.note}
-      </p>
+      <div className="rounded-lg border border-black/[0.08] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <p className="text-[13px] leading-relaxed text-ink/70">
+          {phase.referenceSlot.note}
+        </p>
+      </div>
     </PhaseShell>
   );
 }
