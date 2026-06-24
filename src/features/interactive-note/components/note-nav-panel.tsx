@@ -2,11 +2,8 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { ConfirmActionDialog } from "@/src/features/interactive-note/components/confirm-action-dialog";
-import { useCaseSelection } from "@/src/features/interactive-note/context/case-selection-context";
-import {
-  useNoteState,
-  type ViewMode,
-} from "@/src/features/interactive-note/context/note-state-context";
+import type { ViewMode } from "@/src/features/interactive-note/context/note-state-context";
+import { useNoteNavigation } from "@/src/features/interactive-note/hooks/use-note-navigation";
 
 type NoteNavPanelProps = {
   open: boolean;
@@ -19,8 +16,7 @@ function needsLeaveConfirm(viewMode: ViewMode): boolean {
 }
 
 export function NoteNavPanel({ open, onClose, viewMode }: NoteNavPanelProps) {
-  const { clearCase } = useCaseSelection();
-  const { resetAll } = useNoteState();
+  const { goHome, handleResetAll } = useNoteNavigation();
   const leaveDialogRef = useRef<HTMLDialogElement>(null);
   const resetDialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -49,12 +45,12 @@ export function NoteNavPanel({ open, onClose, viewMode }: NoteNavPanelProps) {
       leaveDialogRef.current?.showModal();
       return;
     }
-    clearCase();
-  }, [clearCase, onClose, viewMode]);
+    goHome();
+  }, [goHome, onClose, viewMode]);
 
   const handleConfirmLeave = useCallback(() => {
-    clearCase();
-  }, [clearCase]);
+    goHome();
+  }, [goHome]);
 
   const handleReset = useCallback(() => {
     onClose();
@@ -62,8 +58,8 @@ export function NoteNavPanel({ open, onClose, viewMode }: NoteNavPanelProps) {
   }, [onClose]);
 
   const handleConfirmReset = useCallback(() => {
-    resetAll();
-  }, [resetAll]);
+    handleResetAll();
+  }, [handleResetAll]);
 
   const showReset = viewMode === "lesson" || viewMode === "complete";
 
@@ -88,28 +84,28 @@ export function NoteNavPanel({ open, onClose, viewMode }: NoteNavPanelProps) {
           aria-modal="true"
           aria-label="メニュー"
           tabIndex={-1}
-          className={`absolute inset-y-0 left-0 flex w-[min(320px,calc(100vw-2rem))] flex-col border-r border-black/6 bg-white shadow-xl transition-transform duration-200 ease-out motion-reduce:transition-none ${
+          className={`absolute inset-y-0 left-0 flex w-[min(320px,calc(100vw-2rem))] flex-col border-r border-black/[0.08] bg-white shadow-xl transition-transform duration-200 ease-out motion-reduce:transition-none ${
             open ? "translate-x-0" : "-translate-x-full"
           }`}
         >
-          <div className="flex items-center justify-between border-b border-black/6 px-4 py-3">
-            <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
+          <div className="flex items-center justify-between border-b border-black/[0.08] px-5 py-4">
+            <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-ink">
               メニュー
             </h2>
             <button
               type="button"
               onClick={onClose}
-              className="h-7 rounded-full border border-black/6 bg-white px-3 text-[11px] font-semibold text-ink/60 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+              className="rounded-[4px] border border-black/[0.08] bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink/60 transition-colors hover:bg-black/[0.03] hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
             >
               閉じる
             </button>
           </div>
 
-          <nav className="divide-y divide-black/6 px-4">
+          <nav className="divide-y divide-black/[0.06] px-5">
             <button
               type="button"
               onClick={handleLeaveCase}
-              className="w-full py-3 text-left text-[13px] text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+              className="w-full py-4 text-left text-[13px] font-medium text-ink transition-colors hover:text-ink/70 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
             >
               題材選択に戻る
             </button>
@@ -117,7 +113,7 @@ export function NoteNavPanel({ open, onClose, viewMode }: NoteNavPanelProps) {
               <button
                 type="button"
                 onClick={handleReset}
-                className="w-full py-3 text-left text-[13px] text-ink/70 transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+                className="w-full py-4 text-left text-[13px] font-medium text-[#d9554f] transition-colors hover:text-[#c9453f] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#d9554f]/40"
               >
                 最初からやり直す
               </button>

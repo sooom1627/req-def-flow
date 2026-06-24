@@ -2,14 +2,14 @@
 
 import { useCallback, useRef } from "react";
 import { ConfirmActionDialog } from "@/src/features/interactive-note/components/confirm-action-dialog";
-import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
+import { useNoteNavigation } from "@/src/features/interactive-note/hooks/use-note-navigation";
 
 type ResetButtonProps = {
   label?: string;
 };
 
 export function ResetButton({ label = "最初から" }: ResetButtonProps) {
-  const { resetAll } = useNoteState();
+  const { handleResetAll } = useNoteNavigation();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const openDialog = useCallback(() => {
@@ -17,15 +17,15 @@ export function ResetButton({ label = "最初から" }: ResetButtonProps) {
   }, []);
 
   const handleConfirm = useCallback(() => {
-    resetAll();
-  }, [resetAll]);
+    handleResetAll();
+  }, [handleResetAll]);
 
   return (
     <>
       <button
         type="button"
         onClick={openDialog}
-        className="h-7 rounded-full border border-black/6 bg-white px-3 text-[11px] font-semibold text-ink/60 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset] transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+        className="rounded-[4px] border border-black/[0.08] bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink/60 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors hover:bg-black/[0.03] hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
       >
         {label}
       </button>

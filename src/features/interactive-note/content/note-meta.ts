@@ -1,5 +1,5 @@
 export const NOTE_META = {
-  productName: "インタラクティブノート",
+  productName: "要件定義ロールプレイ",
   title: "上流工程を、操作しながら学ぶ",
   subtitle:
     "企画からシステム要件まで、5フェーズで体験。前の成果物を次の入力にしながら、開発へ渡せる形に整理します。",
@@ -29,4 +29,55 @@ export const NOTE_LEARNING_FLOW = [
   { step: "3", phase: "要件②", desc: "論点を比較して決める" },
   { step: "4", phase: "デザイン", desc: "選んだ方針を具体化" },
   { step: "5", phase: "システム要件", desc: "ルールを一本線につなぐ" },
+] as const;
+
+export const NOTE_REFERENCE_LINKS = [
+  {
+    phase: "企画",
+    label: "ブループリント",
+    description: "サービス体験と裏側の仕組みを、一枚の図で整理する手法",
+    href: "https://www.nngroup.com/articles/service-blueprints-definition/",
+  },
+  {
+    phase: "企画",
+    label: "バリュープロポジションキャンバス",
+    description: "顧客の課題と提供価値の対応を可視化するフレーム",
+    href: "https://www.strategyzer.com/canvas/value-proposition-canvas",
+  },
+  {
+    phase: "企画",
+    label: "ビジネスモデルキャンバス",
+    description: "収益の仕組みと価値提供の全体像を9ブロックで捉える",
+    href: "https://www.strategyzer.com/canvas/business-model-canvas",
+  },
+  {
+    phase: "企画",
+    label: "カスタマージャーニーマップ",
+    description: "顧客の行動・感情・接点を時系列で追う可視化手法",
+    href: "https://www.nngroup.com/articles/journey-mapping-101/",
+  },
+  {
+    phase: "要件②",
+    label: "UIパターン",
+    description: "リスト・タイルなど、よくある画面の型を比較して選ぶときの参考",
+    href: "https://component.gallery/",
+  },
+  {
+    phase: "デザイン",
+    label: "ワイヤーフレーム / プロトタイプ",
+    description: "画面の配置と流れを、図形レベルで早く共有・検証する",
+    href: "https://balsamiq.com/learn/articles/what-are-wireframes/",
+  },
+  {
+    phase: "システム要件",
+    label: "ユーザーストーリー",
+    description: "開発へ渡す「誰が・何を・なぜ」を短い文で書く形式",
+    href: "https://www.atlassian.com/agile/project-management/user-stories",
+  },
+  {
+    phase: "システム要件",
+    label: "受け入れ基準",
+    description: "「完了した」と言える条件を、誰でも確認できる形で定義する",
+    href: "https://www.atlassian.com/work-management/project-management/acceptance-criteria",
+  },
 ] as const;

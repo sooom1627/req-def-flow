@@ -28,17 +28,17 @@ export function WriteActionPanel({
   const hint = isLast ? panelCopy.confirmHintLast : panelCopy.confirmHint;
 
   return (
-    <div className="rounded-2xl border border-black/6 bg-white px-3.5 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
-      <p className="text-[11px] font-semibold text-ink/40">
+    <div className="rounded-lg border border-black/[0.08] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+      <p className="text-[12px] font-medium text-ink/50">
         {panelCopy.confirmTitle}{" "}
-        <span className="font-mono text-ink/40">
-          ({actionIndex + 1}/{totalActions})
+        <span className="font-mono text-ink/40 ml-1">
+          {actionIndex + 1}/{totalActions}
         </span>
       </p>
-      <p className="mt-1 text-[13px] font-medium text-ink">{act}</p>
+      <p className="mt-2 text-[14.5px] font-medium tracking-[-0.01em] text-ink">{act}</p>
       <p className="mt-1.5 text-[13px] leading-relaxed text-ink/60">{hint}</p>
       {resolvedStumbleLabel && (
-        <p className="mt-2 rounded-xl border border-primary/10 bg-primary/5 px-3 py-2 text-[13px] leading-relaxed text-primary">
+        <p className="mt-3 rounded-md border border-primary/20 bg-primary/[0.03] px-3.5 py-2.5 text-[13px] leading-relaxed text-ink/80 shadow-sm">
           {formatResolveInlineMessage(
             panelCopy.resolveInlineTemplate,
             resolvedStumbleLabel,
@@ -46,9 +46,12 @@ export function WriteActionPanel({
         </p>
       )}
       {flag && (
-        <p className="mt-2 border-t border-black/6 pt-2 text-[11px] text-ink/50">
-          {panelCopy.flagPreviewPrefix} {flag.q}
-        </p>
+        <div className="mt-4 flex items-start gap-2 border-t border-black/[0.06] pt-4">
+          <span className="flex size-[14px] shrink-0 items-center justify-center rounded-[3px] bg-ink/10 text-[9px] font-bold text-ink/60" aria-hidden>?</span>
+          <p className="text-[12px] text-ink/60">
+            {panelCopy.flagPreviewPrefix} <span className="font-medium text-ink/80">{flag.q}</span>
+          </p>
+        </div>
       )}
     </div>
   );

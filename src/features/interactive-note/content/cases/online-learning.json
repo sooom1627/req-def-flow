@@ -107,7 +107,7 @@
       },
       "problem": {
         "initial": "学習者が途中で止まり、そのまま戻ってこないように見える",
-        "template": "ユーザーは【{where}】の【{scene}】でつまずいており、原因は【{cause}】の【{reason}】です",
+        "template": "ユーザーは{where}の{scene}でつまずいており、原因は{cause}の{reason}です",
         "blanks": ["where", "scene", "cause", "reason"],
         "completeWhen": ["where", "cause"]
       }

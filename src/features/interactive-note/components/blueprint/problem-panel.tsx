@@ -31,27 +31,27 @@ export function ProblemPanel({
   const { originalChallenge, discoveredChallenge } = content.ui.labels;
 
   return (
-    <div className="space-y-4 rounded-2xl border border-black/6 bg-white px-4 py-3 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset]">
+    <div className="space-y-4 rounded-lg border border-black/[0.08] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
       <div>
-        <p className="text-[11px] font-semibold text-ink/40">課題（成果物）</p>
+        <p className="text-[12px] font-medium text-ink/50">課題（成果物）</p>
 
-        <div className="mt-3 grid gap-3">
-          <div className="rounded-xl border border-black/6 bg-surface-muted px-3 py-2.5">
-            <p className="text-[11px] font-semibold text-ink/40">{originalChallenge}</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-ink/70">
+        <div className="mt-4 grid gap-3">
+          <div className="rounded-md border border-black/[0.08] bg-[#fafbfc] px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.01)]">
+            <p className="text-[11.5px] font-medium text-ink/40">{originalChallenge}</p>
+            <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink/70">
               {originalNarrative}
             </p>
           </div>
 
-          <div className="rounded-xl border border-black/6 bg-white px-3 py-2.5">
-            <p className="text-[11px] font-semibold text-ink/40">{discoveredChallenge}</p>
+          <div className="rounded-md border border-black/[0.08] bg-white px-4 py-3 shadow-sm">
+            <p className="text-[11.5px] font-medium text-ink/40">{discoveredChallenge}</p>
             {hasDiscoveredChallenge ? (
-              <p className="mt-1 text-[13px] leading-relaxed text-ink">
+              <p className="mt-1.5 text-[14px] leading-relaxed text-ink">
                 {discoveredParts.map((part, index) =>
                   part.highlight ? (
                     <span
                       key={index}
-                      className="rounded-sm px-0.5 font-medium"
+                      className="rounded-[3px] px-1 font-semibold"
                       style={{
                         color: stumbleColor,
                         backgroundColor: `${stumbleColor}18`,
@@ -65,7 +65,7 @@ export function ProblemPanel({
                 )}
               </p>
             ) : (
-              <p className="mt-1 text-[13px] leading-relaxed text-ink/60 italic">
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink/60 italic">
                 {problem.initial}
               </p>
             )}

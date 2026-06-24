@@ -10,7 +10,7 @@ export function WireframePlaceholder({ note, compact }: WireframePlaceholderProp
         compact ? "aspect-[4/3] min-h-[72px] p-2" : "min-h-[120px] px-4 py-6"
       }`}
     >
-      <div className="flex h-8 w-12 items-center justify-center rounded-md border border-black/8 bg-white">
+      <div className="flex h-8 w-12 items-center justify-center rounded-md border border-black/[0.08] bg-white">
         <div className="space-y-0.5">
           <div className="mx-auto h-0.5 w-4 rounded-full bg-black/10" />
           <div className="h-0.5 w-6 rounded-full bg-black/6" />

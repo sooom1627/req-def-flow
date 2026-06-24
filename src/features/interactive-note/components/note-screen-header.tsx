@@ -19,16 +19,17 @@ export function NoteScreenHeader() {
             aria-expanded={isMenuOpen}
             aria-controls="note-nav-panel"
             onClick={() => setIsMenuOpen(true)}
-            className="flex size-8 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-primary/8 text-primary shadow-[0_1px_0_rgb(255_255_255/0.85)_inset] transition-colors hover:bg-primary/12 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+            className="flex size-[30px] shrink-0 items-center justify-center rounded-[6px] border border-black/[0.08] bg-white text-ink/60 shadow-sm transition-colors hover:bg-black/[0.03] hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
           >
             <svg
               aria-hidden="true"
               viewBox="0 0 20 20"
-              className="size-4"
+              className="size-[15px]"
               fill="none"
               stroke="currentColor"
               strokeLinecap="round"
-              strokeWidth="1.8"
+              strokeLinejoin="round"
+              strokeWidth="1.5"
             >
               <path d="M4 6.5h12" />
               <path d="M4 10h12" />
@@ -36,10 +37,12 @@ export function NoteScreenHeader() {
             </svg>
           </button>
           <div className="min-w-0">
-            <p className="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-ink/40 sm:block">
-              Interactive note
-            </p>
-            <h1 className="min-w-0 truncate text-[15px] font-semibold tracking-[-0.01em] text-ink sm:text-[17px]">
+            <div className="flex items-center gap-2">
+              <span className="flex items-center justify-center rounded-[4px] bg-black/[0.04] px-1.5 py-0.5 text-[9px] font-medium text-ink/50">
+                Interactive note
+              </span>
+            </div>
+            <h1 className="mt-0.5 min-w-0 truncate text-[14px] font-semibold tracking-[-0.01em] text-ink sm:text-[15px]">
               {content.case.name}
             </h1>
           </div>

@@ -5,11 +5,12 @@ import type { ReactNode } from "react";
 import { AsisNarrativePanel } from "@/src/features/interactive-note/components/blueprint/asis-narrative-panel";
 import { ProblemPanel } from "@/src/features/interactive-note/components/blueprint/problem-panel";
 import { ServiceBlueprint } from "@/src/features/interactive-note/components/blueprint/service-blueprint";
-import type { PhaseSlot } from "@/src/features/interactive-note/components/interactive-note";
+import type { PhaseSlot } from "@/src/features/interactive-note/components/phase-view";
 import { NextStepButton } from "@/src/features/interactive-note/components/next-step-button";
 import { PhaseFooterActions } from "@/src/features/interactive-note/components/phase-footer-actions";
 import { PhaseShell } from "@/src/features/interactive-note/components/phase-shell";
 import { useNoteState } from "@/src/features/interactive-note/context/note-state-context";
+import { useNoteNavigation } from "@/src/features/interactive-note/hooks/use-note-navigation";
 import {
   isProblemComplete,
   renderProblemText,
@@ -80,10 +81,10 @@ export function DiscoveryLoopPhaseFooter({ phase }: { phase: DiscoveryLoopPhase 
     state,
     zoomDeeper,
     completePlanningAction,
-    completePhase,
     goBackPlanning,
     canGoBackPlanning,
   } = useNoteState();
+  const { handleCompletePhase } = useNoteNavigation();
   const { completedActionIndexes, zoomLevel, filledBlanks } = state.progress.planning;
   const currentActionIndex = getCurrentActionIndex(completedActionIndexes);
   const canZoomDeeper =
@@ -147,7 +148,7 @@ export function DiscoveryLoopPhaseFooter({ phase }: { phase: DiscoveryLoopPhase 
       <NextStepButton
         label="次のフェーズへ"
         disabled={!canProceed}
-        onClick={() => completePhase(phase.id)}
+        onClick={() => handleCompletePhase(phase.id)}
       />,
     );
   }
@@ -176,7 +177,7 @@ export function DiscoveryLoopPhaseView({ phase, slot }: DiscoveryLoopPhaseViewPr
       output={phase.output}
       summary={summary}
     >
-      <ol className="divide-y divide-black/6">
+      <ol className="divide-y divide-black/[0.06]">
         {phase.actions.map((action, index) => {
           const isCompleted = completedActionIndexes.includes(index);
           const isCurrent = index === currentActionIndex;
@@ -186,12 +187,12 @@ export function DiscoveryLoopPhaseView({ phase, slot }: DiscoveryLoopPhaseViewPr
             <li key={action.id} className="py-3 first:pt-0 last:pb-0">
               <div className="flex items-start gap-2">
                 <span
-                  className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold ${
+                  className={`mt-0.5 flex size-[22px] shrink-0 items-center justify-center rounded-[6px] text-[10px] font-medium ${
                     isCompleted
-                      ? "bg-black/5 text-ink/40"
+                      ? "bg-black/[0.04] text-ink/40"
                       : isCurrent
-                        ? "bg-primary/10 text-primary"
-                        : "bg-black/5 text-ink/30"
+                        ? "bg-black/[0.06] text-ink"
+                        : "bg-black/[0.02] text-ink/30"
                   }`}
                 >
                   {index + 1}
