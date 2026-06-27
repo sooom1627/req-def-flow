@@ -2,7 +2,7 @@ import { NOTE_LEARNING_FLOW } from "@/src/features/interactive-note/content/note
 
 export function LearningFlowStrip() {
   return (
-    <div className="flex flex-col gap-2 rounded-lg bg-black/[0.02] p-4 text-[12px]">
+    <div className="flex flex-col gap-2 rounded-lg bg-black/2 p-4 text-[12px]">
       <div className="flex items-center gap-2 text-ink/50">
         <svg
           viewBox="0 0 24 24"
@@ -21,7 +21,7 @@ export function LearningFlowStrip() {
       <div className="mt-2 flex flex-wrap gap-x-6 gap-y-3">
         {NOTE_LEARNING_FLOW.map((item, index) => (
           <div key={item.phase} className="flex items-center gap-2">
-            <span className="flex size-4 items-center justify-center rounded-sm bg-black/[0.06] text-[9px] font-medium text-ink/60">
+            <span className="flex size-4 items-center justify-center rounded-sm bg-black/6 text-[9px] font-medium text-ink/60">
               {index + 1}
             </span>
             <div>

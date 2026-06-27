@@ -39,7 +39,7 @@ export function ConfirmActionDialog({
       aria-labelledby={titleId}
       aria-describedby={descId}
       onCancel={closeDialog}
-      className="fixed inset-0 m-auto w-[min(100%-2rem,360px)] rounded-lg border border-black/[0.08] bg-white p-0 shadow-lg backdrop:bg-black/[0.15] open:flex open:flex-col"
+      className="fixed inset-0 m-auto w-[min(100%-2rem,360px)] rounded-lg border border-black/8 bg-white p-0 shadow-lg backdrop:bg-black/15 open:flex open:flex-col"
     >
       <div className="space-y-4 px-5 py-4">
         <div className="space-y-2">
@@ -58,7 +58,7 @@ export function ConfirmActionDialog({
           <button
             type="button"
             onClick={closeDialog}
-            className="rounded-[4px] border border-black/[0.08] bg-white px-3 py-1.5 text-[12px] font-medium text-ink/70 transition-colors hover:bg-black/[0.03] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+            className="rounded-[4px] border border-black/8 bg-white px-3 py-1.5 text-[12px] font-medium text-ink/70 transition-colors hover:bg-black/3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
           >
             {cancelLabel}
           </button>

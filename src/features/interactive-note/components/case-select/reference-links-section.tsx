@@ -5,7 +5,7 @@ export function ReferenceLinksSection() {
     <section className="space-y-4">
       <div className="space-y-1.5">
         <div className="flex items-center gap-2">
-          <span className="flex size-5 items-center justify-center rounded bg-black/[0.04] text-[10px] text-ink/40" aria-hidden>
+          <span className="flex size-5 items-center justify-center rounded bg-black/4 text-[10px] text-ink/40" aria-hidden>
             <svg viewBox="0 0 24 24" className="size-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>
           </span>
           <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-ink">
@@ -14,19 +14,19 @@ export function ReferenceLinksSection() {
         </div>
         <p className="pl-7 text-[12.5px] text-ink/60">参考リンク集</p>
       </div>
-      <div className="overflow-hidden rounded-xl border border-black/[0.08] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-        <ul className="divide-y divide-black/[0.06]">
+      <div className="overflow-hidden rounded-xl border border-black/8 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <ul className="divide-y divide-black/6">
           {NOTE_REFERENCE_LINKS.map((link) => (
             <li key={`${link.phase}-${link.label}`}>
               <a
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-start gap-4 p-4 transition-colors hover:bg-black/[0.03] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 motion-reduce:transition-none"
+                className="group flex items-start gap-4 p-4 transition-colors hover:bg-black/3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 motion-reduce:transition-none"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-sm bg-black/[0.04] px-1.5 py-0.5 text-[9px] font-medium text-ink/50">
+                    <span className="rounded-sm bg-black/4 px-1.5 py-0.5 text-[9px] font-medium text-ink/50">
                       {link.phase}
                     </span>
                     <p className="text-[13px] font-medium tracking-tight text-ink group-hover:underline">

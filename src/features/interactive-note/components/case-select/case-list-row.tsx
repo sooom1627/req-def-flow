@@ -9,9 +9,9 @@ export function CaseListRow({ entry }: CaseListRowProps) {
   const accent = CASE_ACCENTS[entry.id];
 
   return (
-    <div className="group flex items-center gap-4 p-4 transition-colors hover:bg-black/[0.03] motion-reduce:transition-none">
+    <div className="group flex items-center gap-4 p-4 transition-colors hover:bg-black/3 motion-reduce:transition-none">
       <span
-        className="flex size-[42px] shrink-0 items-center justify-center rounded-lg border border-black/[0.08] bg-white shadow-sm"
+        className="flex size-[42px] shrink-0 items-center justify-center rounded-lg border border-black/8 bg-white shadow-sm"
         aria-hidden
       >
         <svg
@@ -32,7 +32,7 @@ export function CaseListRow({ entry }: CaseListRowProps) {
           <h3 className="text-[13.5px] font-semibold tracking-[-0.01em] text-ink">
             {entry.name}
           </h3>
-          <span className="rounded-sm bg-black/[0.04] px-1.5 py-0.5 text-[9px] font-medium text-ink/50">
+          <span className="rounded-sm bg-black/4 px-1.5 py-0.5 text-[9px] font-medium text-ink/50">
             {entry.theme}
           </span>
         </div>
@@ -40,7 +40,7 @@ export function CaseListRow({ entry }: CaseListRowProps) {
       </div>
 
       <span
-        className="flex size-6 shrink-0 items-center justify-center rounded-full text-ink/20 transition-colors group-hover:bg-black/[0.04] group-hover:text-ink/60"
+        className="flex size-6 shrink-0 items-center justify-center rounded-full text-ink/20 transition-colors group-hover:bg-black/4 group-hover:text-ink/60"
         aria-hidden
       >
         <svg

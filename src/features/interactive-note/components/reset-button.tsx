@@ -25,7 +25,7 @@ export function ResetButton({ label = "最初から" }: ResetButtonProps) {
       <button
         type="button"
         onClick={openDialog}
-        className="rounded-[4px] border border-black/[0.08] bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink/60 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors hover:bg-black/[0.03] hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+        className="rounded-[4px] border border-black/8 bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink/60 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors hover:bg-black/3 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
       >
         {label}
       </button>

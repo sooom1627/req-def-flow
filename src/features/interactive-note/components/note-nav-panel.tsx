@@ -84,24 +84,24 @@ export function NoteNavPanel({ open, onClose, viewMode }: NoteNavPanelProps) {
           aria-modal="true"
           aria-label="メニュー"
           tabIndex={-1}
-          className={`absolute inset-y-0 left-0 flex w-[min(320px,calc(100vw-2rem))] flex-col border-r border-black/[0.08] bg-white shadow-xl transition-transform duration-200 ease-out motion-reduce:transition-none ${
+          className={`absolute inset-y-0 left-0 flex w-[min(320px,calc(100vw-2rem))] flex-col border-r border-black/8 bg-white shadow-xl transition-transform duration-200 ease-out motion-reduce:transition-none ${
             open ? "translate-x-0" : "-translate-x-full"
           }`}
         >
-          <div className="flex items-center justify-between border-b border-black/[0.08] px-5 py-4">
+          <div className="flex items-center justify-between border-b border-black/8 px-5 py-4">
             <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-ink">
               メニュー
             </h2>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-[4px] border border-black/[0.08] bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink/60 transition-colors hover:bg-black/[0.03] hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
+              className="rounded-[4px] border border-black/8 bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink/60 transition-colors hover:bg-black/3 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40"
             >
               閉じる
             </button>
           </div>
 
-          <nav className="divide-y divide-black/[0.06] px-5">
+          <nav className="divide-y divide-black/6 px-5">
             <button
               type="button"
               onClick={handleLeaveCase}

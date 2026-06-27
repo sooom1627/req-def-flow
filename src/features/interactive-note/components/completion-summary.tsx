@@ -34,7 +34,7 @@ function LabeledPanel({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-black/[0.08] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+    <div className="rounded-lg border border-black/8 bg-white px-5 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
       <p className="text-[12px] font-medium text-ink/50">{label}</p>
       <div className="mt-3">{children}</div>
     </div>
@@ -119,7 +119,7 @@ export function CompletionSummary() {
           </LabeledPanel>
         )}
 
-        <div className="space-y-6 divide-y divide-black/[0.06]">
+        <div className="space-y-6 divide-y divide-black/6">
           <DocumentSection title="1. 企画">
             <div className="space-y-3">
               <LabeledPanel label="題材">
@@ -267,7 +267,7 @@ export function CompletionSummary() {
           </DocumentSection>
         </div>
 
-        <div className="flex justify-center border-t border-black/[0.06] pt-5">
+        <div className="flex justify-center border-t border-black/6 pt-5">
           <NextStepButton
             label="コース選択画面に戻る"
             variant="secondary"

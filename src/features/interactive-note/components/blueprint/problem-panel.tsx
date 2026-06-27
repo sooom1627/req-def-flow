@@ -31,19 +31,19 @@ export function ProblemPanel({
   const { originalChallenge, discoveredChallenge } = content.ui.labels;
 
   return (
-    <div className="space-y-4 rounded-lg border border-black/[0.08] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+    <div className="space-y-4 rounded-lg border border-black/8 bg-white px-5 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
       <div>
         <p className="text-[12px] font-medium text-ink/50">課題（成果物）</p>
 
         <div className="mt-4 grid gap-3">
-          <div className="rounded-md border border-black/[0.08] bg-[#fafbfc] px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.01)]">
+          <div className="rounded-md border border-black/8 bg-[#fafbfc] px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.01)]">
             <p className="text-[11.5px] font-medium text-ink/40">{originalChallenge}</p>
             <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink/70">
               {originalNarrative}
             </p>
           </div>
 
-          <div className="rounded-md border border-black/[0.08] bg-white px-4 py-3 shadow-sm">
+          <div className="rounded-md border border-black/8 bg-white px-4 py-3 shadow-sm">
             <p className="text-[11.5px] font-medium text-ink/40">{discoveredChallenge}</p>
             {hasDiscoveredChallenge ? (
               <p className="mt-1.5 text-[14px] leading-relaxed text-ink">

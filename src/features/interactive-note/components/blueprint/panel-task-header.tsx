@@ -6,11 +6,11 @@ type PanelTaskHeaderProps = {
 
 export function PanelTaskHeader({ title, body, progress }: PanelTaskHeaderProps) {
   return (
-    <div className="rounded-lg border border-black/[0.08] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+    <div className="rounded-lg border border-black/8 bg-white px-5 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
       <div className="flex items-start justify-between gap-3">
         <p className="text-[13.5px] font-semibold tracking-[-0.01em] text-ink">{title}</p>
         {progress && (
-          <span className="shrink-0 rounded-sm bg-black/[0.04] px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink/50">
+          <span className="shrink-0 rounded-sm bg-black/4 px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink/50">
             {progress}
           </span>
         )}

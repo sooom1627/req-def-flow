@@ -11,7 +11,7 @@ import { noteIntroPath } from "@/src/features/interactive-note/lib/note-routes";
 
 function TopNav() {
   return (
-    <header className="shrink-0 border-b border-black/[0.06] bg-white">
+    <header className="shrink-0 border-b border-black/6 bg-white">
       <div className="mx-auto flex max-w-[720px] items-center px-6 py-3.5">
         <span className="text-[13px] font-medium tracking-tight text-ink">
           {NOTE_META.productName}
@@ -34,7 +34,7 @@ function HeroSection() {
             {NOTE_META.subtitle}
           </p>
         </div>
-        <div className="rounded-md bg-black/[0.03] px-3 py-2.5 text-[12px] leading-relaxed text-ink/60">
+        <div className="rounded-md bg-black/3 px-3 py-2.5 text-[12px] leading-relaxed text-ink/60">
           {NOTE_META.sampleNote}
         </div>
       </div>
@@ -60,7 +60,7 @@ export function CaseSelectScreen() {
             <section className="space-y-4">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="flex size-5 items-center justify-center rounded bg-black/[0.04] text-[10px] text-ink/40" aria-hidden>
+                  <span className="flex size-5 items-center justify-center rounded bg-black/4 text-[10px] text-ink/40" aria-hidden>
                     <svg viewBox="0 0 24 24" className="size-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><path d="M3 9h18M9 21V9" /></svg>
                   </span>
                   <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-ink">
@@ -71,8 +71,8 @@ export function CaseSelectScreen() {
                   4つのサンプルサービスから、上流工程の流れを体験できます。
                 </p>
               </div>
-              <div className="overflow-hidden rounded-xl border border-black/[0.08] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-                <ul className="divide-y divide-black/[0.06]">
+              <div className="overflow-hidden rounded-xl border border-black/8 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+                <ul className="divide-y divide-black/6">
                   {CASE_CATALOG.map((entry) => (
                     <li key={entry.id}>
                       <Link
@@ -91,7 +91,7 @@ export function CaseSelectScreen() {
           </div>
         </main>
 
-        <footer className="border-t border-black/[0.06] bg-white px-6 py-5">
+        <footer className="border-t border-black/6 bg-white px-6 py-5">
           <p className="mx-auto max-w-[720px] text-center text-[11px] text-ink/40">
             {NOTE_META.productName} — 企画からシステム要件まで、操作しながら学ぶ
           </p>

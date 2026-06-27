@@ -267,7 +267,7 @@ export function WriteBlueprintPhaseView({ phase, slot }: WriteBlueprintPhaseView
       output={phase.output}
       summary={summary}
     >
-      <ol className="divide-y divide-black/[0.06]">
+      <ol className="divide-y divide-black/6">
         {phase.steps.map((step, index) => {
           const isCompleted = completedStepIndexes.includes(index);
           const isCurrent = index === currentStepIndex;
@@ -279,10 +279,10 @@ export function WriteBlueprintPhaseView({ phase, slot }: WriteBlueprintPhaseView
                 <span
                   className={`mt-0.5 flex size-[22px] shrink-0 items-center justify-center rounded-[6px] text-[10px] font-medium ${
                     isCompleted
-                      ? "bg-black/[0.04] text-ink/40"
+                      ? "bg-black/4 text-ink/40"
                       : isCurrent
-                        ? "bg-black/[0.06] text-ink"
-                        : "bg-black/[0.02] text-ink/30"
+                        ? "bg-black/6 text-ink"
+                        : "bg-black/2 text-ink/30"
                   }`}
                 >
                   {index + 1}

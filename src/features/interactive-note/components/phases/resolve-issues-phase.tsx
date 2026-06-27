@@ -71,8 +71,8 @@ export function ResolveIssuesPhaseView({ phase, slot }: ResolveIssuesPhaseViewPr
                       onClick={() => decideIssue(issue.id, option.key)}
                       className={`rounded-md border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 ${
                         isSelected
-                          ? "border-primary/30 bg-primary/[0.03] shadow-sm"
-                          : "border-black/[0.08] bg-white hover:bg-black/[0.02]"
+                          ? "border-primary/30 bg-primary/3 shadow-sm"
+                          : "border-black/8 bg-white hover:bg-black/2"
                       }`}
                     >
                       <p className="text-[13px] font-medium text-ink">{option.key}</p>

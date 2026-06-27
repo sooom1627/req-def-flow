@@ -13,7 +13,7 @@ export function FlagMarker({ flag }: FlagMarkerProps) {
 
   return (
     <span
-      className="mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-sm border border-black/[0.08] bg-white px-1.5 py-0.5 shadow-sm"
+      className="mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-sm border border-black/8 bg-white px-1.5 py-0.5 shadow-sm"
     >
       <span
         className="inline-flex size-[14px] shrink-0 items-center justify-center rounded-sm text-[9px] font-bold text-white"

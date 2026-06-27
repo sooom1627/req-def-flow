@@ -33,10 +33,10 @@ export function PhaseShell({
     <section id={`phase-${phaseId}`} className="space-y-4">
       {previousArtifact && <PreviousArtifactBox artifact={previousArtifact} />}
 
-      <header className="rounded-lg border border-black/[0.08] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+      <header className="rounded-lg border border-black/8 bg-white px-5 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
         <div className="flex flex-wrap items-center gap-2">
           <span
-            className="flex size-4 items-center justify-center rounded-sm bg-black/[0.04] text-[9px] font-medium"
+            className="flex size-4 items-center justify-center rounded-sm bg-black/4 text-[9px] font-medium"
             style={{ color }}
             aria-hidden
           >
@@ -46,14 +46,14 @@ export function PhaseShell({
             {title}
           </h2>
           {status === "done" && (
-            <span className="rounded-sm bg-black/[0.04] px-1.5 py-0.5 text-[10px] font-medium text-ink/50">
+            <span className="rounded-sm bg-black/4 px-1.5 py-0.5 text-[10px] font-medium text-ink/50">
               完了
             </span>
           )}
         </div>
         <p className="mt-1 pl-6 text-[12px] font-medium text-ink/50">成果物: {output}</p>
         {summary && (
-          <p className="mt-3 ml-6 border-t border-black/[0.06] pt-3 text-[13px] leading-relaxed text-ink/70">
+          <p className="mt-3 ml-6 border-t border-black/6 pt-3 text-[13px] leading-relaxed text-ink/70">
             {summary}
           </p>
         )}

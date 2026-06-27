@@ -79,7 +79,7 @@ type LaneLabelProps = {
 
 function LaneLabel({ label }: LaneLabelProps) {
   return (
-    <div className="flex items-center justify-center rounded-lg bg-black/[0.03] px-1 py-2 text-center text-[10.5px] font-medium tracking-tight text-ink/50">
+    <div className="flex items-center justify-center rounded-lg bg-black/3 px-1 py-2 text-center text-[10.5px] font-medium tracking-tight text-ink/50">
       {label}
     </div>
   );
@@ -114,14 +114,14 @@ function BlueprintCell({
     mode === "to_be" && lane === "action" && isActive
       ? `${baseCell} border-primary/30 bg-primary/10 text-ink ring-1 ring-primary/20`
         : mode === "to_be" && lane === "action" && isWritten
-          ? `${baseCell} border-black/[0.08] bg-white text-ink/50`
+          ? `${baseCell} border-black/8 bg-white text-ink/50`
           : mode === "to_be" && lane === "touchpoint" && isActive
             ? `${baseCell} border-primary/25 bg-primary/5 text-ink ring-1 ring-primary/15`
             : isBackstage
               ? `${baseCell} border-dashed border-black/10 bg-white/60 text-ink/60`
               : lane === "touchpoint"
-                ? `${baseCell} border-black/[0.08] bg-white/60 text-ink/60`
-                : `${baseCell} border-black/[0.12] bg-white text-ink shadow-[0_1px_3px_rgba(0,0,0,0.04)]`;
+                ? `${baseCell} border-black/8 bg-white/60 text-ink/60`
+                : `${baseCell} border-black/12 bg-white text-ink shadow-[0_1px_3px_rgba(0,0,0,0.04)]`;
 
   return (
     <div className={`flex min-w-0 flex-col items-stretch justify-center ${cellClass}`}>

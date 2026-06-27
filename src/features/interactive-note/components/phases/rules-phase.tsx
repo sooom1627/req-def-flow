@@ -46,8 +46,8 @@ function RuleGroup({
                   onClick={() => onSelect(rule.key, option.key)}
                   className={`rounded-md border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-focus/40 ${
                     isSelected
-                      ? "border-primary/30 bg-primary/[0.03] shadow-sm"
-                      : "border-black/[0.08] bg-white hover:bg-black/[0.02]"
+                      ? "border-primary/30 bg-primary/3 shadow-sm"
+                      : "border-black/8 bg-white hover:bg-black/2"
                   }`}
                 >
                   <p className="text-[13px] font-medium text-ink">{option.key}</p>
@@ -128,7 +128,7 @@ export function RulesPhaseView({ phase, slot }: RulesPhaseViewProps) {
       output="ルール"
       summary={summary ?? "システム要件を入力しました"}
     >
-      <div className="rounded-lg border border-black/[0.08] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+      <div className="rounded-lg border border-black/8 bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
         <p className="text-[11px] font-medium text-ink/40">企画→要件の繋がり</p>
         <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[12.5px] text-ink/70">
           {phase.trace.map((item, index) => (
